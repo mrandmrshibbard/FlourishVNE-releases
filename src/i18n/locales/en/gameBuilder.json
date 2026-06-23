@@ -1,0 +1,232 @@
+{
+  "title": "Build Standalone Game",
+  "chooseBuildType": "Choose Build Type:",
+  "ready": "Ready to build...",
+  "iconError": "Please select an image file (PNG recommended, 256×256 or larger).",
+  "webBuild": {
+    "name": "Web Build",
+    "desc": "Play in browser • itch.io ready • No saves persist",
+    "infoTitle": "Web Build",
+    "intro": "This creates a browser-based game that you can:",
+    "item1": "✅ Upload to itch.io (easiest!)",
+    "item2": "✅ Share on any web host (Netlify, GitHub Pages, etc.)",
+    "item3": "✅ Send to friends as a ZIP file",
+    "item4": "✅ Play offline in any browser",
+    "item5": "⚠️ Note: Progress won't save (browser limitation)"
+  },
+  "desktopBuild": {
+    "name": "Desktop Build",
+    "desc": "Windows/Mac/Linux • Save progress • Offline play",
+    "infoTitle": "Desktop Build",
+    "intro": "This creates a standalone desktop app with:",
+    "item1": "💾 Full save/load system (10 save slots)",
+    "item2": "🔄 Auto-save functionality",
+    "item3": "📁 Persistent progress storage",
+    "item4": "🖥️ Works on Windows, Mac, and Linux",
+    "item5": "📦 Requires Electron (included in build)",
+    "installerWarning": "⚡ Installer builds are faster to build and launch instantly after install — the setup extracts all files ahead of time",
+    "standaloneWarning": "⏱ Standalone builds take longer to build and are slower to start — the exe must unpack itself into a temp folder on every launch"
+  },
+  "noCodingRequired": "No coding required! Just download and distribute.",
+  "iconPicker": {
+    "label": "Application Icon",
+    "clickToChoose": "Click to choose an icon",
+    "altText": "App icon",
+    "changeIcon": "Change Icon",
+    "chooseIcon": "Choose Icon",
+    "remove": "Remove",
+    "hint": "Recommended: 256×256 PNG"
+  },
+  "formatPicker": {
+    "title": "Build Format",
+    "standaloneName": "📦 Standalone .exe",
+    "standaloneDesc": "Single portable executable — no installation needed, just run",
+    "standaloneNote": "⏱ Slower build & startup — exe must unpack on every launch",
+    "installerName": "🔧 Installer (Setup)",
+    "installerDesc": "Setup wizard with shortcuts, install directory, uninstaller, and game saves folder",
+    "installerNote": "⚡ Faster build & startup — files are pre-extracted during install"
+  },
+  "stats": {
+    "estimatedSize": "Estimated Size:",
+    "scenes": "Scenes:",
+    "characters": "Characters:"
+  },
+  "validation": {
+    "errors": "⛔ {{count}} Error(s)",
+    "warnings": "⚠️ {{count}} Warning(s)",
+    "separator": " • "
+  },
+  "buildBtn": {
+    "fixErrors": "Fix Errors Before Building",
+    "buildWeb": "Build Web Game",
+    "buildInstaller": "Build Installer",
+    "buildStandalone": "Build Standalone EXE",
+    "buildAndroid": "Build Android App",
+    "buildAndroidAab": "Build App Bundle (.aab)"
+  },
+  "helpBox": {
+    "firstTime": "First time?",
+    "before": "After building, you'll get a ZIP file. Upload it to",
+    "after": "and you're done! No command line needed."
+  },
+  "progress": {
+    "web": {
+      "prepare": "📋 Preparing",
+      "generate": "⚙️ Generating",
+      "assets": "🎨 Bundling Assets",
+      "finalize": "📦 Finalizing"
+    },
+    "desktop": {
+      "prepare": "📋 Prepare",
+      "generate": "⚙️ Generate",
+      "assets": "🎨 Assets",
+      "install": "📥 Dependencies",
+      "build": "🔨 Build EXE",
+      "save": "💾 Save",
+      "working": "Desktop builds take a few minutes — the app is working in the background."
+    },
+    "android": {
+      "setup": "Setup",
+      "prepare": "Prepare",
+      "assets": "Assets",
+      "build": "Build",
+      "save": "Save",
+      "working": "This can take several minutes the first time — please keep Flourish open."
+    }
+  },
+  "success": {
+    "webTitle": "Web Game Built Successfully!",
+    "installerTitle": "Installer Built Successfully!",
+    "desktopTitle": "Desktop App Built Successfully!",
+    "webText": "Your game is ready to share on the web!",
+    "installerText": "Your installer with shortcuts and game saves directory is ready!",
+    "desktopText": "Your standalone desktop game is ready!",
+    "fileSize": "File Size:",
+    "format": "Format:",
+    "formatValue": "HTML5 (ZIP)",
+    "downloadBtn": "Download Web Game ZIP",
+    "execSaved": "Executable saved successfully!",
+    "execLocation": "Check the location you selected to find your game's executable file.",
+    "buildAnotherVersion": "Build Another Version",
+    "androidTitle": "Your Android app is ready!",
+    "androidText": "Flourish built a signed, installable .apk.",
+    "apkSaved": "APK saved to your Android builds folder.",
+    "apkLocation": "Find it in Documents → Flourish VNE → Builds → Android.",
+    "androidSideloadHeadsUp": "Heads-up: when installing, Android warns about \"unknown sources\" / unknown apps — that's expected for direct installs, just tap to allow. The warning only disappears for apps published on the Play Store (which needs extra advanced steps).",
+    "androidAabTitle": "Your app bundle is ready!",
+    "androidAabText": "Flourish built a signed .aab for the Google Play Store.",
+    "aabSaved": "AAB saved to your Android builds folder — with a publishing guide and your signing key.",
+    "aabNextTitle": "📄 Next: publish it yourself",
+    "aabNextBody": "Open the _PLAY_STORE_GUIDE.txt saved next to your .aab for step-by-step instructions, and BACK UP the _upload-key.keystore file — you'll need that exact key to ship updates later."
+  },
+  "nextSteps": {
+    "title": "What's Next?",
+    "web": {
+      "step1Title": "Upload to itch.io (Recommended):",
+      "step1GoTo": "Go to",
+      "step1ChooseHtml": "Choose \"HTML\" as the upload type",
+      "step1Upload": "Upload the ZIP file you just downloaded",
+      "step1Check": "Check \"This file will be played in the browser\"",
+      "step1Publish": "Publish!",
+      "step2Title": "Or host yourself:",
+      "step2Desc": "Unzip and upload the contents to any web host",
+      "step3Title": "Or share offline:",
+      "step3Desc": "Send the ZIP to friends - they can unzip and open index.html"
+    },
+    "desktop": {
+      "step1Title": "Test Your Game:",
+      "step1Installer": "Run the Setup installer to install your game",
+      "step1Standalone": "Double-click the executable to test your game",
+      "step1Windows": "• Windows: .exe file",
+      "step1Mac": "• Mac: .app or .dmg file",
+      "step1Linux": "• Linux: .AppImage file",
+      "step2Title": "Distribute:",
+      "step2ShareInstaller": "Share the installer with players!",
+      "step2ShareStandalone": "Share the executable with players!",
+      "step2InstallerDesc": "The installer will create desktop/start menu shortcuts, an install directory, and a game saves folder",
+      "step2StandaloneDesc": "They just download and run - no installation needed",
+      "step3Title": "Save System:",
+      "step3Desc": "Your game includes:",
+      "step3Item1": "• Automatic file-based saves (persistent between sessions)",
+      "step3Item2": "• Players' progress is saved to their computer",
+      "step3Item3": "• Works offline with no server needed",
+      "step4InstallerTitle": "Installer Features:",
+      "step4Item1": "• Custom install directory selection",
+      "step4Item2": "• Desktop and Start Menu shortcuts",
+      "step4Item3": "• Clean uninstaller included",
+      "step4Item4": "• Game saves stored in user data folder",
+      "step5NoteTitle": "Note:",
+      "step5NoteInstaller": "The installer is platform-specific",
+      "step5NoteStandalone": "The executable is platform-specific",
+      "step5Platform": "Build on Windows for .exe, Mac for .app, Linux for .AppImage"
+    },
+    "android": {
+      "step1Title": "Get it onto your phone:",
+      "step1Desc": "Copy the .apk to your Android device (USB cable, a cloud drive, or email).",
+      "step2Title": "Allow the install:",
+      "step2Desc": "When you tap the file, Android may ask permission to install from this source — allow it.",
+      "step3Title": "Install & play:",
+      "step3Desc": "Tap the .apk to install, then open your game.",
+      "note": "More automated publishing options are coming in a future update."
+    }
+  },
+  "error": {
+    "title": "Build Failed",
+    "unknown": "Unknown error occurred",
+    "commonFixes": "Common fixes:",
+    "fix1": "Make sure your project has at least one scene",
+    "fix2": "Check that all assets are properly loaded",
+    "fix3": "Try closing and reopening the app",
+    "tryAgain": "Try Again"
+  },
+  "androidBuild": {
+    "name": "Android",
+    "desc": "Installable app for Android phones & tablets (.apk)",
+    "infoTitle": "Android App (.apk)",
+    "intro": "Packages your game as a native Android app that installs and runs on phones and tablets — taps instead of clicks, with saves stored on the device just like the desktop build.",
+    "item1": "Runs fully offline once installed",
+    "item2": "Saves & progress are kept on the device (no browser size limits)",
+    "item3": "Landscape or portrait — your choice",
+    "item4": "Share the .apk file directly with players",
+    "publishingLater": "More automated publishing options are coming in a future update.",
+    "sideloadTitle": "📲 Installing the app (please read)",
+    "sideloadNotice": "When you or a player installs this .apk, Android shows an \"unknown apps\" / Play Protect warning and asks you to allow the install. This is completely normal for any app installed outside the Google Play Store — it does NOT mean your game is unsafe. Just tap to allow it.",
+    "playStoreTitle": "🏪 Putting it on the Google Play Store",
+    "playStoreNotice": "The Play Store needs extra, advanced steps that this one-click build doesn't do yet: a different file format (an Android App Bundle / .aab), a signing key that you create, own, and back up yourself, and a Google Play Console account (a one-time $25 fee). You can't convert this finished .apk into a Play Store upload — it would have to be rebuilt as an .aab with your own key (e.g. in Android Studio). One-click Play Store builds are planned for a future Flourish update.",
+    "desktopOnly": "Android builds are only available in the desktop version of Flourish."
+  },
+  "androidConfig": {
+    "title": "App details",
+    "appName": "App name",
+    "packageName": "Package name",
+    "packageHint": "A unique id like com.yourname.gamename",
+    "packageInvalid": "Use a unique id like com.yourname.game (lowercase letters and dots)",
+    "version": "Version",
+    "orientation": "Orientation",
+    "orientationLandscape": "Landscape",
+    "orientationPortrait": "Portrait",
+    "orientationAuto": "Auto (rotate)"
+  },
+  "androidFormat": {
+    "title": "Build format",
+    "apkName": "APK — direct install",
+    "apkDesc": "Share & sideload anywhere (itch.io, direct download). Not accepted by the Play Store.",
+    "aabName": "AAB — Google Play",
+    "aabDesc": "App Bundle for publishing on the Google Play Store yourself."
+  },
+  "androidPlayStore": {
+    "yourJobTitle": "⚠️ You publish this one — not Flourish",
+    "yourJobBody": "Flourish builds and signs the .aab, but actually uploading it to the Google Play Store is a step you do yourself — it needs a Google Play Console account and a one-time $25 fee. When the build finishes, we'll save a step-by-step guide AND your signing key right next to the .aab so you have everything you need.",
+    "guide": "HOW TO PUBLISH YOUR GAME ON THE GOOGLE PLAY STORE\n=================================================\n\nFlourish built and signed an Android App Bundle (.aab) for you. Flourish does\nNOT upload it to the Play Store — that final step is yours, and it needs a\nGoogle Play Developer account. Here is exactly what to do.\n\nWHAT'S IN THIS FOLDER\n  - your .aab file ................. the bundle you upload to Google Play\n  - ..._upload-key.keystore ........ your signing key (BACK THIS UP!)\n  - ..._SIGNING_KEY_BACKUP.txt ..... the alias + password for that key\n\nSTEP 1 - Create a Google Play Developer account\n  Go to https://play.google.com/console and sign up. There is a one-time\n  $25 USD registration fee (you pay it only once, ever).\n\nSTEP 2 - Create your app\n  In the Play Console click \"Create app\", enter your game's name, pick the\n  app type and free/paid, and accept the declarations.\n\nSTEP 3 - Upload the .aab\n  Open Release. To trial it privately first choose Testing > Internal\n  testing; to go live choose Production. Create a release and upload your\n  .aab file.\n\nSTEP 4 - Play App Signing (important)\n  Google securely manages the key that signs your app for players. The key\n  Flourish made is your \"upload key\" — you sign every upload with it. KEEP\n  IT SAFE (see the signing-key file). If it's ever lost you can ask Google\n  to reset it, but keeping it is far easier.\n\nSTEP 5 - Complete the store listing\n  Add screenshots, an icon, a description, a privacy policy link, the\n  content-rating questionnaire and target audience. The console walks you\n  through each item.\n\nSTEP 6 - Submit for review\n  Send it for review. The first review can take a few days.\n\nUPDATES LATER\n  Build a new .aab in Flourish with a HIGHER version number, signed with the\n  SAME upload key, and upload it as a new release.\n\nGOOD TO KNOW\n  The \"unknown sources\" warning people see when installing an .apk directly\n  does NOT happen for apps installed from the Play Store.\n\nGoogle's official help (more detail than we can give here):\n  https://support.google.com/googleplay/android-developer\n",
+    "keyReadme": "YOUR ANDROID SIGNING KEY - KEEP THIS SAFE\n=========================================\n\nThis folder contains your app's UPLOAD KEY:\n\n  Key file : {{keyFile}}\n  Alias    : {{alias}}\n  Password : {{password}}\n  (the key password is the same as the store password)\n\nWHY IT MATTERS\n  You sign every Google Play upload with this key, and you must use this SAME\n  key to publish UPDATES to your game later. If you lose it you can ask Google\n  to reset your upload key (Play Console > your app > Setup > App integrity),\n  but that's a hassle — just keep it.\n\nWHAT TO DO\n  - Copy this key file and this note somewhere safe: a password manager, a\n    backup drive, or cloud storage.\n  - Do NOT share them publicly. Anyone with the key file + password can sign\n    uploads as you, so treat them like a password.\n\nThis is the same key Flourish reuses for every build on this computer, so your\n.apk and .aab builds already share it.\n"
+  },
+  "androidGate": {
+    "title": "One-time Android setup",
+    "body": "Building for Android needs the Android toolchain (Java, the Android SDK and Gradle). Flourish sets this up for you automatically — but it is a one-time download of about {{size}} GB (about {{disk}} GB once unpacked).",
+    "installerLite": "We download it now instead of bundling it so Flourish’s installer stays small and fast.",
+    "oneTime": "You only do this once. Every Android build after this works offline.",
+    "downloading": "Setting up Android tools (one-time)…",
+    "continue": "Download & continue",
+    "cancel": "Cancel"
+  }
+}

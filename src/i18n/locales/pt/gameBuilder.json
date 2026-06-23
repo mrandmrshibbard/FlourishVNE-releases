@@ -1,0 +1,232 @@
+{
+  "title": "Compilar Jogo Autônomo",
+  "chooseBuildType": "Escolha o Tipo de Compilação:",
+  "ready": "Pronto para compilar...",
+  "iconError": "Selecione um arquivo de imagem (PNG recomendado, 256×256 ou maior).",
+  "webBuild": {
+    "name": "Compilação Web",
+    "desc": "Jogar no navegador • pronto para itch.io • Progresso não salvo",
+    "infoTitle": "Compilação Web",
+    "intro": "Isso cria um jogo baseado em navegador que você pode:",
+    "item1": "✅ Enviar para o itch.io (mais fácil!)",
+    "item2": "✅ Compartilhar em qualquer host web (Netlify, GitHub Pages, etc.)",
+    "item3": "✅ Enviar para amigos como arquivo ZIP",
+    "item4": "✅ Jogar offline em qualquer navegador",
+    "item5": "⚠️ Atenção: O progresso não será salvo (limitação do navegador)"
+  },
+  "desktopBuild": {
+    "name": "Compilação Desktop",
+    "desc": "Windows/Mac/Linux • Salvar progresso • Jogo offline",
+    "infoTitle": "Compilação Desktop",
+    "intro": "Isso cria um aplicativo desktop autônomo com:",
+    "item1": "💾 Sistema completo de salvar/carregar (10 slots)",
+    "item2": "🔄 Funcionalidade de salvamento automático",
+    "item3": "📁 Armazenamento persistente de progresso",
+    "item4": "🖥️ Funciona no Windows, Mac e Linux",
+    "item5": "📦 Requer Electron (incluído na compilação)",
+    "installerWarning": "⚡ Compilações de instalador são mais rápidas e iniciam instantaneamente após a instalação — o setup extrai todos os arquivos com antecedência",
+    "standaloneWarning": "⏱ Compilações autônomas demoram mais para compilar e iniciar — o exe precisa se descompactar em uma pasta temporária a cada execução"
+  },
+  "noCodingRequired": "Sem necessidade de programação! Basta baixar e distribuir.",
+  "iconPicker": {
+    "label": "Ícone do Aplicativo",
+    "clickToChoose": "Clique para escolher um ícone",
+    "altText": "Ícone do app",
+    "changeIcon": "Alterar Ícone",
+    "chooseIcon": "Escolher Ícone",
+    "remove": "Remover",
+    "hint": "Recomendado: PNG 256×256"
+  },
+  "formatPicker": {
+    "title": "Formato de Compilação",
+    "standaloneName": "📦 Autônomo .exe",
+    "standaloneDesc": "Executável portátil único — sem instalação, basta executar",
+    "standaloneNote": "⏱ Compilação e inicialização mais lentas — o exe precisa se descompactar a cada execução",
+    "installerName": "🔧 Instalador (Setup)",
+    "installerDesc": "Assistente de instalação com atalhos, diretório de instalação, desinstalador e pasta de saves",
+    "installerNote": "⚡ Compilação e inicialização mais rápidas — arquivos são pré-extraídos durante a instalação"
+  },
+  "stats": {
+    "estimatedSize": "Tamanho Estimado:",
+    "scenes": "Cenas:",
+    "characters": "Personagens:"
+  },
+  "validation": {
+    "errors": "⛔ {{count}} Erro(s)",
+    "warnings": "⚠️ {{count}} Aviso(s)",
+    "separator": " • "
+  },
+  "buildBtn": {
+    "fixErrors": "Corrija os Erros Antes de Compilar",
+    "buildWeb": "Compilar Jogo Web",
+    "buildInstaller": "Compilar Instalador",
+    "buildStandalone": "Compilar EXE Autônomo",
+    "buildAndroid": "Compilar app Android",
+    "buildAndroidAab": "Compilar App Bundle (.aab)"
+  },
+  "helpBox": {
+    "firstTime": "Primeira vez?",
+    "before": "Após a compilação, você receberá um arquivo ZIP. Envie para o",
+    "after": "e pronto! Sem linha de comando."
+  },
+  "progress": {
+    "web": {
+      "prepare": "📋 Preparando",
+      "generate": "⚙️ Gerando",
+      "assets": "🎨 Empacotando Assets",
+      "finalize": "📦 Finalizando"
+    },
+    "desktop": {
+      "prepare": "📋 Preparar",
+      "generate": "⚙️ Gerar",
+      "assets": "🎨 Assets",
+      "install": "📥 Dependências",
+      "build": "🔨 Compilar EXE",
+      "save": "💾 Salvar",
+      "working": "Compilações desktop levam alguns minutos — o app está trabalhando em segundo plano."
+    },
+    "android": {
+      "setup": "Preparar",
+      "prepare": "Preparar",
+      "assets": "Recursos",
+      "build": "Compilar",
+      "save": "Salvar",
+      "working": "Isso pode levar alguns minutos na primeira vez — mantenha o Flourish aberto."
+    }
+  },
+  "success": {
+    "webTitle": "Jogo Web Compilado com Sucesso!",
+    "installerTitle": "Instalador Compilado com Sucesso!",
+    "desktopTitle": "App Desktop Compilado com Sucesso!",
+    "webText": "Seu jogo está pronto para ser compartilhado na web!",
+    "installerText": "Seu instalador com atalhos e diretório de saves está pronto!",
+    "desktopText": "Seu jogo desktop autônomo está pronto!",
+    "fileSize": "Tamanho do Arquivo:",
+    "format": "Formato:",
+    "formatValue": "HTML5 (ZIP)",
+    "downloadBtn": "Baixar ZIP do Jogo Web",
+    "execSaved": "Executável salvo com sucesso!",
+    "execLocation": "Verifique o local que você selecionou para encontrar o executável do seu jogo.",
+    "buildAnotherVersion": "Compilar Outra Versão",
+    "androidTitle": "Seu app Android está pronto!",
+    "androidText": "O Flourish gerou um .apk assinado e instalável.",
+    "apkSaved": "APK salvo na sua pasta de builds Android.",
+    "apkLocation": "Encontre em Documentos → Flourish VNE → Builds → Android.",
+    "androidSideloadHeadsUp": "Atenção: ao instalar, o Android avisará sobre \"fontes desconhecidas\" / aplicativos desconhecidos — isso é esperado para instalações diretas, basta tocar para permitir. O aviso só desaparece para aplicativos publicados na Play Store (o que exige etapas avançadas adicionais).",
+    "androidAabTitle": "Seu app bundle está pronto!",
+    "androidAabText": "O Flourish gerou um .aab assinado para a Google Play Store.",
+    "aabSaved": "AAB salvo na sua pasta de builds Android — com um guia de publicação e sua chave de assinatura.",
+    "aabNextTitle": "📄 Próximo: publique você mesmo",
+    "aabNextBody": "Abra o _PLAY_STORE_GUIDE.txt salvo junto ao seu .aab para instruções passo a passo, e FAÇA BACKUP do arquivo _upload-key.keystore — você precisará exatamente dessa chave para publicar atualizações depois."
+  },
+  "nextSteps": {
+    "title": "O Que Vem Agora?",
+    "web": {
+      "step1Title": "Enviar para o itch.io (Recomendado):",
+      "step1GoTo": "Acesse",
+      "step1ChooseHtml": "Escolha \"HTML\" como tipo de upload",
+      "step1Upload": "Faça o upload do arquivo ZIP que você baixou",
+      "step1Check": "Marque \"This file will be played in the browser\"",
+      "step1Publish": "Publique!",
+      "step2Title": "Ou hospede você mesmo:",
+      "step2Desc": "Descompacte e envie o conteúdo para qualquer host web",
+      "step3Title": "Ou compartilhe offline:",
+      "step3Desc": "Envie o ZIP para amigos — eles podem descompactar e abrir index.html"
+    },
+    "desktop": {
+      "step1Title": "Teste Seu Jogo:",
+      "step1Installer": "Execute o instalador Setup para instalar seu jogo",
+      "step1Standalone": "Dê um duplo clique no executável para testar seu jogo",
+      "step1Windows": "• Windows: arquivo .exe",
+      "step1Mac": "• Mac: arquivo .app ou .dmg",
+      "step1Linux": "• Linux: arquivo .AppImage",
+      "step2Title": "Distribuir:",
+      "step2ShareInstaller": "Compartilhe o instalador com os jogadores!",
+      "step2ShareStandalone": "Compartilhe o executável com os jogadores!",
+      "step2InstallerDesc": "O instalador criará atalhos na área de trabalho/menu iniciar, diretório de instalação e pasta de saves",
+      "step2StandaloneDesc": "Eles só precisam baixar e executar — sem instalação necessária",
+      "step3Title": "Sistema de Saves:",
+      "step3Desc": "Seu jogo inclui:",
+      "step3Item1": "• Saves automáticos baseados em arquivo (persistentes entre sessões)",
+      "step3Item2": "• O progresso dos jogadores é salvo no computador deles",
+      "step3Item3": "• Funciona offline sem servidor",
+      "step4InstallerTitle": "Recursos do Instalador:",
+      "step4Item1": "• Seleção personalizada do diretório de instalação",
+      "step4Item2": "• Atalhos na Área de Trabalho e no Menu Iniciar",
+      "step4Item3": "• Desinstalador limpo incluído",
+      "step4Item4": "• Saves armazenados na pasta de dados do usuário",
+      "step5NoteTitle": "Nota:",
+      "step5NoteInstaller": "O instalador é específico por plataforma",
+      "step5NoteStandalone": "O executável é específico por plataforma",
+      "step5Platform": "Compile no Windows para .exe, Mac para .app, Linux para .AppImage"
+    },
+    "android": {
+      "step1Title": "Leve para o celular:",
+      "step1Desc": "Copie o .apk para o seu aparelho Android (cabo USB, nuvem ou e-mail).",
+      "step2Title": "Permita a instalação:",
+      "step2Desc": "Ao tocar no arquivo, o Android pode pedir permissão para instalar desta origem — permita.",
+      "step3Title": "Instale e jogue:",
+      "step3Desc": "Toque no .apk para instalar e abra seu jogo.",
+      "note": "Mais opções de publicação automatizada virão em uma atualização futura."
+    }
+  },
+  "error": {
+    "title": "Falha na Compilação",
+    "unknown": "Ocorreu um erro desconhecido",
+    "commonFixes": "Correções comuns:",
+    "fix1": "Verifique se seu projeto tem pelo menos uma cena",
+    "fix2": "Confirme que todos os assets estão carregados corretamente",
+    "fix3": "Tente fechar e reabrir o aplicativo",
+    "tryAgain": "Tentar Novamente"
+  },
+  "androidBuild": {
+    "name": "Android",
+    "desc": "App instalável para celulares e tablets Android (.apk)",
+    "infoTitle": "App Android (.apk)",
+    "intro": "Empacota seu jogo como um app Android nativo que instala e roda em celulares e tablets — toques em vez de cliques, com saves guardados no aparelho, igual à versão para desktop.",
+    "item1": "Roda totalmente offline depois de instalado",
+    "item2": "Saves e progresso ficam no aparelho (sem limites de tamanho do navegador)",
+    "item3": "Paisagem ou retrato — você escolhe",
+    "item4": "Compartilhe o arquivo .apk diretamente com os jogadores",
+    "publishingLater": "Mais opções de publicação automatizada virão em uma atualização futura.",
+    "sideloadTitle": "📲 Instalando o aplicativo (leia isto)",
+    "sideloadNotice": "Quando você ou um jogador instalar este .apk, o Android exibirá um aviso de \"aplicativos desconhecidos\" / Play Protect e pedirá permissão para instalar. Isso é totalmente normal para qualquer aplicativo instalado fora da Google Play Store — NÃO significa que seu jogo é inseguro. Basta tocar para permitir.",
+    "playStoreTitle": "🏪 Publicando na Google Play Store",
+    "playStoreNotice": "A Play Store exige etapas extras e avançadas que esta criação com um clique ainda não faz: um formato de arquivo diferente (um Android App Bundle / .aab), uma chave de assinatura que você cria, possui e faz backup, e uma conta no Google Play Console (taxa única de US$ 25). Você não pode converter este .apk finalizado em um envio para a Play Store — ele teria que ser recriado como um .aab com sua própria chave (por exemplo, no Android Studio). Criações com um clique para a Play Store estão planejadas para uma atualização futura do Flourish.",
+    "desktopOnly": "As builds Android só estão disponíveis na versão para desktop do Flourish."
+  },
+  "androidConfig": {
+    "title": "Detalhes do app",
+    "appName": "Nome do app",
+    "packageName": "Nome do pacote",
+    "packageHint": "Um id único como com.seunome.nomedojogo",
+    "packageInvalid": "Use um id único como com.seunome.jogo (letras minúsculas e pontos)",
+    "version": "Versão",
+    "orientation": "Orientação",
+    "orientationLandscape": "Paisagem",
+    "orientationPortrait": "Retrato",
+    "orientationAuto": "Automática (girar)"
+  },
+  "androidFormat": {
+    "title": "Formato da build",
+    "apkName": "APK — instalação direta",
+    "apkDesc": "Compartilhe e instale em qualquer lugar (itch.io, download direto). Não é aceito pela Play Store.",
+    "aabName": "AAB — Google Play",
+    "aabDesc": "App Bundle para você mesmo publicar na Google Play Store."
+  },
+  "androidPlayStore": {
+    "yourJobTitle": "⚠️ Esta publicação é sua — não do Flourish",
+    "yourJobBody": "O Flourish gera e assina o .aab, mas o envio para a Google Play Store é uma etapa que você mesmo faz — ela exige uma conta no Google Play Console e uma taxa única de US$ 25. Quando a build terminar, salvaremos um guia passo a passo E a sua chave de assinatura junto ao .aab, para você ter tudo o que precisa.",
+    "guide": "COMO PUBLICAR SEU JOGO NA GOOGLE PLAY STORE\n===========================================\n\nO Flourish gerou e assinou um Android App Bundle (.aab) para você. O Flourish\nNÃO o envia para a Play Store — essa etapa final é sua e exige uma conta de\ndesenvolvedor do Google Play. Veja exatamente o que fazer.\n\nO QUE HÁ NESTA PASTA\n  - seu arquivo .aab ............... o bundle que você envia à Google Play\n  - ..._upload-key.keystore ....... sua chave de assinatura (FAÇA BACKUP!)\n  - ..._SIGNING_KEY_BACKUP.txt .... o alias + a senha dessa chave\n\nPASSO 1 - Crie uma conta de desenvolvedor do Google Play\n  Acesse https://play.google.com/console e cadastre-se. Há uma taxa única\n  de registro de US$ 25 (você paga apenas uma vez).\n\nPASSO 2 - Crie seu app\n  No Play Console clique em \"Criar app\", informe o nome do jogo, escolha o\n  tipo de app e gratuito/pago, e aceite as declarações.\n\nPASSO 3 - Envie o .aab\n  Abra Versão (Release). Para testar de forma privada primeiro escolha\n  Testes > Teste interno; para publicar escolha Produção. Crie uma versão\n  e envie seu arquivo .aab.\n\nPASSO 4 - Assinatura de apps do Google Play (importante)\n  O Google gerencia com segurança a chave que assina seu app para os\n  jogadores. A chave que o Flourish criou é sua \"chave de envio\" — você\n  assina cada envio com ela. MANTENHA-A SEGURA (veja o arquivo da chave).\n  Se a perder, é possível pedir ao Google para redefini-la, mas guardá-la\n  é muito mais fácil.\n\nPASSO 5 - Complete a ficha da loja\n  Adicione capturas de tela, um ícone, uma descrição, um link de política\n  de privacidade, o questionário de classificação de conteúdo e o público\n  -alvo. O console orienta cada item.\n\nPASSO 6 - Envie para análise\n  Envie para análise. A primeira análise pode levar alguns dias.\n\nATUALIZAÇÕES DEPOIS\n  Gere um novo .aab no Flourish com um número de versão MAIOR, assinado com\n  a MESMA chave de envio, e publique como uma nova versão.\n\nBOM SABER\n  O aviso de \"fontes desconhecidas\" que aparece ao instalar um .apk\n  diretamente NÃO acontece com apps instalados pela Play Store.\n\nAjuda oficial do Google (mais detalhes do que cabe aqui):\n  https://support.google.com/googleplay/android-developer\n",
+    "keyReadme": "SUA CHAVE DE ASSINATURA ANDROID - MANTENHA SEGURA\n=================================================\n\nEsta pasta contém a CHAVE DE ENVIO do seu app:\n\n  Arquivo da chave : {{keyFile}}\n  Alias            : {{alias}}\n  Senha            : {{password}}\n  (a senha da chave é a mesma senha do keystore)\n\nPOR QUE IMPORTA\n  Você assina cada envio à Google Play com esta chave e precisa usar a MESMA\n  chave para publicar ATUALIZAÇÕES depois. Se a perder, é possível pedir ao\n  Google para redefinir sua chave de envio (Play Console > seu app >\n  Configuração > Integridade do app), mas dá trabalho — apenas guarde-a.\n\nO QUE FAZER\n  - Copie este arquivo de chave e esta nota para um lugar seguro: um\n    gerenciador de senhas, um drive de backup ou armazenamento na nuvem.\n  - NÃO os compartilhe publicamente. Qualquer pessoa com o arquivo da chave\n    + a senha pode assinar envios como você, então trate-os como uma senha.\n\nEsta é a mesma chave que o Flourish reutiliza em cada build neste computador,\nentão suas builds .apk e .aab já a compartilham.\n"
+  },
+  "androidGate": {
+    "title": "Configuração única do Android",
+    "body": "Compilar para Android precisa do conjunto de ferramentas Android (Java, o SDK do Android e o Gradle). O Flourish configura isso para você automaticamente — mas é um download único de cerca de {{size}} GB (cerca de {{disk}} GB depois de descompactado).",
+    "installerLite": "Baixamos agora em vez de embutir para que o instalador do Flourish continue pequeno e rápido.",
+    "oneTime": "Você faz isso só uma vez. Toda build Android depois disso funciona offline.",
+    "downloading": "Configurando as ferramentas Android (única vez)…",
+    "continue": "Baixar e continuar",
+    "cancel": "Cancelar"
+  }
+}
