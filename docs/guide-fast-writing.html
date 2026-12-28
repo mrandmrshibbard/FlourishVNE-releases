@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write Scenes Quickly — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Write Scenes Quickly</span>
+  </div>
+  <nav>
+    <a href="#where-to-find-it">Where to find it</a>
+    <a href="#type-your-first-lines">Type your first lines</a>
+    <a href="#choose-who-speaks">Choose who speaks</a>
+    <a href="#make-new-characters-as-you-write">Make new characters as you write</a>
+    <a href="#choose-where-lines-go">Choose where lines go</a>
+    <a href="#paste-many-lines-at-once">Paste many lines at once</a>
+    <a href="#paste-into-a-dialogues-text">Paste into a Dialogue's text</a>
+    <a href="#undo-and-changing-your-mind">Undo and changing your mind</a>
+    <a href="#tips">Tips</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Write Scenes Quickly</h1>
+  <p class="subtitle">Type a scene the way you would in a document: one line after another, without adding each Dialogue command by hand. Flourish turns every line you type into a Dialogue command, spoken by the character you name.</p>
+  <p>This guide covers the <strong>Type a line…</strong> box, choosing who speaks, making new characters as you write, and pasting many lines at once. If your whole story is already written somewhere else, see <strong><a href="guide-script-import.html">Import a Script</a></strong> instead.</p>
+  <h2 id="where-to-find-it">Where to find it</h2>
+  <ol>
+  <li>Open the <strong>Scenes</strong> tab and select a scene in the Scenes panel.</li>
+  <li>Look under the scene's list of commands. There's a box that says <strong>Type a line… (June: Hi there.)</strong>.</li>
+  <li>To the left of the box is a list called <strong>Who speaks</strong>. It shows who will say the next line.</li>
+</ol>
+  <p>Under the box, a short line reminds you how it works: <strong>Enter adds it · Tab changes who speaks · paste several lines at once</strong>. It also tells you where the next line will go, for example <strong>Adds at the end of the scene</strong>.</p>
+  <h2 id="type-your-first-lines">Type your first lines</h2>
+  <p>Try this in an empty scene:</p>
+  <ol>
+  <li>Click the <strong>Type a line…</strong> box.</li>
+  <li>Type <code>June: Hi there.</code> and press <strong>Enter</strong>.</li>
+</ol>
+  <p>A Dialogue command appears in the list: June says "Hi there." The box empties and stays ready.</p>
+  <ol>
+  <li>Type <code>Did you bring the map?</code> (no name this time) and press <strong>Enter</strong>.</li>
+</ol>
+  <p>June says this line too. The speaker stays the same until you change it.</p>
+  <ol>
+  <li>Type <code>Kit: Of course I did.</code> and press <strong>Enter</strong>.</li>
+</ol>
+  <p>Now Kit speaks, and Kit stays the speaker for the next line.</p>
+  <ol>
+  <li>Type <code>Narrator: The rain stops.</code> and press <strong>Enter</strong>.</li>
+</ol>
+  <p>This line has no speaker: it's narration.</p>
+  <p>Each line is a normal Dialogue command. Click it to change its text, voice, effects or anything else in the side panel, exactly as if you had added it the usual way.</p>
+  <h2 id="choose-who-speaks">Choose who speaks</h2>
+  <p>There are three ways to change the speaker:</p>
+  <ul>
+  <li><strong>Type a name before a colon</strong>, like <code>Kit: Hello.</code> Capitals don't matter for characters you already have: <code>kit: hello</code> is Kit too. The full-width colon <code>：</code> works as well, for Japanese and Chinese.</li>
+  <li><strong>Press Tab</strong> in the box. Each press moves to the next speaker: the narrator, then each character who already speaks in this scene. In a scene where nobody speaks yet, Tab goes through all your characters.</li>
+  <li><strong>Pick from the Who speaks list</strong> next to the box. It lists the narrator and every character.</li>
+</ul>
+  <p>To write narration, type <code>Narrator:</code> before the line, pick <strong>Narrator</strong> in the list, or press Tab until the list shows the narrator. The word Narrator works in several languages, for example Narrador, Erzähler and Narrateur.</p>
+  <h3>What counts as a name</h3>
+  <p>Flourish only treats the words before a colon as a name when they look like one. That way, a sentence such as "Then he said: go away" stays a normal line.</p>
+  <p>The words before the colon count as a name when they are:</p>
+  <ul>
+  <li>the name of a character you already have (any capitals), or the word Narrator;</li>
+  <li>up to three words that each start with a capital letter, like <code>June</code>, <code>Old Man</code> or <code>KIT</code>;</li>
+  <li>in a language without capitals (Japanese, Chinese and so on), up to 12 characters with no spaces.</li>
+</ul>
+  <p><code>???</code> counts as a name too, and so does an emoji. Numbers alone don't. Everything else stays part of the line. For example, <code>the time: 10pm</code>, <code>12:30. The phone rings.</code> and <code>See https://example.com</code> are narration, not speakers.</p>
+  <h2 id="make-new-characters-as-you-write">Make new characters as you write</h2>
+  <p>When you type a name that isn't a character yet, Flourish asks before doing anything:</p>
+  <blockquote><strong>"Rae" isn't a character yet.</strong> <strong>Make a new character</strong> · <strong>Keep it as narration</strong></blockquote>
+  <ul>
+  <li><strong>Make a new character</strong> adds Rae to your Characters tab and adds the line, spoken by Rae. The new character has no pictures yet. Add them later in the <strong>Characters</strong> tab; the lines already know who speaks them.</li>
+  <li><strong>Keep it as narration</strong> adds the whole line, name and all, as narration. Use this when the "name" was really the start of a sentence.</li>
+</ul>
+  <p>Nothing is added until you choose.</p>
+  <h2 id="choose-where-lines-go">Choose where lines go</h2>
+  <p>New lines go <strong>after the selected command</strong>. With nothing selected, they go <strong>at the end of the scene</strong>. The line under the box always says which: <strong>Adds after line 4</strong> or <strong>Adds at the end of the scene</strong>.</p>
+  <p>To write in the middle of a scene, click the command your new lines should follow, then type. Each new line becomes the selected command, so the next line goes right after it and your lines stay in order.</p>
+  <h2 id="paste-many-lines-at-once">Paste many lines at once</h2>
+  <p>You can paste a whole conversation, from a document, a chat or a notes app.</p>
+  <ol>
+  <li>Copy the lines. For example:</li>
+</ol>
+  <p><code></code><code> June: You came! You sit down across from her. Rae: Is this seat free? June: For you? Always. </code><code></code></p>
+  <ol>
+  <li>Click the <strong>Type a line…</strong> box and paste (<strong><kbd>Ctrl+V</kbd></strong>).</li>
+  <li>A preview opens: <strong>Add these 4 lines?</strong> It lists every line with who says it. Lines without a name are narration, and empty lines are left out.</li>
+  <li>If some names aren't characters yet, they're listed under <strong>These names aren't characters yet. Ticked ones become new characters; the rest stay as narration.</strong> Untick any that aren't really names.</li>
+  <li>Click <strong>Add 4 lines</strong> (or <strong>Cancel</strong>).</li>
+</ol>
+  <p>If you already typed something in the box, it's joined with the first pasted line, as in any document: type <code>June: </code>, paste, and June says the first line.</p>
+  <p>All the lines go in at once, after the selected command or at the end of the scene. <strong>One Undo removes the whole paste</strong>, so you can try it without worry.</p>
+  <h2 id="paste-into-a-dialogues-text">Paste into a Dialogue's text</h2>
+  <p>If you paste several lines into the text of a Dialogue command in the side panel, Flourish notices and asks:</p>
+  <blockquote><strong>That's 3 lines. Make them separate lines?</strong> <strong>Make 3 lines</strong> · <strong>Keep as one</strong></blockquote>
+  <p><strong>Make 3 lines</strong> turns them into separate Dialogue commands, reading names the same way as the box. If the Dialogue you pasted into was empty (or still said "New dialogue..."), the new lines take its place. <strong>Keep as one</strong> leaves all the text in that one Dialogue, line breaks included.</p>
+  <h2 id="undo-and-changing-your-mind">Undo and changing your mind</h2>
+  <ul>
+  <li>Each typed line is one step: <strong><kbd>Ctrl+Z</kbd></strong> removes the last line you added.</li>
+  <li>A paste of many lines is also one step: one <strong><kbd>Ctrl+Z</kbd></strong> removes all of them.</li>
+  <li>New characters made while writing are part of the same step, so Undo removes them as well.</li>
+</ul>
+  <h2 id="tips">Tips</h2>
+  <ul>
+  <li><strong>Write first, stage later.</strong> Type the whole conversation, then go back and add backgrounds, Show Character commands, music and choices between the lines.</li>
+  <li><strong>Keep your hands on the keyboard.</strong> Enter adds a line and Tab changes who speaks, so you rarely need the mouse.</li>
+  <li><strong>Use exact names.</strong> "June" and "June Park" are different characters. If a character's name in the Characters tab is "June Park", type <code>June Park:</code>, or rename the character first.</li>
+  <li><strong>Bigger pieces of writing?</strong> If a whole scene or story is in a document, with choices and stage directions, use <strong><a href="guide-script-import.html">Import a Script</a></strong>. It reads the same <code>Name: line</code> style plus backgrounds, music and choices.</li>
+</ul>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>My line became narration, with the name in the text.</strong> The name didn't look like a name: for example it starts with a small letter, or has more than three words. Use a character's exact name, start it with a capital letter, or pick the speaker from the Who speaks list and type the line without a name.</p>
+  <p><strong>A sentence with a colon was read as a new name.</strong> When Flourish asks, choose <strong>Keep it as narration</strong>. When pasting, untick that name in the preview.</p>
+  <p><strong>The new line appeared in the wrong place.</strong> Lines go after the selected command. Click the command they should follow and type again. To add at the end instead, click the command list (not the box) and press <strong>Escape</strong> to clear the selection. Undo removes the misplaced line.</p>
+  <p><strong>I pasted and nothing was asked.</strong> A single line is pasted into the box like any text; press <strong>Enter</strong> to add it. The preview only opens for two or more lines.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

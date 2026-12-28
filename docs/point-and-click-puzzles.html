@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point-and-Click Puzzles — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Point-and-Click Puzzles</span>
+  </div>
+  <nav>
+    <a href="#choose-your-tools">Choose your tools</a>
+    <a href="#tutorial-find-the-key-and-open-the-door">Tutorial: find the key and open the door</a>
+    <a href="#add-an-inventory">Add an inventory</a>
+    <a href="#make-a-drag-and-drop-puzzle">Make a drag-and-drop puzzle</a>
+    <a href="#make-one-picture-with-many-clickable-areas">Make one picture with many clickable areas</a>
+    <a href="#put-a-puzzle-directly-in-a-scene">Put a puzzle directly in a scene</a>
+    <a href="#other-puzzle-ideas">Other puzzle ideas</a>
+    <a href="#change-a-background-or-show-a-picture-with-actions">Change a background or show a picture with actions</a>
+    <a href="#look-around-a-wide-room">Look around a wide room</a>
+    <a href="#make-the-puzzle-comfortable-to-play">Make the puzzle comfortable to play</a>
+    <a href="#test-and-troubleshoot">Test and troubleshoot</a>
+    <a href="#use-keys-for-puzzle-actions">Use keys for puzzle actions</a>
+    <a href="#move-an-object-with-keys-or-touch">Move an object with keys or touch</a>
+    <a href="#trigger-a-doorway-by-moving-into-it">Trigger a doorway by moving into it</a>
+    <a href="#give-a-puzzle-object-dialogue">Give a puzzle object dialogue</a>
+    <a href="#add-a-merchant-with-a-30-chance-to-appear">Add a merchant with a 30% chance to appear</a>
+    <a href="#more-help">More help</a>
+    <a href="#add-a-custom-particle-effect">Add a custom particle effect</a>
+    <a href="#add-pointer-effects-and-click-sounds">Add pointer effects and click sounds</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="feature-workflows.html">Feature Workflows</a>
+      <a href="character-poses-and-expressions.html">Character Layers, Expressions &amp; Poses</a>
+      <a href="dialogue-and-encounters.html">Dialogue &amp; Clickable Characters</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Point-and-Click Puzzles</h1>
+  <p class="subtitle">Build an explorable room, find a key, unlock a door, and expand into inventory and drag-and-drop puzzles using Flourish's visual tools. No scripts required.</p>
+  <h2 id="choose-your-tools">Choose your tools</h2>
+  <p>A puzzle combines something the player can interact with, a memory of what they have done, and an outcome. In Flourish, those are <strong>hot spots or interactive elements</strong>, <strong>variables</strong>, and <strong>actions</strong>.</p>
+  <table>
+<thead><tr><th>What you want</th><th>Tool to use</th></tr></thead>
+<tbody>
+<tr><td>Click a door or investigate part of a background</td><td><strong>Hot Spot</strong>, with the <strong>Click</strong> trigger</td></tr>
+<tr><td>Click a separate object, such as a key</td><td>An <strong>interactive element</strong> with a picture and Click Actions, or a picture with a Hot Spot over it</td></tr>
+<tr><td>Make several clickable areas on one picture</td><td><strong>Image Map</strong>, or an interactive element of the type <strong>Interactive Image</strong></td></tr>
+<tr><td>Drag a piece onto its matching outline</td><td>An interactive element with <strong>Draggable by player</strong>, plus a Hot Spot with <strong>Drag &amp; Drop</strong></td></tr>
+<tr><td>Remember that a clue was found or a door opened</td><td>A <strong>Yes/No variable</strong></td></tr>
+<tr><td>Require an item before an action works</td><td>An item quantity or variable checked by a <strong>condition</strong></td></tr>
+<tr><td>Carry objects between rooms</td><td><strong>Systems → Items</strong> and an inventory screen</td></tr>
+<tr><td>Use a key to open a door or change rooms</td><td><strong>Player controls → Add key action</strong></td></tr>
+<tr><td>Finish after all pieces are placed</td><td>The screen's <strong>Win Condition</strong></td></tr>
+</tbody>
+</table>
+  <p><strong>Scenes or screens?</strong> A scene is your story's sequence of commands. A screen is a layout of pictures, text, buttons, and interactive areas. For a first puzzle, build the room as a <strong>screen</strong>, then open it from a scene with <strong>Show Screen</strong>. The story can wait there while the player explores.</p>
+  <p>Scene commands such as <strong>Show Hot Spot</strong> are useful when interaction belongs directly in a story scene. There is a separate example below.</p>
+  <p>This guide uses English editor labels. Translated labels or older releases may differ. If you are learning inside an existing project, save a separate practice copy first.</p>
+  <h2 id="tutorial-find-the-key-and-open-the-door">Tutorial: find the key and open the door</h2>
+  <p>The player enters a study. Clicking the locked door gives a hint. Picking up a key removes it from the room. Clicking the door again finishes the puzzle and continues the story.</p>
+  <p>You need a room picture and, optionally, a separate key picture. A plain background and a text label saying “Key” also work while you learn. You do not need an inventory for this first version.</p>
+  <h3>1. Make the puzzle's memory</h3>
+  <p>Open <strong>Variables</strong>, add these three variables, and select each to set its properties:</p>
+  <table>
+<thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Scope</th><th>What it remembers</th></tr></thead>
+<tbody>
+<tr><td>Key found</td><td>Yes/No</td><td>No / Off</td><td>Global</td><td>The player has picked up the key</td></tr>
+<tr><td>Locked hint</td><td>Yes/No</td><td>No / Off</td><td>Global</td><td>The player has tried the locked door</td></tr>
+<tr><td>Door opened</td><td>Yes/No</td><td>No / Off</td><td>Global</td><td>This puzzle is complete</td></tr>
+</tbody>
+</table>
+  <p><strong>Global</strong> remembers progress when changing rooms during this playthrough. <strong>Persistent</strong> also remembers across new games, so leave these puzzle variables Global. Local variables reset when the scene changes.</p>
+  <p>Names such as “Key found” are names you choose in the editor; they are not code you must type into a script.</p>
+  <h3>2. Create the room screen</h3>
+  <ol>
+  <li>Open <strong>UI → Screens</strong>, add a new screen, and name it <strong>Study puzzle</strong>. Keep your title, pause, save, and load screens separate.</li>
+  <li>Select the screen itself to open <strong>Screen Properties</strong>. Choose your room picture as its background, or use a plain color for now.</li>
+  <li>Leave <strong>Continuous HUD</strong> off. This room should appear when the story opens it.</li>
+  <li>Leave <strong>Doesn't Block Scene Advancement</strong> off. The story should wait until this puzzle screen closes.</li>
+  <li>Leave <strong>Click Through</strong> off, so clicking empty space does not click the story beneath the room.</li>
+  <li>Leave <strong>Show Dialogue</strong> off for this exercise. We will use Text elements for room hints.</li>
+  <li>Leave <strong>When this screen closes</strong> on <strong>Default</strong>. When opened by a blocking Show Screen command, closing it lets that command finish.</li>
+</ol>
+  <p>Add a <strong>Text</strong> element that says “Find a way out of the study.” Place it somewhere it will not cover the key or door.</p>
+  <h3>3. Make the key collectible</h3>
+  <ol>
+  <li>Add an <strong>Image</strong> element and choose the key picture. Position it on a desk or shelf. If you have no key art yet, use a <strong>Text</strong> element reading “Key.”</li>
+  <li>Give that image or label a visibility condition: <strong>Key found → is off</strong>. A Yes/No condition may instead show “is No,” depending on its labels.</li>
+  <li>Select the screen, open <strong>Interactivity</strong>, and choose <strong>Add Hot Spot</strong>. You can also use <strong>Hot Spot</strong> on the screen's element toolbar.</li>
+  <li>Name the hot spot <strong>Pick up key</strong>. Move and resize it to cover the key. Keep it above the key artwork in the layer order so it receives the click.</li>
+  <li>Set <strong>Trigger</strong> to <strong>Click</strong> and add the same <strong>Visibility Condition</strong>: <strong>Key found → is off</strong>.</li>
+  <li>Under <strong>Trigger Actions</strong>, add <strong>Set Variable</strong>. Choose <strong>Key found</strong>, use the operation that sets its value, and choose <strong>Yes / On</strong>.</li>
+  <li>Optionally add <strong>Play Sound</strong> before Set Variable for a pickup sound.</li>
+</ol>
+  <p>The hot spot and key picture now both disappear after collection. The shared condition also prevents collecting the same key repeatedly.</p>
+  <div class="tip"><strong>Tip:</strong> A hot spot is a clickable area, not the picture itself. Removing it cannot erase a key painted into your room background. Use a separate key image if the key should visibly disappear.</div>
+  <h3>4. Give the locked door a helpful response</h3>
+  <ol>
+  <li>Add another hot spot over the door. Name it <strong>Door — locked</strong> and set its trigger to <strong>Click</strong>.</li>
+  <li>Set its <strong>Visibility Condition</strong> to <strong>Key found → is off</strong>.</li>
+  <li>Give it a <strong>Set Variable</strong> action that sets <strong>Locked hint</strong> to <strong>Yes / On</strong>.</li>
+  <li>Add a <strong>Text</strong> element saying “The door is locked. There must be a key nearby.”</li>
+  <li>Give this text two conditions joined with <strong>AND</strong>: <strong>Locked hint → is on</strong> and <strong>Key found → is off</strong>.</li>
+</ol>
+  <p>The player gets feedback instead of a click that appears to do nothing. The hint disappears when they find the key.</p>
+  <h3>5. Let the key open the door</h3>
+  <ol>
+  <li>Add another hot spot covering the same door. Name it <strong>Door — with key</strong>, with trigger <strong>Click</strong>.</li>
+  <li>Give it the opposite <strong>Visibility Condition</strong>: <strong>Key found → is on</strong>.</li>
+  <li>Add <strong>Set Variable → Door opened → Yes / On</strong>.</li>
+  <li>Add <strong>Close Screen</strong> as the final action, and select <strong>Study puzzle</strong> as the screen to close.</li>
+  <li>Optionally place an unlock <strong>Play Sound</strong> action before those actions.</li>
+</ol>
+  <p>The two door hot spots share a position but have opposite conditions, so only one is available at a time. You do not have to write an “if/else” script.</p>
+  <p>For clearer feedback, add a Text element saying “You found the key. Try the door.” Give it the condition <strong>Key found → is on</strong>.</p>
+  <h3>6. Open the puzzle from your story</h3>
+  <p>In <strong>Scenes</strong>, create or select the scene where the player enters the study. Add this sequence:</p>
+  <table>
+<thead><tr><th>Order</th><th>Command</th><th>Setup</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Dialogue</td><td>“Let's look around.”</td></tr>
+<tr><td>2</td><td>Show Screen</td><td>Choose <strong>Study puzzle</strong></td></tr>
+<tr><td>3</td><td>Dialogue</td><td>“The key turns, and the door opens.”</td></tr>
+<tr><td>4, optional</td><td>Jump to Scene</td><td>Choose your next room or story scene</td></tr>
+</tbody>
+</table>
+  <p>Run <strong>Test Play</strong> from the scene's beginning. After the first dialogue, the room opens and the scene waits. Finding the key and clicking the door closes the room and reaches the success dialogue.</p>
+  <p>For this exercise, do not add a general-purpose Close button: it would let the player leave before solving the puzzle. If you later allow leaving and returning, use <strong>Door opened</strong> to decide whether to run the success dialogue or return to exploration.</p>
+  <h3>7. Check your result</h3>
+  <p>Start a fresh playthrough and try this order:</p>
+  <ol>
+  <li>Click the door before collecting the key: the hint should appear and the room should stay open.</li>
+  <li>Click the key: the key and its hot spot should disappear, and the “found the key” message should appear.</li>
+  <li>Click where the key used to be: it should not award another pickup.</li>
+  <li>Click the door: the screen should close and the success dialogue should play.</li>
+  <li>Start a new game: the key should be back and the door should be locked again.</li>
+</ol>
+  <p>Use the preview's <strong>Variables</strong> tracker to watch Key found, Locked hint, and Door opened change. The editor canvas helps position things; <strong>Test Play</strong> is where you test the player's interactions.</p>
+  <h2 id="add-an-inventory">Add an inventory</h2>
+  <p>Once the first puzzle works, you can turn the key into an item the player carries between rooms.</p>
+  <ol>
+  <li>In <strong>Systems → Items</strong>, create <strong>Brass key</strong>, choose its icon, and set its starting quantity to <strong>0</strong>.</li>
+  <li>Add <strong>Give Item → Brass key → 1</strong> to the pickup hot spot, before setting <strong>Key found</strong> to On. Keep the Key found condition so the player cannot repeatedly collect it.</li>
+  <li>In <strong>Systems → Inventory</strong>, choose <strong>Create inventory screen</strong>. Review the proposed screen and apply it. Arrange the generated inventory as you like.</li>
+  <li>Add an Inventory button to the room and give it <strong>Toggle Screen</strong>, targeting that inventory screen. Keep the inventory's close control so the player can return to the room.</li>
+  <li>Test that collecting the key adds exactly one Brass key to the inventory.</li>
+</ol>
+  <p>If the key can later be spent or lost, check its <strong>quantity variable is at least 1</strong> when opening a lock, rather than relying only on Key found. The item editor shows the variable used for its quantity. Key found can continue to mean “this room's pickup has already been collected.”</p>
+  <h3>Use a carried key on a lock</h3>
+  <p>This is an alternative to automatically using the key when clicking the door:</p>
+  <ol>
+  <li>In Brass key's <strong>Use &amp; interaction</strong> settings, enable <strong>Usable</strong> and <strong>Click and drag to use</strong>. Give it the <strong>Drag tag</strong> <code>study-key</code>.</li>
+  <li>Choose whether <strong>Using decreases the count by one (consumable)</strong> should be on. Turn it off for a reusable key or tool.</li>
+  <li>Replace the door's successful Click interaction with a hot spot whose trigger is <strong>Drag &amp; Drop</strong> and whose <strong>Accept objects tagged</strong> value is <code>study-key</code>. Do not leave a Click action that bypasses this step over the same lock.</li>
+  <li>Put <strong>Set Variable → Door opened → On</strong> and then <strong>Close Screen → Study puzzle</strong> on this drop zone.</li>
+  <li>In Test Play, open the inventory and press the key's <strong>Use</strong> control. The inventory closes and the key is carried on the pointer. <strong>Click the lock</strong> to use it there; this inventory workflow does not require holding the mouse button down.</li>
+</ol>
+  <p>The carried-item route applies the item's use effect and consumption on a successful use. Do not also subtract or destroy the key in the drop-zone actions unless you deliberately want an extra cost. Test wrong items and empty stock as well as the successful key.</p>
+  <p>If you give several keys the same tag, the zone can accept any of them. Use a distinct tag such as <code>study-key</code> when only one key should fit.</p>
+  <h2 id="make-a-drag-and-drop-puzzle">Make a drag-and-drop puzzle</h2>
+  <p>Use this for matching symbols, fitting pieces into outlines, or putting objects in the right containers. This is dragging an object already on the screen, rather than carrying it from an inventory.</p>
+  <ol>
+  <li>Create a separate practice screen and select <strong>Screen Properties → Interactivity → Add interactive element</strong>.</li>
+  <li>Choose <strong>Image</strong>, pick a puzzle-piece picture, and position it beside its intended destination.</li>
+  <li>In <strong>Behavior</strong>, enable <strong>Draggable by player</strong> and set <strong>Drag tag</strong> to <code>sun-piece</code>.</li>
+  <li>Enable <strong>Snap back if not on hot spot</strong> so an incorrect drop returns the piece.</li>
+  <li>Enable <strong>Snap to hot spot center</strong> if the piece should settle onto the matching outline. <strong>Hide on drop</strong> is available beneath that option if it should disappear instead.</li>
+  <li>Add a <strong>Hot Spot</strong> over the destination. Set its trigger to <strong>Drag &amp; Drop</strong> and <strong>Accept objects tagged</strong> to <code>sun-piece</code>.</li>
+  <li>Optionally add a success sound to the destination's Trigger Actions.</li>
+  <li>Repeat for other pieces, using different tags when each piece has a specific destination.</li>
+</ol>
+  <p>An empty acceptance setup can accept more objects than you intended. Use explicit tags for a matching puzzle and test a deliberately wrong piece.</p>
+  <h3>Finish when every piece is placed</h3>
+  <p>In <strong>Screen Properties → Win Condition</strong>, choose <strong>All Elements Placed</strong>. Add completion actions such as setting a Global Yes/No variable called <strong>Puzzle solved</strong>, then <strong>Close Screen</strong>. Open the screen with Show Screen just as in the room tutorial.</p>
+  <p>Set <strong>When to run win actions</strong> to <strong>Once per playthrough</strong> for a one-time reward. Choose <strong>Once each time this screen opens</strong> only if solving it again should award that result again. The legacy repeat option can run rewards again when other values update.</p>
+  <p>This checks <strong>all draggable elements on that screen</strong>, so keep unrelated draggable decorations on a different screen. A variable-based Win Condition is another option when completion depends on a counter or flag instead of placement. In its comparison list, <code>==</code> means “is equal to” and <code>&gt;=</code> means “is at least.”</p>
+  <p>Keep a puzzle's lasting result in a Global variable, and decide what should happen on a return visit. Test saving partway through and after completion; each screen's resume/restart option decides whether its interaction details resume or restart.</p>
+  <h2 id="make-one-picture-with-many-clickable-areas">Make one picture with many clickable areas</h2>
+  <p>An <strong>Image Map</strong> is useful for a room illustration, a world map, a machine panel, or a picture with several clues.</p>
+  <ol>
+  <li>Select your screen and open <strong>Screen Properties → Interactivity → Add Image Map</strong>.</li>
+  <li>In the image-map editor, choose the background picture.</li>
+  <li>Add areas over the parts the player should interact with. Use rectangles or circles, or <strong>Draw it</strong> for an irregular outline.</li>
+  <li>Give areas clear names, such as <strong>Bookshelf clue</strong>, <strong>Locked drawer</strong>, and <strong>Exit door</strong>.</li>
+  <li>Set each area's actions and any conditions. One can reveal a clue, another can set a variable, and another can jump to a scene.</li>
+  <li>Choose <strong>Done</strong> to apply your changes. <strong>Cancel</strong> discards the draft.</li>
+</ol>
+  <p>You can also set an interactive element's <strong>Element Type</strong> to <strong>Interactive Image</strong> and edit its list of regions. Regions give one picture several click targets; <strong>Draggable by player</strong> moves the whole element. Start with one of these interaction styles before combining them.</p>
+  <h2 id="put-a-puzzle-directly-in-a-scene">Put a puzzle directly in a scene</h2>
+  <p>You can use <strong>Show Hot Spot</strong> without a separate room screen. For a simple switch:</p>
+  <ol>
+  <li>Create a Global Yes/No variable <strong>Switch pressed</strong>, default Off.</li>
+  <li>In the scene, add <strong>Set Background</strong> for the room.</li>
+  <li>Add <strong>Show Hot Spot</strong>, position it over the switch, and choose the <strong>Click</strong> trigger.</li>
+  <li>Give it <strong>Set Variable → Switch pressed → On</strong>. Leave <strong>Advance on click</strong> off for this example.</li>
+  <li>After Show Hot Spot, add <strong>Wait</strong> and choose <strong>Until a condition is true (live)</strong>. Set that waiting condition to <strong>Switch pressed → is on</strong>.</li>
+  <li>Add <strong>Hide Hot Spot</strong>, selecting the switch hot spot, then your success dialogue or next scene.</li>
+</ol>
+  <p>The live condition keeps the story at the puzzle until the switch is used. An ordinary “wait for a click” is different: clicking elsewhere may satisfy it. If this puzzle should repeat, deliberately reset Switch pressed before showing it again. If it should stay solved, use that flag to skip the setup on a return visit.</p>
+  <h2 id="other-puzzle-ideas">Other puzzle ideas</h2>
+  <table>
+<thead><tr><th>Idea</th><th>Build it from</th></tr></thead>
+<tbody>
+<tr><td>Search a room for three clues</td><td>One Yes/No flag per clue; a finish button with all three conditions joined by AND</td></tr>
+<tr><td>Enter a safe code</td><td>A Text Input bound to a Text variable; an Enter button that checks the answer and provides wrong-answer feedback</td></tr>
+<tr><td>Repair a machine</td><td>Draggable parts, matching drop zones, and a completion flag</td></tr>
+<tr><td>Travel between rooms</td><td>Door hot spots with Jump to Scene actions; Global variables for progress</td></tr>
+<tr><td>Reuse an inspection response</td><td>A Common Event called by several hot spots</td></tr>
+<tr><td>Reveal a hidden picture</td><td>The wipe-away/reveal tools under Mini Games; see the Feature Workflows guide</td></tr>
+</tbody>
+</table>
+  <p>For a code with a leading zero, use a <strong>Text</strong> variable so <code>0427</code> stays four characters. Make failure feedback part of the design: a sound, hint, changed label, or visible response helps players understand what happened.</p>
+  <h2 id="change-a-background-or-show-a-picture-with-actions">Change a background or show a picture with actions</h2>
+  <p>Use <strong>Change Background</strong> and <strong>Show Image</strong> in a button, hot spot, choice, or other action list. These actions change the running game; they do not edit your room design.</p>
+  <p>For a door-opening sequence:</p>
+  <ol>
+  <li>Turn on <strong>Run in order</strong> for the door's whole action list and review the change. Existing lists keep their behavior until you choose this.</li>
+  <li>Add <strong>Change Background</strong>, select your open-door picture, and leave <strong>Where</strong> on the current scene or screen. Choose <strong>Fade</strong>, a duration in seconds, and <strong>Wait for transition</strong> if the next action should wait.</li>
+  <li>Add <strong>Show Image</strong>, click <strong>New picture</strong>, and name it, for example, “Light from doorway.” Choose its media and placement, then <strong>Save picture</strong>.</li>
+  <li>Add your sound, variable change, or next action. Test it with <strong>Test Play</strong>; use the usual <strong>X</strong> to leave.</li>
+</ol>
+  <p><strong>Pictures have names.</strong> Showing the same named picture again replaces that picture. Give two pictures different names if you want both visible, even when they use the same image. <strong>Hide Image → Use a named picture</strong> removes one. A named picture belongs to the scene or screen where it was shown and disappears when that owner closes or changes. A named screen must already be open.</p>
+  <p>The picture editor includes position and size in percentages of the scene/screen, fit, layer, opacity, and anchor. Anchor <strong>0</strong> is the left/top edge, <strong>0.5</strong> the center, and <strong>1</strong> the right/bottom edge. <strong>Available in</strong> can restrict a picture to a scene, screen, or common event, or share its definition across the project. <strong>Edit picture</strong> changes every use of that definition; <strong>Make a copy</strong> creates a separate one. Cancel discards the open picture draft. <strong>Remove picture</strong> opens the usual reference review before changing any connected actions.</p>
+  <p><strong>Background layers:</strong> a change replaces the base background. Extra planes stay visible, and a matching conditional background can still cover it. Choose <strong>Cover other background layers</strong> when the door change should take over. <strong>Restore original background</strong> returns to the authored backgrounds and their conditions. Look Around keeps its current view unless you select <strong>Reset Look Around</strong>.</p>
+  <p><strong>Videos:</strong> a named picture can use video. Local <strong>Play Video</strong> actions can also use a named picture, including their <strong>When the video ends, run</strong> actions. Choose mute, loop, start and end in seconds; end <strong>0</strong> means the full clip. Turn off <strong>Loop video</strong> to run its finished actions. Fullscreen videos keep their existing controls.</p>
+  <p><strong>Action order:</strong> an ordered list runs top to bottom, finishes called events before continuing, and uses the latest variable values. <strong>Wait for transition</strong> waits for media preparation and the fade, not for an entire video. Leave it off to start the next action together. A newer change to the same target replaces an unfinished one. Leaving the owner or cancelling a confirmation stops its remaining actions.</p>
+  <p>Saves made during events or transitions restore them. A screen set to restart on load restarts instead of restoring its pictures and pending actions. Your project file stores the picture definitions and action settings; Test Play changes never move your authored objects. Built games use the same behavior.</p>
+  <h2 id="look-around-a-wide-room">Look around a wide room</h2>
+  <p>You can let the player pan across a single background, like looking around an office or searching a room. You do not need separate parallax layers.</p>
+  <ol>
+  <li>Choose a background for your scene or screen. Open <strong>scene settings</strong>, or select the <strong>screen itself</strong> in the screen editor, and turn on <strong>Enable Look Around</strong>.</li>
+  <li>Click <strong>Add panning space</strong> if it appears. This enlarges the background to <strong>125%</strong> and starts the canvas preview. If your picture already has room to move, click <strong>Try movement</strong> instead.</li>
+  <li>Move your mouse near the left or right edge <strong>inside the picture</strong>. You should see the room move. Click <strong>Stop preview</strong> before editing objects. Use <strong>Test Play</strong> to try the same movement with your game running.</li>
+</ol>
+  <p><strong>Want more room?</strong> Increase <strong>Background size</strong>, or choose a wider picture. For a 1280 × 720 game, a 2560 × 720 still image gives roughly two views of horizontal space at <strong>100%</strong>. A picture matching the game frame has no travel at 100%; the editor now tells you when this is the case. Enlarging it crops the view to create movement without exposing empty edges. Nothing is enlarged automatically when you enable the feature.</p>
+  <p><strong>Choose the direction:</strong> use <strong>Left and right</strong>, <strong>Up and down</strong>, or <strong>Both directions</strong>. The canvas sliders let you reach the part of the room where you want to place pictures and hot spots. Moving these sliders or trying the preview changes only your editor view.</p>
+  <p><strong>Advanced settings</strong> contains optional fine controls. <strong>Move toward the edges</strong> keeps moving while the pointer is near an edge; <strong>Follow the pointer</strong> maps its position to the view; <strong>Click and drag the background</strong> lets the player pull the room around. On touchscreens, drag an empty part of the background. An <strong>Image Map</strong> counts as empty beside its areas: a drag there looks around, a tap is a click. <strong>Starting view</strong> sets where players begin: horizontal <strong>0%</strong> shows the left edge, <strong>50%</strong> the middle, and <strong>100%</strong> the right edge. Vertical starts work from top to bottom. Edge speed is measured in visible-view widths/heights per second and applies to edge control. Smoothing is in seconds; <strong>0</strong> responds immediately. The precise <strong>Room zoom</strong> value uses a multiplier: <strong>1.25×</strong> means <strong>125% Background size</strong>.</p>
+  <p>Use <strong>Test Play</strong> to test hot spots, objects, dialogue, and item drops, and check a built game too.</p>
+  <p><strong>What moves?</strong> Pictures, characters, buttons, and hot spots belonging to that room move together. Their position and size percentages refer to the <strong>whole room</strong>: 75% across a room two views wide is one and a half view widths from its left edge. Scene dialogue and separate HUD/menu screens remain fixed. If you enable Look Around on a screen, all of that screen's elements belong to the moving room; put fixed inventory controls on a separate HUD screen.</p>
+  <p>Dragging an interactive object still operates that object. Looking around on empty background does not advance dialogue or a click-to-continue Wait. Use the dialogue box, your puzzle controls, or the usual keyboard controls to continue the story. Pause menus stop room movement.</p>
+  <p><strong>Saving and returning:</strong> project saves keep your authored settings. Player saves keep the current view, and loading an older save without a recorded view uses the authored starting position. Revisiting a scene in the same game remembers its view. Closing and reopening a screen starts it at its authored position. A screen set to restart when a player save loads also restarts its view. New Game clears remembered views.</p>
+  <p><strong>Existing projects:</strong> Look Around is off unless you enable it. Turning it on changes the coordinate space for that room, so review existing object placement after enabling it. While enabled, it takes over from that room's parallax and Pan/Zoom movement. Those settings and your existing object values are retained; switching Look Around off restores the original coordinate space. Automatic sizing uses a still image; a color or video background uses the game frame as its base size, with extra travel available through Room zoom.</p>
+  <h2 id="make-the-puzzle-comfortable-to-play">Make the puzzle comfortable to play</h2>
+  <ul>
+  <li>Make click and drop areas forgiving. They can be larger than a small key or switch in the artwork.</li>
+  <li>Provide a click/tap way to read important clues. Hover alone is not suitable for touchscreens.</li>
+  <li>Use cursor changes, optional highlights, labels, and sound to suggest what can be used. Do not rely on color alone.</li>
+  <li>Keep hints and inventory controls away from important objects and doors.</li>
+  <li>Avoid putting story-changing actions on Hover: entering the area repeatedly can trigger them again.</li>
+  <li>For reusable puzzles, use one completion flag per object where possible. Repeated clicks should not award unlimited clues or items.</li>
+  <li>Give the player a clear route back from inventory, clue close-ups, and other sub-screens.</li>
+</ul>
+  <h2 id="test-and-troubleshoot">Test and troubleshoot</h2>
+  <table>
+<thead><tr><th>What happens</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>Clicking does nothing in the editor canvas</td><td>Run Test Play; the canvas is for selecting and positioning elements</td></tr>
+<tr><td>A hot spot does nothing in play</td><td>Check its trigger, conditions, action targets, and whether another element is covering it</td></tr>
+<tr><td>The story continues behind the puzzle</td><td>Leave Doesn't Block Scene Advancement off, and open this puzzle with Show Screen</td></tr>
+<tr><td>A screen covers the puzzle or catches its clicks</td><td>Check overlapping screens, Continuous HUD, Click Through, and element layers</td></tr>
+<tr><td>The key never disappears</td><td>Put the same visibility condition on both the picture and its hot spot; check that it is not painted into the background</td></tr>
+<tr><td>A drop is rejected</td><td>Check the object's Drag tag, the target's accepted tag, its Drag &amp; Drop trigger, and any item requirements</td></tr>
+<tr><td>The key is removed twice</td><td>Check whether automatic consumption and your own Destroy Item/subtraction action both run</td></tr>
+<tr><td>The success dialogue never plays</td><td>Put Close Screen last, target the puzzle screen, and check When this screen closes</td></tr>
+<tr><td>New Game starts with the puzzle solved</td><td>Check for Persistent scope or a default value already set to On</td></tr>
+<tr><td>Progress is lost on a return visit</td><td>Check for Local scope or setup actions that reset progress on every visit</td></tr>
+</tbody>
+</table>
+  <p>Test from the beginning as well as from a selected command. Starting partway through does not recreate every decision made in earlier scenes.</p>
+  <p>Also test saving and loading before collection, after collection, and after solving. Check the screen's resume/restart option too.</p>
+  <p>Before sharing your game, build it and repeat the same puzzle checks there, including touch input if you plan to support phones or tablets. This tutorial does not require optional machine translation or an internet connection.</p>
+  <h2 id="use-keys-for-puzzle-actions">Use keys for puzzle actions</h2>
+  <p>Open <strong>Player controls</strong> in the scene settings, screen properties, or <strong>In-Game UI</strong>. Scene controls belong to that scene; screen controls belong to that screen. In-Game UI controls apply across gameplay.</p>
+  <p>To let the player press E to open a door:</p>
+  <ol>
+  <li>Open the puzzle screen's properties and choose <strong>Add key action</strong>.</li>
+  <li>Name it <strong>Open door</strong>, choose <strong>Typed key</strong>, then click <strong>Choose a key</strong> and press E.</li>
+  <li>Leave <strong>On press</strong> selected. Add the same key/item conditions you use on the clickable door.</li>
+  <li>Add the door's actions in order: change its background or picture, update its variable, then change rooms if needed.</li>
+  <li>Turn on <strong>Show controls in game</strong> if you want a visible hint. Use Test Play, then test a built game too.</li>
+</ol>
+  <p>You can also use an arrow key to <strong>Jump To Scene</strong> or <strong>Go To Screen</strong>. Use <strong>Move with keys</strong> for continuous movement; a key action runs once per press or release.</p>
+  <p><strong>Typed key</strong> follows the key the player types. <strong>Key position</strong> follows that position even on a different keyboard layout. Changing the matching mode asks you to choose the key again.</p>
+  <p><strong>On release</strong> runs only after an accepted press in the same place. Pausing, switching windows, loading a save or leaving the scene/screen cancels a held release. Long action lists finish before the same control can run again.</p>
+  <p>The top screen gets the first chance to use a key. A modal screen blocks controls underneath; a screen with <strong>Click Through</strong> passes unclaimed keys to eligible screens beneath, then the scene, then game-wide controls. A screen that pauses its scene still has working controls of its own. Real pause menus, history, typing, focused widgets and mini games keep their own keyboard behavior. Space/Enter also belong to active input-wait commands before key actions. Esc, Tab, modifier combinations and function keys cannot be assigned to a new key action.</p>
+  <p>Use the arrows beside a control to change its priority within that owner. Warnings explain overlapping shortcuts. In Test Play, <strong>Check controls</strong> (top left, with the other test tools) shows each control's owner, actions and status; <strong>Show in editor</strong> leaves the preview and opens its settings. This diagnostic does not appear in built games. The optional player hint does, and its control names can be translated in Translation review.</p>
+  <p>Adding, duplicating, removing or reordering controls supports Undo/Redo. Opening an existing project does not add controls or change its saved settings. Runtime presses do not edit the project; use ordinary Test Play save precautions when testing save actions.</p>
+  <h2 id="move-an-object-with-keys-or-touch">Move an object with keys or touch</h2>
+  <ol>
+  <li>Show a character, image or placed video in your scene, or add an Image, Character Preview or Interactive Image to a screen.</li>
+  <li>Select it and open <strong>Player control → Move with keys</strong>. You can also find moving objects in the scene or screen's <strong>Player controls</strong> section. Named pictures and videos created by actions are available there too.</li>
+  <li>Choose <strong>WASD</strong>, <strong>Arrow keys</strong> or <strong>Custom keys</strong>, then set the speed. The default is <strong>240 game pixels/second</strong>. Choose all directions, left/right or up/down.</li>
+  <li>Click <strong>Try controls</strong>, then click the game and hold a direction. The editing canvas still selects objects. <strong>Restart</strong>, <strong>Reset sample</strong> and <strong>Exit preview</strong> stay available, including in fullscreen. Exiting returns focus to the editor.</li>
+  <li>Turn on <strong>Show touch pad</strong> to offer an on-screen alternative. Test two directions together, then pause and resume.</li>
+</ol>
+  <p><strong>Try controls</strong> uses a disposable copy and temporary player saves. It does not edit your project or overwrite your game's saves. It runs your actual scene/screen: an object still needs to be shown, and its conditions must be met. Test from the beginning too if earlier scenes set up the puzzle.</p>
+  <p><strong>Allowed area</strong> keeps the visible artwork inside the game view by default. Expand it and choose <strong>Draw an area</strong> to limit movement to a rectangle; you can draw it or enter percentages of the owning scene/screen. Fitted media and content boxes affect its visible footprint. Artwork larger than the area in one direction stays where you placed it and doesn't move in that direction. Size, anchors, rotation and camera settings keep their existing meaning; movement speed uses the game's resolution, not monitor pixels.</p>
+  <p>Diagonal movement has the same speed as a straight direction; opposite directions cancel. A key action using the same key takes priority, followed by the first available movement in that owner. Conditions and modal screens use the same rules as key actions. Fullscreen movies cannot be moved; choose a placed/overlay video instead.</p>
+  <p>Movement follows the same object through pose or expression changes without restarting its media. A later placement, Move or Tween command takes over. Hiding the target suspends its controls. If a Show Image command leaves several copies visible, the most recent copy is controlled; earlier copies stay where they were. Dragging an Interactive Image begins at its current player-controlled position, and keys continue from the drop position.</p>
+  <p><strong>Saving:</strong> project files retain your control settings and authored positions. Player offsets resume from saves. Screens configured to restart on load reset their movement.</p>
+  <h3>Place your own touch controls</h3>
+  <p>In the screen editor, add <strong>Player Controls</strong>. Choose <strong>Direction pad</strong> or <strong>Action button</strong>, then select its <strong>Linked control</strong>. Position it, set its label and visibility, and keep each button at least 44 pixels wide and tall. Link an action button to the same key action as a clickable door so both use its conditions and actions. A linked control only operates while its scene/screen is eligible for input. Use a separate HUD for controls that should stay fixed while a room pans.</p>
+  <p>For a simple keyboard-free example, add a moving image and a touch pad to a puzzle screen. Create an <strong>Open door</strong> key action that goes to another screen, then link an Action button to it. In Try controls, move the image using the pad and tap Open door. For a doorway that reacts to movement instead, use the arrival trigger below. Ordinary click and drag/drop hotspots keep their existing behavior.</p>
+  <h2 id="trigger-a-doorway-by-moving-into-it">Trigger a doorway by moving into it</h2>
+  <ol>
+  <li>Add an image to your puzzle screen. Enable <strong>Move with keys</strong> and <strong>Show touch pad</strong>.</li>
+  <li>Place a <strong>Hot Spot</strong> over the doorway. Choose a rectangle, circle, or drawn shape; position it on the canvas.</li>
+  <li>Set its trigger to <strong>When a player-controlled object enters</strong>, then choose your moving image. Both must belong to this screen. For a scene, use <strong>Show Hot Spot</strong> and an object controlled in that scene.</li>
+  <li>Choose <strong>Once per visit</strong> for a doorway used once per visit, or <strong>Every entry</strong> if leaving and returning should run it again.</li>
+  <li>Choose <strong>Object center</strong> for a precise doorway crossing, or <strong>Visible image bounds</strong> to react when any part of the image reaches it. Image bounds include transparent pixels; this is not pixel-by-pixel collision.</li>
+  <li>In the hot spot's actions, add <strong>Set Variable</strong> to mark the doorway reached. Add a sound or change the background if wanted. Put <strong>Jump To Scene</strong>, <strong>Go To Screen</strong>, or a close action last. Arrival actions run top to bottom, including called events.</li>
+  <li>Click <strong>Try with outlines</strong>. Click the game, move into the doorway with keys or the touch pad, and check the result. Cyan shows the object's bounds; the hotspot changes from yellow to green while occupied. <strong>Restart</strong>, <strong>Reset sample</strong>, and <strong>Exit preview</strong> work here too, including fullscreen.</li>
+</ol>
+  <p>Use the hot spot's usual conditions to limit when it reacts. Hidden or disabled objects and hotspots do not react. An invisible hotspot still works: <strong>Draw the spot during play</strong> only controls its appearance. An object on a separate HUD or another screen cannot activate this arrival trigger; existing cross-screen drag-and-drop remains available.</p>
+  <p><strong>Every entry</strong> waits for the object to leave before it can fire again. <strong>Once per visit</strong> resets when the scene starts afresh or the screen closes and reopens; pausing does not reset it. Spawning, revealing, repositioning, or enabling a condition while the object is already inside does not fire by default. Enable <strong>Also trigger when appearing inside</strong> if you want those cases to count. Loading a save never invents an entry, even with that option on.</p>
+  <p>If arrival areas overlap, higher layers run first, then their list order. The preview names hotspots that detect the same object together. A later hotspot checks its conditions after earlier actions finish; navigation ends the old area's remaining work. A fast-moving object can cross a narrow hotspot even if it ends the frame beyond it.</p>
+  <p>Saves keep positions, occupancy, visit limits and unfinished ordered actions. A screen set to restart rebuilds its puzzle state. Loading into an occupied area does not replay the trigger.</p>
+  <p>The ordinary canvas edits placement. <strong>Try with outlines</strong> runs an isolated sample without changing your project or normal player saves. Test Play and built games use the same arrival behavior; the diagnostic outlines are editor-only. This feature provides movement and triggers, not walls, physics or pathfinding.</p>
+  <h2 id="give-a-puzzle-object-dialogue">Give a puzzle object dialogue</h2>
+  <p>Add <strong>Display Dialogue</strong> to a button or hot spot's action list. Review <strong>Run in order</strong>, write the hint, and Apply. A following action waits until the player finishes reading. Dialogue can appear above a screen that pauses the scene; it does not need a separate Text element or a scratch variable just to display one hint.</p>
+  <p>For a door, write “The door is locked,” give that action a <strong>Key found → is off</strong> condition, and add the action that opens the door with <strong>Key found → is on</strong>. In Effects, combine <strong>Wave + Rainbow</strong>; highlight a word and use <strong>Selected text effects</strong> to add a separate emphasis. <a href="dialogue-and-encounters.html">The Courtyard walkthrough</a> shows this complete example.</p>
+  <h2 id="add-a-merchant-with-a-30-chance-to-appear">Add a merchant with a 30% chance to appear</h2>
+  <ol>
+  <li>Make a character and expression in <strong>Characters</strong>. Keep the artwork in layers if parts should change separately.</li>
+  <li>In <strong>Common Events</strong>, create <strong>Talk to merchant</strong>, choose <strong>Called</strong>, leave it enabled, and add Dialogue commands.</li>
+  <li>Add a <strong>Show Character</strong> command near the start of the room scene. Choose the merchant, expression, pose and position.</li>
+  <li>Open <strong>Chance &amp; On click</strong>. Expand and enable <strong>Chance to appear</strong>. Set <strong>Chance</strong> to <strong>30%</strong>, with <strong>Try again → Once per scene visit</strong>.</li>
+  <li>Enable <strong>On click</strong>, choose <strong>Talk to merchant</strong>, and fill in any event inputs. Add a readable <strong>Click label</strong> and use <strong>Edit click area</strong> to fit the artwork.</li>
+  <li>Use <strong>Try encounter</strong>. <strong>Show character</strong> bypasses chance for inspection; <strong>Try chance</strong> tests it; <strong>New visit</strong> starts another attempt. Exit, then <strong>Apply</strong>.</li>
+  <li>In Test Play, click the merchant when present. Leave for another scene and return to try a new visit.</li>
+</ol>
+  <p>A button, hot spot or key can also use the <strong>Show Character</strong> action. Review its ordered list and set the same options. The character belongs to the active scene, even when a screen action places it. A title menu without an active scene cannot spawn it. The attached click area moves and disappears with the sprite; no separate moving hot spot is needed.</p>
+  <p>Each Show has its own attempt. A miss counts, and hiding a successful encounter does not reset its once-per-visit attempt. False conditions and <strong>Keep if already shown</strong> do not roll. <strong>Every activation</strong> allows a new eligible run to try again. Thirty percent does not guarantee three appearances in ten visits.</p>
+  <p>Loading retains misses, visible characters and running conversations; a screen set to restart cancels unfinished interactions. See <a href="dialogue-and-encounters.html">the complete encounter guide</a> and <a href="character-poses-and-expressions.html">character setup</a> for preview controls and appearance details.</p>
+  <h2 id="more-help">More help</h2>
+  <ul>
+  <li><a href="getting-started.html">Getting Started</a> — creating scenes, adding assets, and running your game.</li>
+  <li><a href="feature-workflows.html">Feature Workflows</a> — see sections 23–26 for items and inventory, 32 for variables, 33 for hot spots, 36 for interactive elements, and 37 for mini games.</li>
+  <li><a href="index.html">Documentation home</a>.</li>
+</ul>
+  <h2 id="add-a-custom-particle-effect">Add a custom particle effect</h2>
+  <p>Use particles for dust, sparks, floating leaves, or a glowing puzzle area.</p>
+  <p><a href="examples/particle-library.png">View the particle editor example</a>.</p>
+  <ol>
+  <li>Import a small <strong>static PNG, JPG, or WebP</strong> in the Images library. Use PNG or WebP for transparent artwork. Animated images, GIF, SVG and video are not particle textures.</li>
+  <li>Open <strong>Systems → Particle effects → New effect</strong>. Give it a name, choose a preset or <strong>Imported image</strong>, and select your image.</li>
+  <li>Set <strong>Particles / second</strong>, <strong>Lifetime</strong>, size and speed. Size is the image's longest side; its proportions are kept. <strong>Opacity</strong> runs from 0 (invisible) to 1 (opaque). Turn on <strong>Tint image with particle colors</strong> if wanted; otherwise the image keeps its original colors.</li>
+  <li>Set the <strong>Emission Area</strong> and <strong>Layer</strong>. X/Y mark the area's center; width/height spread particles across percentages of the owning scene or screen. Size and speed use game-resolution pixels, so resizing the window keeps their relative appearance. Direction 0 points right, 90 points up; positive wind accelerates right and positive gravity accelerates down.</li>
+  <li>Click <strong>Try effect</strong>. <strong>Pause</strong>, <strong>Restart</strong>, <strong>Reset sample</strong> and <strong>Exit preview</strong> remain available in fullscreen. This sample tests the effect without changing your project or player saves. Save when satisfied.</li>
+  <li>Add <strong>Spawn Particles</strong> to your scene. Choose your effect and click <strong>Use effect</strong>. Give it a particle tag such as “Door glow”. Duration 0 keeps it running until stopped; a positive duration is in seconds.</li>
+  <li>To use it from a screen button or hot spot, put Spawn Particles in a <strong>Common Event</strong>, then add <strong>Call Common Event</strong> to the element's actions. The new effect belongs to that screen, uses that screen's layers, and disappears when the screen closes. Call <strong>Stop Particles</strong> with the same tag from that owner to stop it; optionally fade it out.</li>
+</ol>
+  <p>Changes below a linked effect apply only to that command. <strong>Use library settings</strong> clears those overrides; <strong>Make independent</strong> keeps the current settings without the link. Editing the effect in Systems shows its linked uses. <strong>Duplicate</strong> creates a separate effect; deleting a referenced effect uses the normal reference review.</p>
+  <p>New effects honor an emission rate of zero. <strong>Follow variables</strong> can control emission, wind, gravity and opacity. Pause or leaving the app freezes new effects; returning does not release a backlog. Limits keep decorative effects bounded: 32 simultaneous new effects, 512 particles per effect and 4,096 total. Use small textures: each must be at most 4,096 pixels on either side and 32 MiB encoded; decoded images and tints share a 64 MiB budget. Up to 16 distinct textures can be loaded together. If artwork is unavailable, the effect uses your <strong>Hide particles</strong> or <strong>Use circles</strong> choice.</p>
+  <p><strong>Existing effects:</strong> opening a project does not upgrade its particles. Unchanged effects retain their previous size, placement and zero-rate behavior, including the old circle fallback for custom shapes. Choose <strong>Use updated particle behavior</strong>, check its sample, then Save to upgrade that effect explicitly. Check it again in Test Play alongside the rest of your scene.</p>
+  <p><strong>Saves and builds:</strong> project files keep effects, links, overrides and imported artwork. Ongoing new effects resume their definition and remaining time from saves; individual particle positions are regenerated. Screens set to restart on load discard ongoing new effects. Imported textures are included in offline game exports. For cursor trails and click bursts, use the Mouse Pointer settings below.</p>
+  <h2 id="add-pointer-effects-and-click-sounds">Add pointer effects and click sounds</h2>
+  <p><a href="examples/pointer-feedback.png">View the pointer setup example</a>. These examples show the actual editor controls with disposable sample artwork.</p>
+  <ol>
+  <li>Create an effect in <strong>Systems → Particle effects</strong>, or use an existing updated effect. A small static image works well for sparkles, leaves or a custom pointer trail.</li>
+  <li>Open <strong>In-Game UI → Mouse Pointer</strong>. Choose an effect under <strong>Trail</strong>, <strong>Click burst</strong>, or both. Choose <strong>Off</strong> to remove either use.</li>
+  <li>For a trail, choose <strong>Distance travelled</strong> and its spacing, or <strong>Time while moving</strong> and its particles per second. A stationary pointer emits nothing. Touch taps get click effects, without a persistent trail.</li>
+  <li>Set particles per click and horizontal/vertical offsets. Offsets and spacing use game-resolution pixels; positive offsets move right and down. <strong>Customize this use</strong> changes size, lifetime, colors, tint and other appearance settings without editing the library effect. <strong>Use library values</strong> clears those overrides. The trail/burst controls replace the recipe's emission area and rate.</li>
+  <li>Choose an imported <strong>Click sound</strong> if wanted. <strong>Interactive controls</strong> covers accepted button, hotspot, dialogue and similar activations. <strong>Any game-area click</strong> also includes blank space inside the game frame. Dragging, disabled controls, cancelled touches, right-clicks and editor tools do not produce click feedback. Enter/Space activation of a focused control can place a burst at that control's center.</li>
+  <li><strong>Over game content</strong> shows feedback above the game and below essential controls. <strong>Behind screens and dialogue</strong> places it underneath that UI; an opaque screen can hide it. <strong>Menus too</strong> includes title and pause menus.</li>
+  <li>Try the built-in pointer sample. Its <strong>Pause sample</strong>, <strong>Resume sample</strong> and <strong>Restart sample</strong> controls do not change the project or player saves. Then check Test Play with your actual screens and imported sound.</li>
+</ol>
+  <p>A control's own click sound replaces the global click sound. Enable <strong>Also play global sound</strong> on that control to hear both. Turn off <strong>Use global click feedback</strong> for controls that already run their own feedback actions. A <strong>Play Sound</strong> action remains a separate story sound; the engine does not guess whether you meant it as click feedback.</p>
+  <p>Players can open <strong>Effects</strong> in the game to choose device settings, full effects, fewer effects, or no effects, and to turn click sounds off. The device's reduced-motion preference is used until the player chooses otherwise. Fewer effects removes pointer trails and reduces click bursts and newly authored scene/screen particles; older unversioned particle effects keep their behavior. These choices do not disable puzzle actions, movement or arrival triggers. Authors can also add a <strong>Settings Toggle</strong> for <strong>Click sounds</strong> to a custom settings screen. Existing authored screens are not changed automatically.</p>
+  <p>Click sounds follow SFX volume. Feedback is bounded to 120 trail particles per second, 256 per click and four simultaneous click sounds, with a maximum of 25 audible click activations per second. Story sounds have their own limits. Blocked audio is discarded, never queued for a later click. For a sound set to play backwards, decoding is prepared ahead of use; if it is not ready yet, that click is silent rather than playing late.</p>
+  <p><strong>Saves and offline builds:</strong> project files and archives retain the effects, per-use overrides, sound references and per-control choices. Artwork and audio travel with offline exports. Player preferences are stored separately from save slots. Loading, restarting or leaving a screen never replays an old pointer burst or click sound. Opening an old project does not enable these features or upgrade its particles.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

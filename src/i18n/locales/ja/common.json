@@ -1,0 +1,25 @@
+{
+  "save": "保存",
+  "cancel": "キャンセル",
+  "confirm": "確定",
+  "close": "閉じる",
+  "delete": "削除",
+  "contextMenu": {
+    "cut": "切り取り",
+    "copy": "コピー",
+    "paste": "貼り付け",
+    "selectAll": "すべて選択",
+    "addToDictionary": "辞書に追加",
+    "noSuggestions": "スペルの候補はありません"
+  },
+  "add": "追加",
+  "rename": "名前を変更",
+  "duplicate": "複製",
+  "ok": "OK",
+  "reset": "リセット",
+  "done": "完了",
+  "helpTip": {
+    "open": "ヘルプ：{{topic}}"
+  },
+  "undo": "元に戻す"
+}

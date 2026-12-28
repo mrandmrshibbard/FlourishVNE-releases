@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Count — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Word Count</span>
+  </div>
+  <nav>
+    <a href="#open-it">Open it</a>
+    <a href="#the-totals">The totals</a>
+    <a href="#by-scene">By scene</a>
+    <a href="#by-speaker">By speaker</a>
+    <a href="#how-words-are-counted">How words are counted</a>
+    <a href="#tips">Tips</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Word Count</h1>
+  <p class="subtitle">See how long your story is: how many words, how many lines of dialogue, about how long it takes to read, and which scenes and characters have the most.</p>
+  <h2 id="open-it">Open it</h2>
+  <p>Click <strong>Tools</strong> at the top of the editor, then <strong>Word count</strong>.</p>
+  <h2 id="the-totals">The totals</h2>
+  <p>Three numbers at the top:</p>
+  <ul>
+  <li><strong>words in your story:</strong> every word players read in your scenes and common events: dialogue, narration, choice answers, phone texts and other story text;</li>
+  <li><strong>dialogue lines:</strong> how many lines are spoken or narrated (each Dialogue command counts as one line);</li>
+  <li><strong>to read it:</strong> about how long it takes to read the story, at 200 words a minute.</li>
+</ul>
+  <p>Words in menus, items, character names and other text outside the story are counted on their own line at the bottom: <strong>Words in menus, items, names and other text</strong>. They aren't part of the story's total.</p>
+  <h2 id="by-scene">By scene</h2>
+  <p><strong>By scene</strong> lists every scene with:</p>
+  <ul>
+  <li>its <strong>lines</strong> (dialogue lines);</li>
+  <li>its <strong>words</strong>;</li>
+  <li>a bar, so the longest scenes stand out.</li>
+</ul>
+  <p>Click a scene's name to open it. (The window closes.)</p>
+  <p>Common events that hold text are listed under the scenes, under <strong>Common events</strong>.</p>
+  <h2 id="by-speaker">By speaker</h2>
+  <p><strong>By speaker</strong> lists everyone who speaks, the most words first:</p>
+  <ul>
+  <li>each character, with their lines and words;</li>
+  <li>the <strong>Narrator</strong>, for narration;</li>
+  <li>the <strong>Player's character</strong>, when lines are said by the character the player chose.</li>
+</ul>
+  <p>Use it to check that your love interests get a fair share, or that a side character isn't taking over.</p>
+  <h2 id="how-words-are-counted">How words are counted</h2>
+  <ul>
+  <li>Codes in lines, like <code>[pause 1]</code> or <code>[shake]…[/shake]</code>, aren't counted, and neither are the markers of text effects.</li>
+  <li>A variable in a line, like <code>{Gold}</code> or <code>{Player Name}</code>, counts as one word.</li>
+  <li>Chinese and Japanese text is split into words the way your system's word finder does it, so the count is in words, not characters.</li>
+  <li>Every line counts, in every route. A story where players only see half the routes in one playthrough reads shorter than the total.</li>
+</ul>
+  <h2 id="tips">Tips</h2>
+  <ul>
+  <li><strong>Planning a demo?</strong> By scene shows how long your first scenes take to read.</li>
+  <li><strong>Store pages and jams</strong> often ask for a word count or a reading time. Use the totals at the top.</li>
+  <li><strong>Balance routes:</strong> compare the scenes of each route in By scene.</li>
+  <li><strong>Rename or tidy up?</strong> See <strong><a href="guide-find-and-replace.html">Find and Replace</a></strong>.</li>
+</ul>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>The total seems too high.</strong> It counts every route and every choice answer. If you have test scenes or old scenes you don't use, they count too until you delete them.</p>
+  <p><strong>A scene shows 0 words.</strong> It has no dialogue or text yet, or its text is in screens rather than in the scene.</p>
+  <p><strong>The narrator has lots of words.</strong> Lines without a speaker are narration. If some should be spoken by a character, set their speaker in the side panel.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

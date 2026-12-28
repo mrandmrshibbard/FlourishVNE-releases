@@ -1,0 +1,25 @@
+{
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "confirm": "Bestätigen",
+  "close": "Schließen",
+  "delete": "Löschen",
+  "contextMenu": {
+    "cut": "Ausschneiden",
+    "copy": "Kopieren",
+    "paste": "Einfügen",
+    "selectAll": "Alles auswählen",
+    "addToDictionary": "Zum Wörterbuch hinzufügen",
+    "noSuggestions": "Keine Rechtschreibvorschläge"
+  },
+  "add": "Hinzufügen",
+  "rename": "Umbenennen",
+  "duplicate": "Duplizieren",
+  "ok": "OK",
+  "reset": "Zurücksetzen",
+  "done": "Fertig",
+  "helpTip": {
+    "open": "Hilfe: {{topic}}"
+  },
+  "undo": "Rückgängig"
+}

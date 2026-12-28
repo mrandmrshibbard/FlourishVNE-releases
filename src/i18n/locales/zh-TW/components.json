@@ -1,0 +1,698 @@
+{
+  "confirmationModal": {
+    "confirmDelete": "確認刪除"
+  },
+  "loadingOverlay": {
+    "processing": "處理中……"
+  },
+  "keyboardShortcuts": {
+    "title": "鍵盤快速鍵",
+    "footer": "隨時按 <k>?</k> 顯示此面板",
+    "categories": {
+      "navigation": "導覽",
+      "events": "指令（場景編輯器）",
+      "history": "歷史記錄",
+      "general": "一般"
+    },
+    "items": {
+      "goScenes": "前往「場景」分頁",
+      "goCharacters": "前往「角色」分頁",
+      "goUiScreens": "前往「UI 畫面」分頁",
+      "goAssets": "前往「素材」分頁",
+      "goVariables": "前往「變數」分頁",
+      "goSettings": "前往「設定」分頁",
+      "deselect": "取消選取 / 關閉面板",
+      "copyEvents": "複製所選指令",
+      "pasteEvents": "貼上指令",
+      "selectAllEvents": "選取全部指令",
+      "deleteEvents": "刪除所選指令",
+      "selectSingle": "選取單一指令",
+      "selectRange": "選取指令範圍",
+      "addRemoveSelection": "加入／移出選取",
+      "undo": "復原上一步操作",
+      "redo": "重做操作",
+      "redoAlt": "重做操作（替代）",
+      "showHelp": "顯示此說明面板",
+      "save": "儲存專案",
+      "duplicateEvents": "建立所選指令的副本",
+      "commandPalette": "尋找指令，按 Enter 新增",
+      "duplicateCharacter": "建立目前角色的副本（角色）"
+    }
+  },
+  "importSummary": {
+    "title": "匯入專案摘要",
+    "intro": "匯入前請檢查專案。你可以覆寫現有專案、以副本匯入或取消。",
+    "exportedAt": "匯出於：{{date}}",
+    "titleLabel": "標題",
+    "idLabel": "ID",
+    "embeddedAssets": "內嵌素材",
+    "backgrounds": "背景",
+    "images": "圖片",
+    "audio": "音訊",
+    "videos": "影片",
+    "characters": "角色",
+    "uiImages": "UI 圖片",
+    "warnings": "警告",
+    "warningsDesc": "匯出此專案時，有些檔案未能包含進來（通常是從網站連結的檔案）。匯入後這些檔案會遺失。",
+    "andMore": "……還有 {{count}} 項",
+    "cancel": "取消",
+    "importSave": "匯入並儲存",
+    "importCopy": "以副本匯入",
+    "overwrite": "覆寫"
+  },
+  "autoUpdate": {
+    "updateError": "更新發生錯誤：{{message}}",
+    "unknownError": "未知錯誤",
+    "updateFailed": "更新失敗",
+    "retry": "重試",
+    "dismiss": "忽略",
+    "dismissErrorAria": "忽略錯誤",
+    "readyNamed": "Flourish v{{version}} 已就緒",
+    "readyGeneric": "Flourish 更新已就緒",
+    "installing": "安裝中……",
+    "restart": "重新啟動並更新",
+    "dismissUpdate": "忽略——更新將在你下次關閉軟體時套用",
+    "dismissUpdateAria": "忽略更新通知"
+  },
+  "changelog": {
+    "title": "最新變更",
+    "yourVersion": "你的版本：v{{version}}",
+    "updateAvailable": "→ 有可用更新！",
+    "electronOnly": "更新說明可在桌面（Electron）軟體中查看。",
+    "noReleases404": "找不到任何發行版。請稍後再回來查看更新！",
+    "fetchFailed": "取得更新日誌失敗（{{status}}）",
+    "loading": "正在載入更新日誌……",
+    "errorPrefix": "錯誤：{{message}}",
+    "versionDate": "版本 {{tag}} - {{date}}",
+    "new": "新增",
+    "noNotes": "暫無發行說明。",
+    "downloading": "下載中…… {{percent}}%",
+    "installing": "安裝中……",
+    "retryUpdate": "重試更新",
+    "restartUpdate": "重新啟動並更新",
+    "viewGithub": "在 GitHub 上查看 →",
+    "noInfo": "暫無發行資訊。",
+    "updateFailed": "更新失敗",
+    "updaterCommFailed": "無法與更新程式通訊",
+    "unknownError": "未知錯誤",
+    "close": "關閉釋出註釋",
+    "cachedNotes": "顯示儲存的釋出便條。 連線到網際網路以檢查更新的資訊。"
+  },
+  "guidedTour": {
+    "stepCounter": "第 {{current}} 步，共 {{total}} 步",
+    "skip": "略過導覽",
+    "getStarted": "開始使用！",
+    "next": "下一步",
+    "steps": {
+      "sceneEditorTitle": "場景編輯器",
+      "sceneEditorDesc": "這是你的場景編輯器。透過為每個場景加入對話、選項和效果來建構你的故事。",
+      "livePreviewTitle": "即時預覽",
+      "livePreviewDesc": "在建構過程中即時查看你的視覺小說。變更會立即顯示！",
+      "assetsTitle": "角色與素材",
+      "assetsDesc": "在素材面板中管理你的角色、背景、音樂和圖片。",
+      "commandPaletteTitle": "命令面板",
+      "commandPaletteDesc": "依名稱或用途搜尋指令。提示訊息會顯示 + 按鈕將在哪裡新增指令。先從對話開始，再新增選項讓對話分支。",
+      "gameSettingsTitle": "遊戲設定",
+      "gameSettingsDesc": "設定用於控制本遊戲的解析度、預設值和特殊畫面。你個人的編輯器偏好儲存在這台電腦上。",
+      "buildTitle": "建置與匯出",
+      "buildDesc": "儲存專案，然後點擊「建置」。查看列出的問題，逐一開啟並修正。務必在目標裝置上測試完成的遊戲。",
+      "readyTitle": "你已準備就緒！",
+      "readyDesc": "這就是基礎內容！探索編輯器，自由嘗試，創作出令人驚豔的作品。"
+    }
+  },
+  "helpPanel": {
+    "title": "說明與參考",
+    "searchPlaceholder": "搜尋指令、快速鍵、技巧……",
+    "recipes": "「怎麼做…？」教學",
+    "allGuides": "全部指南",
+    "gettingStarted": "入門",
+    "eventsReference": "指令參考",
+    "eventsCount": "{{count}} 個指令",
+    "keyboardShortcuts": "鍵盤快速鍵",
+    "tipsTricks": "提示與技巧",
+    "parameters": "參數",
+    "example": "範例",
+    "noResults": "找不到與「{{query}}」相符的結果",
+    "noResultsHint": "請嘗試搜尋命令名稱、類別或關鍵字。",
+    "footer": "Flourish Visual Novel Engine",
+    "categories": {
+      "Story": "故事",
+      "Visual": "視覺",
+      "Audio": "音訊",
+      "Logic": "邏輯",
+      "Flow": "流程",
+      "Effects": "效果",
+      "Organization": "組織",
+      "More": "更多"
+    },
+    "gs": {
+      "step1Title": "1. 建立專案",
+      "step1Desc": "在專案中心點擊「建立新專案」，或點擊「開啟專案」繼續你儲存的專案（.flourish 檔案）。",
+      "step2Title": "2. 加入場景",
+      "step2Desc": "使用「場景」分頁建立場景。每個場景包含一系列構成你故事的命令。",
+      "step3Title": "3. 加入命令",
+      "step3Desc": "在場景中加入「對話」「顯示角色」「設定背景」等指令來講述你的故事。",
+      "step4Title": "4. 加入角色與素材",
+      "step4Desc": "使用「角色」分頁建立帶表情的角色，使用「素材」分頁匯入背景、圖片和音訊。",
+      "step5Title": "5. 測試與儲存",
+      "step5Desc": "點擊「播放」測試遊戲。點擊「儲存」將專案存成 .flourish 檔案，準備好後點擊「建置」製作玩家可以執行的遊戲。"
+    },
+    "shortcuts": {
+      "undo": "復原上一步操作",
+      "redo": "重做上一步操作",
+      "redoAlt": "重做上一步操作（替代）",
+      "save": "匯出 / 儲存專案",
+      "delete": "刪除所選指令",
+      "copy": "複製所選指令",
+      "paste": "貼上指令",
+      "play": "播放 / 預覽場景",
+      "escape": "關閉面板或取消操作",
+      "duplicate": "建立所選指令的副本",
+      "commandPalette": "尋找指令，按 Enter 新增"
+    },
+    "tips": {
+      "itemsTitle": "物品即數值變數",
+      "itemsTip": "每個物品都由一個以其命名的數值變數支撐，因此你可以在任何條件中檢查是否擁有它，並用 {ItemName} 顯示數量。",
+      "inventoryTitle": "將「列」留空以自動填滿",
+      "inventoryTip": "將物品欄格線的「列」留空會自動用格子填滿它的方框，使整個物品欄可見。調整元素大小以增加列。",
+      "shopTitle": "兩個格線構成一間商店",
+      "shopTip": "商店畫面使用兩個物品格線：一個綁定到商店清單並帶有「購買」按鈕，另一個是玩家物品欄格線，帶有指向它的「販售」按鈕。",
+      "hotkeysTitle": "用按鍵開啟畫面",
+      "hotkeysTip": "在畫面的檢視器中，設定一個鍵盤快速鍵以在遊戲中切換顯示它（非常適合物品欄）。請避免使用空白鍵／Enter、H、Ctrl 和 Esc，這些是保留鍵。",
+      "organizeTitle": "用場景來組織",
+      "organizeTip": "將你的故事拆分為合理的場景。每個場景應代表一個獨立的地點、對話或事件。這樣更便於瀏覽和編輯你的專案。",
+      "variablesTitle": "用變數實現分支",
+      "variablesTip": "用變數追蹤玩家的選擇（例如「friendshipLevel」、「route」）。使用條件根據這些值建立分支路徑，讓故事更具動態性。",
+      "previewTitle": "勤於預覽",
+      "previewTip": "經常使用「播放」按鈕來測試你的場景。這有助於及早發現對話錯誤、缺漏的轉場和節奏問題。",
+      "audioTitle": "分層疊加你的音訊",
+      "audioTip": "將背景音樂與音效結合，營造沉浸式場景。使用淡入／淡出時長，讓場景之間的音訊轉換更流暢。",
+      "labelsTitle": "用標籤實現迴圈",
+      "labelsTip": "要重複場景的一部分，在開始處放一個「標籤」，再用「跳轉至標籤」回到那裡——很適合重玩謎題或重複對話。",
+      "stackingTitle": "讓多件事同時發生",
+      "stackingTip": "把一個指令拖到另一個指令上即可堆疊。堆疊的指令會同時開始——例如在同一刻顯示角色、更換背景並播放音樂。",
+      "branchesTitle": "用分支安排故事路線",
+      "branchesTip": "分支只會在條件成立時執行其中的指令。為其他情況加入「否則如果」／「否則」，並為每個分支設定顏色，方便快速辨認路線。",
+      "effectsTitle": "用螢幕效果營造戲劇感",
+      "effectsTip": "把「震動螢幕」「螢幕閃光」「螢幕著色」與音效搭配，營造爆炸或真相揭曉等戲劇性時刻。"
+    },
+    "commands": {
+      "GiveItem": {
+        "desc": "給予玩家一定數量的物品欄物品（對於獨特物品，將數量設為 1）。",
+        "example": "在寶箱場景之後，給予玩家「金鑰匙」（數量 1），以便玩家開啟上鎖的門。"
+      },
+      "UseItem": {
+        "desc": "使用一個物品：執行它的使用效果，如果該物品是消耗品，則將其數量減一。",
+        "example": "對「生命藥水」使用物品會執行其效果（生命值提升 50），並從背包中移除一瓶藥水。"
+      },
+      "DestroyItem": {
+        "desc": "在不使用的情況下從玩家處移除部分或全部某物品；數量永不低於零。",
+        "example": "當橋燃燒時，對「繩子」使用銷毀物品並開啟「全部」，以拿走玩家的所有繩子。"
+      },
+      "RestockCollection": {
+        "desc": "將商店或倉庫物品清單補回其庫存水準，遵循該清單的補貨規則。",
+        "example": "在「你過夜休息」之後，對「雜貨店」使用補充物品清單，讓它的貨物在早晨恢復。"
+      },
+      "BuyItem": {
+        "desc": "從商店清單購買一個物品，花費該清單的貨幣（若買不起或缺貨則不執行任何操作）。",
+        "example": "在過場動畫中，從「鐵匠」清單購買一把「劍」；金幣會自動扣除。"
+      },
+      "SellItem": {
+        "desc": "將玩家擁有的物品販售給商店清單，支付其價格乘以商店的販售比率。",
+        "example": "任務結束後，將一枚「舊戒指」販售給「商人」清單以移除它並付出金幣。"
+      },
+      "Dialogue": {
+        "desc": "顯示角色對話，可選顯示說話者姓名和頭像。",
+        "example": "在螢幕左側顯示 Sakura 說「你好！」。"
+      },
+      "Choice": {
+        "desc": "向玩家呈現多個影響故事走向的選項。",
+        "example": "向玩家提問「你要去哪裡？」，選項為「公園」、「圖書館」、「家」。"
+      },
+      "BranchStart": {
+        "desc": "只有條件成立時才執行其中的指令。為其他情況加入「否則如果」／「否則」。",
+        "example": "如果信任值為 5 或以上，顯示友善的回答；否則顯示冷淡的回答。"
+      },
+      "BranchEnd": {
+        "desc": "結束先前開啟的分支區塊。",
+        "example": "關閉「Sakura 路線」分支區塊。"
+      },
+      "ShowCharacter": {
+        "desc": "在螢幕上顯示角色立繪，帶有位置和表情。",
+        "example": "以開心表情在中心位置顯示 Kai，在 0.5 秒內淡入。"
+      },
+      "HideCharacter": {
+        "desc": "透過轉場將角色從螢幕上移除。",
+        "example": "用淡出轉場在 1 秒內隱藏 Sakura。"
+      },
+      "SetBackground": {
+        "desc": "更改場景的背景圖片。",
+        "example": "在 1 秒內以交叉淡化將背景設為「school_hallway」。"
+      },
+      "ShowText": {
+        "desc": "在螢幕的特定位置顯示帶樣式的文字疊層。",
+        "example": "以大號白色文字在螢幕中央顯示「第 1 章」，並淡入。"
+      },
+      "HideText": {
+        "desc": "從螢幕上移除先前顯示的文字疊層。",
+        "example": "用淡出隱藏章節標題文字。"
+      },
+      "ShowImage": {
+        "desc": "在螢幕上顯示圖片疊層，帶有位置、大小和旋轉。",
+        "example": "在螢幕中央以 50% 大小顯示一封信的圖片，並淡入。"
+      },
+      "HideImage": {
+        "desc": "從螢幕上移除先前顯示的圖片疊層。",
+        "example": "用淡出轉場隱藏信件圖片。"
+      },
+      "ShowButton": {
+        "desc": "在螢幕上顯示帶樣式和點按動作的互動式按鈕。",
+        "example": "在底部中央顯示一個「繼續」按鈕，點按後跳至下一個場景。"
+      },
+      "HideButton": {
+        "desc": "從螢幕上移除先前顯示的按鈕。",
+        "example": "用淡出隱藏「繼續」按鈕。"
+      },
+      "ShowdraggableImageElement": {
+        "desc": "顯示帶有可點按熱點區域的圖片，這些區域會觸發動作（跳轉、設定變數）。",
+        "example": "顯示一張世界地圖圖片，城市區域可點按，點按後跳至不同的場景。"
+      },
+      "HidedraggableImageElement": {
+        "desc": "從螢幕上移除先前顯示的圖片地圖。",
+        "example": "用淡出轉場隱藏世界地圖。"
+      },
+      "PlayMusic": {
+        "desc": "開始播放背景音樂。預設循環播放。",
+        "example": "以 80% 音量播放「romantic_theme.mp3」，帶 2 秒淡入。"
+      },
+      "StopMusic": {
+        "desc": "停止目前正在播放的背景音樂。",
+        "example": "用 1 秒淡出停止音樂。"
+      },
+      "ChangeMusic": {
+        "desc": "讓正在播放的歌曲從目前位置加速、減速或倒放，也可以恢復正常。",
+        "example": "時間倒流：音樂倒著播放，然後又恢復正常。"
+      },
+      "PlaySoundEffect": {
+        "desc": "播放一次性音效。",
+        "example": "以滿音量播放 door_knock 音效。"
+      },
+      "StopSoundEffect": {
+        "desc": "停止目前正在播放的所有音效。",
+        "example": "立即停止所有音效。"
+      },
+      "PlayMovie": {
+        "desc": "播放影片檔案。在全螢幕模式下，會在黑色背景上顯示（過場動畫）。在疊層模式下，會透明地播放在場景之上（如落花、雨等效果）。",
+        "example": "在對話繼續進行的下方，以透明循環疊層播放落花。"
+      },
+      "StopMovie": {
+        "desc": "停止目前正在播放的所有影片疊層。",
+        "example": "在場景切換時停止落花疊層。"
+      },
+      "SetVariable": {
+        "desc": "將一個遊戲變數設為某個值、隨機數或擲骰結果（如 2d6）。用於追蹤選擇和數值。",
+        "example": "將「playerScore」設為 10，或為「friendshipLevel」加 5。"
+      },
+      "TextInput": {
+        "desc": "讓玩家輸入一個答案（例如名字）並存進變數。輸入框一開始填好你的預設答案，而且不能留空。",
+        "example": "提問「你叫什麼名字？」並將答案存入「playerName」。"
+      },
+      "Jump": {
+        "desc": "立即跳至另一個場景。",
+        "example": "跳至場景「chapter2_start」。"
+      },
+      "Label": {
+        "desc": "在場景內定義一個可被跳至的具名標籤點。",
+        "example": "建立一個名為「loop_start」的標籤以標記返回點。"
+      },
+      "JumpToLabel": {
+        "desc": "跳至本場景或其他任何場景中的具名標籤，直接前往故事中的某個時刻。",
+        "example": "跳回「loop_start」標籤以重複某一段。"
+      },
+      "Wait": {
+        "desc": "在繼續之前暫停指定的時長。",
+        "example": "在顯示下一段對話前等待 2 秒，或等待玩家點按。"
+      },
+      "ShowScreen": {
+        "desc": "顯示自訂 UI 畫面（選單、物品欄等）。",
+        "example": "顯示「inventory_screen」UI 疊層。"
+      },
+      "ShakeScreen": {
+        "desc": "套用螢幕震動效果以營造戲劇性衝擊。",
+        "example": "在爆炸期間以中等強度震動螢幕 0.5 秒。"
+      },
+      "TintScreen": {
+        "desc": "為整個螢幕套用一層染色疊層。",
+        "example": "在 1 秒內將螢幕染成紅色以表示危險。"
+      },
+      "FlashScreen": {
+        "desc": "用明亮的顏色讓螢幕短暫閃爍。",
+        "example": "讓螢幕閃爍白色 0.3 秒以製造閃電效果。"
+      },
+      "PanZoomScreen": {
+        "desc": "平移並縮放鏡頭以聚焦特定區域。",
+        "example": "在 1 秒內將螢幕左側放大 2 倍。"
+      },
+      "ResetScreenEffects": {
+        "desc": "將所有作用中的螢幕效果（染色、縮放等）重設為正常。",
+        "example": "在 0.5 秒內平滑地重設所有螢幕效果。"
+      },
+      "SetScreenOverlayEffect": {
+        "desc": "套用持續性的疊層效果，如雨、雪或粒子。",
+        "example": "加入 50% 強度的輕柔降雪效果。"
+      },
+      "Group": {
+        "desc": "把指令歸為一組，讓清單更整齊。群組不會改變遊戲中的效果。",
+        "example": "把「進入教室」的指令（背景、角色、音樂）歸為一組。"
+      },
+      "SetCharacterLayer": {
+        "desc": "更改字元的一部分, 如衣服或頭髮。 選擇字元、 層和藝術作品。",
+        "example": "使用同一個字元 與不同的裝備。"
+      },
+      "SetCharacterPose": {
+        "desc": "將字元切換為字元中建立的形狀之一。",
+        "example": "將站立的角色切換為坐姿。"
+      },
+      "PlayCharacterAnimation": {
+        "desc": "播放角色動畫工作室製作的動畫。",
+        "example": "做一個講性格的浪潮。"
+      },
+      "CharacterMovement": {
+        "desc": "讓閒逛或用按鍵移動的角色停下，或讓它重新移動。",
+        "example": "餵寵物時讓牠停下等待。"
+      },
+      "ChangeMovementSpeed": {
+        "desc": "讓角色移動得更快或更慢，無論它怎樣移動，可以持續一段時間，或直到再次變更。",
+        "example": "道具讓主角在 10 秒內速度加倍。"
+      },
+      "ChangeAnimationSpeed": {
+        "desc": "讓角色的所有動畫播放得更快或更慢，可以持續一段時間，或直到再次變更。",
+        "example": "想睡的寵物眨眼和呼吸都變成一半速度。"
+      },
+      "PickUp": {
+        "desc": "角色拿起另一個角色、圖片或影片，帶著它到處走。",
+        "example": "小狗叼起球跑開了。"
+      },
+      "PutDown": {
+        "desc": "把角色拿著的東西就地放下。",
+        "example": "小狗把球放在你腳邊。"
+      },
+      "BranchElseIf": {
+        "desc": "當本分支的早期部分沒有執行時, 請嘗試其它條件。",
+        "example": "如果友誼不高,請檢查是否為中度。"
+      },
+      "BranchElse": {
+        "desc": "當此分支的早期條件沒有匹配時執行此部分。",
+        "example": "當其他路徑不適用時, 顯示其餘響應。"
+      },
+      "AutoSave": {
+        "desc": "在此處直接存檔，不顯示選單。預設使用 0 號存檔位，也就是標題畫面「繼續」按鈕讀取的存檔位。只有確實要覆蓋玩家在某個存檔位的存檔時，才選擇 1 號或更高。",
+        "example": "在章節結尾處新增一個檢查站,然後測試從標題螢幕上繼續。"
+      },
+      "HideScreen": {
+        "desc": "使用選中的切換方式關閉一個已作者的螢幕。",
+        "example": "在繼續對話之前先關閉盤點。"
+      },
+      "ShowItem": {
+        "desc": "在現場放置清點專案。 配置其外觀和互動。",
+        "example": "讓玩家單擊一個金鑰收集它。"
+      },
+      "RunScript": {
+        "desc": "執行在腳本編輯器中撰寫的腳本。大多數故事不需要腳本——視覺化指令已涵蓋常用功能。",
+        "example": "對於自定義外掛或指令碼特性,請選擇其指令碼和輸入。"
+      },
+      "SpawnParticles": {
+        "desc": "在所選位置建立粒子效果。 外觀、 運動和壽命可以編輯。",
+        "example": "建立字元後面的漂流雪。"
+      },
+      "StopParticles": {
+        "desc": "停止現有的粒子效果。 選擇要停止的效果。",
+        "example": "當故事在室內傳動時 雪就結束了"
+      },
+      "CallCommonEvent": {
+        "desc": "執行共用事件中可重複使用的一組指令。選擇共用事件並填寫它的輸入；留空的輸入會使用預設值。",
+        "example": "呼叫「問候」共用事件，每次使用時傳入不同的名字。"
+      },
+      "ShowHotSpot": {
+        "desc": "在現場放置互動區域。 設定其動作和允許互動的條件。",
+        "example": "讓玩家單擊一個門或放一個匹配的鍵在上面。"
+      },
+      "HideHotSpot": {
+        "desc": "刪除先前顯示的互動區域。",
+        "example": "玩家離開房間後禁用退出。"
+      },
+      "TweenElement": {
+        "desc": "將場景元素從當前外觀動到您選擇的值。",
+        "example": "移動影象並淡出一秒鐘。"
+      },
+      "MoveCharacter": {
+        "desc": "將顯示的字元移動到新位置, 並有可選的縮放、 旋轉和不透明變化。",
+        "example": "有個性格在談話時走近一點"
+      },
+      "Lightning": {
+        "desc": "創造閃電閃電,同時配置時間和可選雷電。",
+        "example": "暴風雨中閃爍現場"
+      },
+      "Flashlight": {
+        "desc": "照著指標的光線 暗暗地裡",
+        "example": "讓玩家搜尋暗房"
+      },
+      "Spotlight": {
+        "desc": "在現場新增亮光束。",
+        "example": "突出一個角色在舞臺上。"
+      },
+      "Fireworks": {
+        "desc": "顯示有可選聲音的煙花爆裂。",
+        "example": "慶祝一個故事以幾次連發結束。"
+      },
+      "PlaceLights": {
+        "desc": "在現場放置小型裝飾燈。",
+        "example": "加上燭光或閃爍的星星"
+      },
+      "ClearLights": {
+        "desc": "移除地方燈所安裝的裝飾燈。",
+        "example": "在下一場戲之前把燈光掃乾淨"
+      },
+      "ShowPhone": {
+        "desc": "開啟在使用者介面/螢幕、In-Game使用者介面下設計的電話。",
+        "example": "開啟電話,然後顯示談話。"
+      },
+      "HidePhone": {
+        "desc": "關閉電話覆蓋。",
+        "example": "對話結束後返回場景。"
+      },
+      "ShowPhoneText": {
+        "desc": "新增一條電話留言, 隨答選擇可選。 每項答覆都可有條件和行動。",
+        "example": "只有在玩家學到了秘密時才提供回覆。"
+      },
+      "HidePhoneText": {
+        "desc": "清除當前電話聊天顯示。 這與關閉電話不同。",
+        "example": "取消聊天,然後提出不同的對話。"
+      },
+      "PhoneIncomingText": {
+        "desc": "傳送收到的資訊, 通知或開啟電話。 配置回覆、 附加和傳送聲音。",
+        "example": "在玩家探索場景時接收文字。"
+      },
+      "PhoneIncomingCall": {
+        "desc": "提出一個收到電話的接受和拒絕行為。",
+        "example": "讓玩家選擇是否回答。"
+      },
+      "StartPhoneCall": {
+        "desc": "發起按劇情安排的撥出電話，並設定通話文字和語音。",
+        "example": "讓玩家從故事中呼叫聯絡人。"
+      },
+      "ShowMap": {
+        "desc": "開啟在 Systems 中繪製的旅行地圖。 選中的位置可以執行動作或前往現場。",
+        "example": "讓玩家選擇下一個目的地。"
+      },
+      "PhoneNotify": {
+        "desc": "顯示帶有其選定內容和行為的電話通知。",
+        "example": "通知玩家有新東西可用。"
+      },
+      "StartTimer": {
+        "desc": "開始一個連線到數字值的倒計時或秒錶。 配置完成操作。",
+        "example": "倒計時後, 結束計時挑戰。"
+      },
+      "StopTimer": {
+        "desc": "停止計時器的定時器。",
+        "example": "當玩家完成後停止挑戰計時器。"
+      },
+      "SetTimeOfDay": {
+        "desc": "設定或推進日夜設定所用的遊戲時鐘。",
+        "example": "故事從下午移到晚上"
+      },
+      "ShowMiniGame": {
+        "desc": "開啟迷你遊戲中的遊戲。 其贏、 跳和失敗動作決定了退出後會發生什麼。",
+        "example": "顯示開鎖小遊戲；玩家獲勝時，勝利動作會把「金庫已開」設為開啟。"
+      },
+      "ColorGrade": {
+        "desc": "更改選定字元、背景或場景的顏色色調。",
+        "example": "為回憶場景加入更溫暖的色調。"
+      },
+      "CreditRoll": {
+        "desc": "將您的信用透過遊戲框架滾動。 選擇內容、 外觀、 時間和跳過行為。",
+        "example": "將演員和音樂成績表列在故事結尾。"
+      },
+      "RemoveFlashlight": {
+        "desc": "移除手電筒及其黑暗效果，並停用切換按鍵。",
+        "example": "無需切換場景，即可打開房間的燈。"
+      },
+      "PhoneGroupEvent": {
+        "desc": "在手機群組聊天裡加入一行灰色文字：有人加入、退出或修改群組名稱，或是一則提示。",
+        "example": "Kit 把 Rae 加進群組聊天。"
+      },
+      "UnlockAchievement": {
+        "desc": "解鎖你的一個成就（設定 → 成就）。在 Steam 版本中，Steam 也會解鎖它。",
+        "example": "玩家完成一條路線時解鎖「摯友」。"
+      }
+    },
+    "featureGuides": "功能指南",
+    "allFeatureGuides": "全部功能指南",
+    "guides": {
+      "fast-writing": "快速寫場景",
+      "script-import": "匯入劇本",
+      "script-export": "匯出劇本",
+      "find-and-replace": "尋找和取代",
+      "word-count": "詞數統計",
+      "notes": "命令備註",
+      "test-play-tools": "測試工具",
+      "version-history": "版本歷史",
+      "movement-per-pose": "依姿勢移動",
+      "smaller-builds": "讓遊戲更小"
+    }
+  },
+  "assetSelector": {
+    "none": "無",
+    "backgrounds": "背景",
+    "images": "圖片",
+    "videos": "影片"
+  },
+  "managerWindow": {
+    "loading": "正在載入專案……",
+    "initializing": "正在初始化管理視窗",
+    "closeWindow": "關閉視窗",
+    "uiManagerFailed": "UI 管理器載入失敗。請檢查主控台。"
+  },
+  "themeSelector": {
+    "changeTheme": "更改編輯器佈景主題",
+    "theme": "佈景主題",
+    "editorTheme": "編輯器佈景主題",
+    "seasonal": "節日主題",
+    "decorations": "節日裝飾"
+  },
+  "uiScreenTheme": {
+    "applyTheme": "套用佈景主題",
+    "applyToThisTitle": "將佈景主題套用到此畫面",
+    "applyToAllTitle": "將佈景主題套用到所有 UI 畫面",
+    "applyToThis": "套用到此畫面",
+    "applyToAll": "套用到所有 UI 畫面",
+    "swatchBackground": "背景",
+    "swatchButton": "按鈕",
+    "swatchAccent": "強調色",
+    "undoLabel": "套用佈景主題：{{name}}",
+    "confirmTitle": "將 {{name}} 套用到所有畫面？",
+    "confirmApply": "套用佈景主題",
+    "confirmBody": "這會變更所有畫面的顏色，包括你自訂過的畫面。可以一步復原。"
+  },
+  "varProps": {
+    "propertiesTitle": "屬性",
+    "notFound": "找不到變數。",
+    "variableTitle": "變數：{{name}}",
+    "name": "名稱",
+    "type": "類型",
+    "typeString": "字串",
+    "typeNumber": "數字",
+    "typeBoolean": "布林值",
+    "defaultValue": "預設值",
+    "valTrue": "是",
+    "valFalse": "否",
+    "typeLabel": "類型：",
+    "currentValue": "目前值：",
+    "helpText": "預設值在遊戲開始時使用。你可以在遊戲過程中使用「設定變數」命令更改變數的值。",
+    "clampRange": "限制範圍（最小 / 最大）",
+    "noMin": "無最小值",
+    "noMax": "無最大值",
+    "clampHint": "可選。設定後，無論透過任何「設定變數」、選擇或腳本，此數字都不會低於最小值或高於最大值。留空則不設限制。",
+    "deleteVariable": "刪除變數",
+    "confirmDelete": "刪除變數「{{name}}」？這將破壞任何引用它的命令。"
+  },
+  "searchableSelect": {
+    "placeholder": "選擇……",
+    "emptyMessage": "沒有可用選項",
+    "search": "輸入以搜尋……",
+    "noMatches": "找不到相符項目"
+  },
+  "transitionPreview": {
+    "old": "舊",
+    "new": "新",
+    "clickToReplay": "點按以重播",
+    "fade": "經由黑色淡變",
+    "dissolve": "平滑交叉溶解",
+    "slide": "從右側滑入",
+    "irisIn": "從中心圓形展開",
+    "wipeRight": "從左向右擦除",
+    "crossFade": "在圖片之間混合",
+    "instant": "即時切換，無動畫"
+  },
+  "fontEditor": {
+    "fontFamily": "字型",
+    "size": "大小（px）",
+    "color": "顏色",
+    "weight": "字重",
+    "weightNormal": "標準",
+    "weightBold": "粗體",
+    "italic": "斜體",
+    "alignment": "對齊",
+    "alignLeft": "← 靠左",
+    "alignCenter": "↔ 置中",
+    "alignRight": "靠右 →",
+    "letterSpacing": "字元間距（px）",
+    "sampleText": "使用目前字型設定的範例文字",
+    "textShadow": "文字陰影",
+    "enableShadow": "啟用陰影",
+    "xOffset": "X 偏移",
+    "yOffset": "Y 偏移",
+    "blur": "模糊",
+    "shadowColor": "陰影顏色",
+    "textGradient": "文字漸層",
+    "enableGradient": "啟用漸層",
+    "type": "類型",
+    "typeLinear": "線性",
+    "typeRadial": "放射狀",
+    "angle": "角度（°）",
+    "color1": "顏色 1",
+    "color2": "顏色 2",
+    "textBorder": "文字邊框",
+    "enableBorder": "啟用邊框",
+    "width": "寬度（px）",
+    "borderColor": "邊框顏色"
+  },
+  "emoji": {
+    "pick": "選擇表情符號",
+    "search": "搜尋——「生氣」「鑰匙」「金錢」……",
+    "none": "無",
+    "noMatch": "沒有相符項目。你可以在下方貼上自己的。",
+    "custom": "……或輸入 / 貼上任意表情符號",
+    "group": {
+      "feelings": "情緒",
+      "love": "愛與羈絆",
+      "status": "狀態與數值",
+      "things": "物品",
+      "world": "世界",
+      "marks": "標記"
+    }
+  },
+  "f06": {
+    "media": {
+      "stillOnly": "此控制元件顯示圖片, 所以選中的影片無法在此播放。 選擇一個影象, 或者使用螢幕影象元素或者顯示影象命令作為影片。 您現有的選擇會保留到您更改它為止。"
+    }
+  },
+  "f10": {
+    "switchTab": "在此視窗中開啟 {{tab}}",
+    "propertyGroups": "財產組合",
+    "translationTest": "翻譯遊戲測試",
+    "backReview": "返回到翻譯審評",
+    "translationTestHelp": "測試 {{language}}, 使用一個單獨的玩家配置的起始值。 缺少翻譯使用源文字。",
+    "openWindow": "開啟視窗或焦點 {{tab}}視窗"
+  }
+}

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Do I…? — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>How Do I…?</span>
+  </div>
+  <nav>
+    <a href="#write-a-scene-quickly">Write a scene quickly</a>
+    <a href="#import-a-script-youve-already-written">Import a script you've already written</a>
+    <a href="#export-your-script-for-a-proofreader-or-voice-actors">Export your script for a proofreader or voice actors</a>
+    <a href="#go-back-to-an-older-version-of-your-project">Go back to an older version of your project</a>
+    <a href="#rename-a-word-everywhere-find-and-replace">Rename a word everywhere (find and replace)</a>
+    <a href="#see-how-many-words-your-story-has">See how many words your story has</a>
+    <a href="#leave-yourself-a-note-on-a-line">Leave yourself a note on a line</a>
+    <a href="#find-out-why-a-route-didnt-unlock-test-play-tools">Find out why a route didn't unlock (test-play tools)</a>
+    <a href="#give-a-random-reward-like-2d6--20-gold">Give a random reward, like "2d6 + 20 gold"</a>
+    <a href="#let-the-player-roll-dice-on-screen">Let the player roll dice on screen</a>
+    <a href="#branch-the-story-on-a-roll">Branch the story on a roll</a>
+    <a href="#let-the-player-try-a-scene-again">Let the player try a scene again</a>
+    <a href="#pick-a-lock">Pick a lock</a>
+    <a href="#fishing-cooking-and-other-timing-moments">Fishing, cooking and other timing moments</a>
+    <a href="#card-games-quizzes-and-codes">Card games, quizzes and codes</a>
+    <a href="#triangle-and-hexagon-hot-spots-maps-and-hex-grids">Triangle and hexagon hot spots (maps and hex grids)</a>
+    <a href="#move-a-character-or-picture-with-the-arrow-keys">Move a character or picture with the arrow keys</a>
+    <a href="#slide-a-character-text-or-picture-in-and-out">Slide a character, text or picture in and out</a>
+    <a href="#play-a-walking-animation-while-a-character-moves">Play a walking animation while a character moves</a>
+    <a href="#let-a-character-wander-around-on-its-own">Let a character wander around on its own</a>
+    <a href="#stop-a-wandering-character-and-let-it-move-again">Stop a wandering character, and let it move again</a>
+    <a href="#a-walk-that-replaces-the-whole-character">A walk that replaces the whole character</a>
+    <a href="#play-animations-one-after-another">Play animations one after another</a>
+    <a href="#a-pet-that-gets-hungry-and-eats-when-you-click-it">A pet that gets hungry and eats when you click it</a>
+    <a href="#a-pet-that-grows-up-baby-teen-adult">A pet that grows up (baby, teen, adult)</a>
+    <a href="#make-a-pixel-art-game-look-sharp">Make a pixel art game look sharp</a>
+    <a href="#make-an-animation-speed-up-and-slow-down-by-itself">Make an animation speed up and slow down by itself</a>
+    <a href="#make-a-now-and-then-animation-repeat-a-few-times">Make a "Now and then" animation repeat a few times</a>
+    <a href="#what-animations-do-while-the-game-is-paused">What animations do while the game is paused</a>
+    <a href="#make-a-characters-animations-faster-or-slower">Make a character's animations faster or slower</a>
+    <a href="#add-sparkles-or-a-sound-to-an-animation">Add sparkles or a sound to an animation</a>
+    <a href="#play-a-sound-when-a-characters-animation-changes">Play a sound when a character's animation changes</a>
+    <a href="#make-a-number-go-up-each-time-an-animation-plays">Make a number go up each time an animation plays</a>
+    <a href="#change-a-pets-walk-and-idle-with-its-mood">Change a pet's walk and idle with its mood</a>
+    <a href="#make-a-character-follow-or-chase-another">Make a character follow or chase another</a>
+    <a href="#pick-up-and-carry-a-character-or-a-picture">Pick up and carry a character or a picture</a>
+    <a href="#make-a-character-faster-or-slower-power-ups-running-tired-pets">Make a character faster or slower (power-ups, running, tired pets)</a>
+    <a href="#slow-down-the-music-or-play-it-backwards">Slow down the music, or play it backwards</a>
+    <a href="#do-something-when-the-player-walks-onto-a-spot">Do something when the player walks onto a spot</a>
+    <a href="#run-actions-when-a-number-reaches-a-value-watchers">Run actions when a number reaches a value (Watchers)</a>
+    <a href="#make-a-hot-spot-follow-a-character">Make a hot spot follow a character</a>
+    <a href="#lose-hp-when-an-enemy-touches-the-player">Lose HP when an enemy touches the player</a>
+    <a href="#give-a-character-a-shadow-on-the-ground">Give a character a shadow on the ground</a>
+    <a href="#let-lights-shine-on-characters">Let lights shine on characters</a>
+    <a href="#place-a-sunbeam-a-shimmer-or-fireworks">Place a sunbeam, a shimmer or fireworks</a>
+    <a href="#hearts-floating-up-from-a-characters-head">Hearts floating up from a character's head</a>
+    <a href="#send-particles-to-a-character-xp-orbs-coins-magic">Send particles to a character (XP orbs, coins, magic)</a>
+    <a href="#send-out-an-exact-number-of-particles">Send out an exact number of particles</a>
+    <a href="#particles-that-bounce-off-characters">Particles that bounce off characters</a>
+    <a href="#show-a-countdown-on-screen">Show a countdown on screen</a>
+    <a href="#make-a-number-go-up-or-down-by-itself">Make a number go up or down by itself</a>
+    <a href="#change-something-a-while-after-a-variable-changes">Change something a while after a variable changes</a>
+    <a href="#show-a-mood-bubble-or-animation-while-a-variable-is-set">Show a mood bubble or animation while a variable is set</a>
+    <a href="#count-things-and-show-the-count">Count things and show the count</a>
+    <a href="#fade-part-of-a-character-in-and-out">Fade part of a character in and out</a>
+    <a href="#fireflies-or-petals-drifting-around-your-characters">Fireflies or petals drifting around your characters</a>
+    <a href="#let-players-hide-the-text-box-to-look-at-the-scene">Let players hide the text box to look at the scene</a>
+    <a href="#let-players-skip-only-the-text-theyve-read">Let players skip only the text they've read</a>
+    <a href="#add-a-language-button-to-the-settings-screen">Add a Language button to the Settings screen</a>
+    <a href="#let-players-quick-save-and-quick-load">Let players quick save and quick load</a>
+    <a href="#choose-when-players-can-save">Choose when players can save</a>
+    <a href="#choose-when-players-can-go-back">Choose when players can go back</a>
+    <a href="#let-the-story-wait-while-the-phone-is-open">Let the story wait while the phone is open</a>
+    <a href="#let-players-change-the-text-size">Let players change the text size</a>
+    <a href="#play-with-a-controller">Play with a controller</a>
+    <a href="#make-a-demo-of-your-game">Make a demo of your game</a>
+    <a href="#make-your-built-game-smaller">Make your built game smaller</a>
+    <a href="#add-achievements">Add achievements</a>
+    <a href="#put-your-game-on-steam-with-achievements-and-cloud-saves">Put your game on Steam, with achievements and cloud saves</a>
+    <a href="#keep-your-android-signing-key-safe-or-bring-it-back">Keep your Android signing key safe, or bring it back</a>
+    <a href="#find-a-command-when-you-dont-know-its-name">Find a command when you don't know its name</a>
+    <a href="#all-the-mini-game-types">All the mini game types</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="feature-workflows.html">Feature Workflows</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>How do I…?</h1>
+  <p class="subtitle">Short recipes for things people often ask about. Each one uses tools already in Flourish.</p>
+  <h2 id="write-a-scene-quickly">Write a scene quickly</h2>
+  <p>Under a scene's commands there's a <strong>Type a line…</strong> box.</p>
+  <ul>
+  <li>Type <code>June: Hi there.</code> and press <strong>Enter</strong>: it becomes a line spoken by June. The box stays ready for the next line, and June keeps talking until you type another name.</li>
+  <li><strong>Tab</strong> changes who speaks (the narrator, then the characters already in the scene). You can also pick anyone from the list next to the box.</li>
+  <li>A name that isn't a character yet asks first: <strong>Make a new character</strong>, or <strong>Keep it as narration</strong>.</li>
+  <li><strong>Paste several lines at once</strong>, from a document or chat: you see them all first, with who says what. Lines without a name are narration. New names are ticked to become characters; untick any that aren't really names.</li>
+</ul>
+  <p>Lines go in after the selected command, or at the end of the scene. Pasting several lines into a Dialogue's text offers the same thing.</p>
+  <h2 id="import-a-script-youve-already-written">Import a script you've already written</h2>
+  <p>In the Scenes panel, click <strong>Script → Import a script…</strong>. Paste your script, or open a <code>.txt</code>, <code>.md</code> or <code>.docx</code> file. Write it like this:</p>
+  <pre><code># The cafe
+[background Cafe]
+[music Rainy day]
+[show June smile]
+June: You came!
+You sit down across from her.
+&gt; Order coffee
+    June: Good choice.
+    [set Courage +1]
+&gt; Order tea
+    June: Fancy.
+    -&gt; The walk home
+[hide June]</code></pre>
+  <ul>
+  <li><code># Name</code> starts a scene. <code>June: text</code> is a line June says; any other line is narration.</li>
+  <li>In brackets: <code>[background …]</code>, <code>[show June smile]</code> (a name, then a face), <code>[hide June]</code>, <code>[music …]</code>, <code>[music stop]</code>, <code>[sound …]</code>, <code>[wait 1.5]</code> (seconds), <code>[set Courage +1]</code> (or <code>-1</code>, or <code>= 5</code>).</li>
+  <li><code>&gt; text</code> is a choice option. Indent its lines under it (spaces or a tab). <code>-&gt; Scene name</code> jumps to that scene, even one later in the script.</li>
+  <li><code>[if Courage is at least 5]</code> … <code>[otherwise]</code> … <code>[end if]</code>: lines that only play when that's true. Put <code>[if …]</code> at the end of an answer to show that answer only then.</li>
+</ul>
+  <p>Before anything is added you see what it makes: the scenes, and any new characters, faces, backgrounds, music and variables. Lines it couldn't use are listed with their line numbers. Importing only adds; one Undo takes it all back.</p>
+  <p>Anything your project doesn't have yet is made for you: characters and faces without art, backgrounds with a stand-in picture that shows their name, and music and sounds without files. Add the real files later in <strong>Assets</strong> and <strong>Characters</strong>. Choices with lines under them use one variable, <em>Choice picked</em>, and a Branch.</p>
+  <h2 id="export-your-script-for-a-proofreader-or-voice-actors">Export your script for a proofreader or voice actors</h2>
+  <p>In the Scenes panel, click <strong>Script → Export the script…</strong>, pick the scenes (all of them to start), and choose:</p>
+  <ul>
+  <li><strong>The script</strong>: lines, choices and stage directions in the same format Import reads, so you can edit it in Word and import it again;</li>
+  <li><strong>Just the lines</strong>: what's said and the choices, for proofreading;</li>
+  <li><strong>Lines by character</strong>: every spoken line grouped by character, with its scene and line number, for voice actors.</li>
+</ul>
+  <p>Save it as a Word document, Markdown or plain text. Commands a script can't describe (screen effects, mini games and so on) are written with a star, like <code>[* Shake Screen]</code>, and importing again lists them as lines it couldn't use.</p>
+  <h2 id="go-back-to-an-older-version-of-your-project">Go back to an older version of your project</h2>
+  <p>Flourish keeps a version every time you save: the last 10 saves, plus one a day for the last 14 days. Open <strong>Tools → History (older versions)</strong> to see them, newest first, each with what changed ("Scenes: 2 changed, 1 new").</p>
+  <ul>
+  <li><strong>Save as a copy…</strong> saves that version as a separate project file, so you can open it from the Project Hub and look, while your project stays as it is.</li>
+  <li><strong>Restore</strong> puts that version in place of your project (it asks first). If you change your mind, one <strong>Undo</strong> takes it back.</li>
+</ul>
+  <p>Pictures and sounds aren't copied for each version, so history takes very little room. Removing a project's media in the Project Hub's Storage view deletes its history too. Flourish tells you before it does.</p>
+  <h2 id="rename-a-word-everywhere-find-and-replace">Rename a word everywhere (find and replace)</h2>
+  <p>Renamed a character or a town? Click <strong>Find in project</strong> (above the editor), then <strong>Replace…</strong>.</p>
+  <ol>
+  <li>Type what to find and what to put instead.</li>
+  <li>Tick <strong>Whole words only</strong> so "Al" doesn't change "Also", and <strong>Match capitals</strong> if the capitals matter.</li>
+  <li>Every place it appears is listed with a preview. Untick any place you want to keep, then click <strong>Replace ticked</strong>.</li>
+</ol>
+  <p>It changes the text players read: dialogue, choices, phone texts, character names, items and menus. Text codes like <code>[pause 1]</code> and text effects stay as they are. One <strong><kbd>Ctrl+Z</kbd></strong> puts everything back.</p>
+  <h2 id="see-how-many-words-your-story-has">See how many words your story has</h2>
+  <p><strong>Tools → Word count</strong> shows the words in your story (its scenes and common events), the dialogue lines, and about how long it takes to read. Words in menus, items and names are counted on their own line. Switch between <strong>By scene</strong> and <strong>By speaker</strong> to see who talks most and which scenes are longest. Click a scene's name to open it.</p>
+  <h2 id="leave-yourself-a-note-on-a-line">Leave yourself a note on a line</h2>
+  <p>Select any command and open <strong>📝 Note</strong> at the bottom of its properties. Type a reminder like "make this funnier". The command shows 📝 in the list (point at it to read the note), and <strong>Find in project</strong> finds notes too. Notes stay in your project and are left out of your built game.</p>
+  <h2 id="find-out-why-a-route-didnt-unlock-test-play-tools">Find out why a route didn't unlock (test-play tools)</h2>
+  <p>While you test-play in the editor, the buttons in the top-left corner help (they're never in your built game):</p>
+  <ul>
+  <li><strong>Variables</strong>: every variable's value right now. Click a value to type a new one (set Affection to 50 and carry on), or use −/＋ and Flip.</li>
+  <li><strong>Location</strong>: the scene and step you're on, and the screens showing.</li>
+  <li><strong>Go to</strong>: jump to any scene or label. Your variables stay as they are.</li>
+  <li><strong>Skip to next choice</strong>: runs quickly through the story until the next choice or text box, even across scenes and unread lines.</li>
+  <li><strong>Why?</strong>: the last conditions the story checked, what they read and what they decided, for example "Branch “Best ending”: Affection is at least 50 → No (Affection = 32)".</li>
+</ul>
+  <h2 id="give-a-random-reward-like-2d6--20-gold">Give a random reward, like "2d6 + 20 gold"</h2>
+  <ol>
+  <li>Add a <strong>Set Variable</strong> command and pick your number variable (for example <em>Gold</em>).</li>
+  <li>Choose <strong>Add Random</strong>. Under <strong>How?</strong> pick <strong>Roll dice</strong>: 2 dice, 6 sides, plus 20.</li>
+  <li>The command now reads <em>Roll 2d6 + 20 and add it to Gold</em>.</li>
+</ol>
+  <p>Dice work like real dice: middle totals come up most often (7 is the most common total of two dice). If you want every number equally likely, pick <strong>A number in a range</strong> instead.</p>
+  <p><strong>Roll dice</strong> also works with <strong>Random</strong> (set the variable to the roll) and <strong>Subtract Random</strong>, and in a button's <em>Set Variable</em> action.</p>
+  <h2 id="let-the-player-roll-dice-on-screen">Let the player roll dice on screen</h2>
+  <ol>
+  <li>Open the <strong>Mini Games</strong> tab, click <strong>New Mini Game</strong> and pick <strong>Dice roll</strong>.</li>
+  <li>Choose how many dice, how many sides, and a bonus.</li>
+  <li>Pick a <strong>Goal</strong>:
+  <ul>
+  <li><strong>Roll at least a number</strong>: for example 8 or more. A missed roll counts as a mistake and the player rolls again. Tick <strong>One roll decides it</strong> to make a miss lose the game instead, and set what happens then under <em>Losing</em>.</li>
+  <li><strong>Beat the other side's roll</strong>: the game rolls the same dice for the other side.</li>
+  <li><strong>Just roll</strong>: the roll always counts. Use the total in your story.</li>
+</ul></li>
+  <li>To use the total later, pick a variable under <strong>Save the total in a variable</strong>.</li>
+  <li>In a scene, add <strong>Show Mini Game</strong> and pick your game.</li>
+</ol>
+  <p>The dice tumble and land on screen. Six-sided dice show dots; other dice show numbers.</p>
+  <h2 id="branch-the-story-on-a-roll">Branch the story on a roll</h2>
+  <ul>
+  <li><strong>Win or lose:</strong> give the dice game a goal, then fill in its <strong>When the player wins</strong> and <strong>When the player loses</strong> actions (for example, go to a different scene).</li>
+  <li><strong>Different results for different totals:</strong> use <strong>Just roll</strong> with <strong>Save the total in a variable</strong>. After the Show Mini Game command, use <strong>Conditions</strong> on that variable (for example <em>Luck ≥ 10</em>).</li>
+</ul>
+  <h2 id="let-the-player-try-a-scene-again">Let the player try a scene again</h2>
+  <p>After a lost mini game:</p>
+  <ol>
+  <li>In the <strong>Mini Games</strong> tab, pick your game and open <strong>Losing</strong>. It has the settings you need once the game can be lost.</li>
+  <li>Under <em>When the player loses</em>, click <strong>+ Go to a scene</strong> and pick the scene the player is in.</li>
+  <li>Leave <strong>If the player is already there</strong> on <strong>Start it again</strong>. The scene starts over, from its first command.</li>
+</ol>
+  <p>The same works on a button, a choice or a hot spot, with the <strong>Jump to Scene</strong> action.</p>
+  <ul>
+  <li><strong>Your variables and items stay as they are.</strong> To give back lost hearts, put <strong>Set Variable</strong> above it.</li>
+  <li><strong>Only the mini game again, not the scene:</strong> in <em>Losing</em>, choose <strong>Let them keep trying</strong>.</li>
+  <li><strong>Don't start it again:</strong> choose <strong>Carry on from here</strong>, and the story just goes on. <strong>Clear the stage, then carry on</strong> also takes away the background and characters.</li>
+</ul>
+  <h2 id="pick-a-lock">Pick a lock</h2>
+  <ul>
+  <li><strong>Fastest:</strong> <strong>New Mini Game</strong> → <strong>Pick the lock</strong> (under <em>Or start from a ready-made one</em>).</li>
+  <li><strong>Your own:</strong> pick the <strong>Lockpick</strong> type. Players move the pick to find the hidden sweet spot, then hold <strong>Turn</strong>. Close to the spot the lock turns part way; forcing it breaks the pick.</li>
+  <li><strong>Number of picks:</strong> set <strong>Allowed mistakes</strong> (under <em>Losing</em>). Each broken pick uses one.</li>
+  <li><strong>Make it yours:</strong> the colours, your own lock and pick pictures, sounds, and how forgiving the lock is are all in the stage settings.</li>
+</ul>
+  <h2 id="fishing-cooking-and-other-timing-moments">Fishing, cooking and other timing moments</h2>
+  <ul>
+  <li><strong>Timing meter:</strong> stop a moving needle inside the zone. The ready-made <strong>Go fishing</strong> uses it.</li>
+  <li><strong>Quick taps:</strong> tap, hold or tap fast before time runs out. The ready-made <strong>Cooking rush</strong> uses it.</li>
+</ul>
+  <h2 id="card-games-quizzes-and-codes">Card games, quizzes and codes</h2>
+  <ul>
+  <li><strong>Blackjack:</strong> get closer to 21 than the dealer.</li>
+  <li><strong>Quiz:</strong> your own questions and answers.</li>
+  <li><strong>Code lock:</strong> a keypad. The code can come from a variable, so it can change with the story.</li>
+  <li><strong>Rock, paper, scissors:</strong> win a number of rounds against the game.</li>
+</ul>
+  <h2 id="triangle-and-hexagon-hot-spots-maps-and-hex-grids">Triangle and hexagon hot spots (maps and hex grids)</h2>
+  <ol>
+  <li>Select a <strong>Hot Spot</strong> command, or a hot spot on a screen.</li>
+  <li>Under <strong>Shape</strong>, pick <strong>Triangle</strong>, <strong>Hexagon</strong> or <strong>Hexagon (pointed top)</strong>.</li>
+  <li>Move and resize it like any hot spot. Pick <strong>Drawn shape</strong> and <strong>Draw it</strong> to make your own outline.</li>
+</ol>
+  <p>For a hex map, make one hexagon hot spot, copy it, and line the copies up edge to edge.</p>
+  <h2 id="move-a-character-or-picture-with-the-arrow-keys">Move a character or picture with the arrow keys</h2>
+  <ol>
+  <li>Show the character (or picture) in the scene.</li>
+  <li>Click an empty spot in the scene's command list, so the Properties panel shows the scene's settings. Open <strong>More options</strong> → <strong>Player controls</strong>.</li>
+  <li>Click <strong>Move with keys</strong>, pick the character under <strong>Object</strong>, then choose <strong>WASD</strong>, <strong>Arrow keys</strong> or your own keys. Set the speed and, if you like, an allowed area.</li>
+</ol>
+  <p>Use <strong>Try controls</strong> to test it right there. The same controls can be set for the whole game (<strong>Settings</strong> → <strong>Player controls</strong>) or for a screen.</p>
+  <h2 id="slide-a-character-text-or-picture-in-and-out">Slide a character, text or picture in and out</h2>
+  <ol>
+  <li>In <strong>Show Character</strong>, set <strong>Transition</strong> to <strong>Slide</strong> and pick the <strong>Position</strong> where they end up, or drag them there on the canvas.</li>
+  <li><strong>Start Position</strong> says where they come from. <strong>From the side (automatic)</strong> brings them in from outside the stage. Pick another place to have them come from there, for example <strong>Off-screen right</strong>.</li>
+  <li>To let them leave, add <strong>Hide Character</strong> with <strong>Slide</strong>. <strong>Off to the side (automatic)</strong> takes them off the stage, and <strong>End Position</strong> can name any other place.</li>
+</ol>
+  <p>Texts, pictures, buttons and items slide too: they come from the nearer side and leave the same way.</p>
+  <p>To move a character from one place on stage to another, use <strong>Move Character</strong>. If that moved them, Hide Character lets them leave from where they stand now.</p>
+  <h2 id="play-a-walking-animation-while-a-character-moves">Play a walking animation while a character moves</h2>
+  <ol>
+  <li>Make the animations first: open the character, then <strong>Animations</strong>. Make a walk cycle, and a stand animation if you like (one frame works as a standing pose).</li>
+  <li>In the scene's <strong>Player controls</strong>, open the character's movement and then <strong>While it moves</strong>.</li>
+  <li>Pick the <strong>Animation while moving</strong> and the <strong>Animation when stopped</strong>.</li>
+  <li>To have it turn around when it walks the other way, set <strong>Turn to face where it walks</strong> to the way your art faces.</li>
+</ol>
+  <p>The walk animation loops while the character moves and stops when it does, including when it bumps into the edge of its area.</p>
+  <p><strong>On a UI screen:</strong></p>
+  <ul>
+  <li><strong>Moving:</strong> a <strong>Character Preview</strong> can move and wander too. Add the movement in the screen's <strong>Player controls</strong>, and the same <strong>While it moves</strong> choices are there.</li>
+  <li><strong>Blinking and idling:</strong> tick <strong>Play its animations</strong> on the Character Preview so it blinks and idles like the character does on the stage. New previews start with it ticked.</li>
+</ul>
+  <h2 id="let-a-character-wander-around-on-its-own">Let a character wander around on its own</h2>
+  <ol>
+  <li>Show the character in the scene.</li>
+  <li>In the scene's <strong>Player controls</strong>, click <strong>Wander on its own</strong> and pick the character under <strong>Object</strong>.</li>
+  <li>Set how long it <strong>Walks for</strong> and <strong>Rests between walks</strong> (a random time between the shortest and longest), and its speed.</li>
+  <li>Draw an <strong>Allowed area</strong> to keep it in one part of the scene, for example along the floor.</li>
+  <li>Under <strong>While it moves</strong>, pick its walk and stand animations, and turn on <strong>Turn to face where it walks</strong>.</li>
+</ol>
+  <p><strong>Left / right</strong> suits most characters. <strong>All directions</strong> lets it roam around a room. Use <strong>Conditions</strong> to let it wander only at certain times.</p>
+  <p><strong>Only in some poses:</strong> if the character has poses, untick the ones it shouldn't move in under <strong>Moves in these poses</strong>, for example an egg that stays put until it hatches. Poses you add later start ticked.</p>
+  <p><strong>Several movements for one character:</strong> only the movements that are on right now play their walk and stand. A movement is off while its conditions aren't true, or in a pose that's unticked.</p>
+  <h2 id="stop-a-wandering-character-and-let-it-move-again">Stop a wandering character, and let it move again</h2>
+  <ol>
+  <li>Add <strong>Stop or Start Moving</strong> → the character → <strong>Stop moving</strong>. It stays where it is and plays its stand animation.</li>
+  <li>When it should carry on, add <strong>Stop or Start Moving</strong> → <strong>Move again</strong>.</li>
+</ol>
+  <p>It's a scene command and an action, so buttons, clicks, timers and keys can use it too. It works for characters moved with the keys as well. Saved games remember it, and showing the character again lets it move.</p>
+  <p>To stop it just while an animation plays, tick <strong>Stop moving while it plays</strong> instead (on the animation, or on <strong>Play Character Animation</strong>).</p>
+  <h2 id="a-walk-that-replaces-the-whole-character">A walk that replaces the whole character</h2>
+  <p>If each frame of your walk is a whole picture of the character (for example from a sprite sheet), the standing art would show underneath it. In <strong>Animations</strong>, select the walk and tick <strong>Hide the rest of the character</strong>. While it plays, only the layers it has rows for show. It works for any animation, such as one that swaps in a whole new picture.</p>
+  <h2 id="play-animations-one-after-another">Play animations one after another</h2>
+  <p>Two <strong>Play Character Animation</strong> commands in a row start at the same moment, so the second one replaces the first straight away. Tick <strong>Wait until it ends</strong> on the first one: the next command waits until it has played. It works the same in an On click list and in a Parallel common event. A repeating animation never ends, so nothing waits for it.</p>
+  <p><strong>When an animation ends:</strong> in <strong>Animations</strong>, an animation that a command plays and that ends by itself (its <strong>How many times?</strong> is <strong>Once</strong>, <strong>A few times</strong> or <strong>For a while</strong>) has a <strong>When it ends</strong> setting:</p>
+  <ul>
+  <li><strong>Go back to normal</strong>: the character returns to its usual look, and its own animations (idle, blinking) play again;</li>
+  <li><strong>Stay on the last frame</strong>: it keeps showing the last frame until another animation plays or it's stopped, for example a character that sits down and stays seated.</li>
+</ul>
+  <p>New animations start on <strong>Go back to normal</strong>. Animations made before December 2026 start on <strong>Stay on the last frame</strong>, so older games play as before. If a character freezes or disappears after an animation, switch that animation to <strong>Go back to normal</strong>.</p>
+  <h2 id="a-pet-that-gets-hungry-and-eats-when-you-click-it">A pet that gets hungry and eats when you click it</h2>
+  <p>Your pet wanders around the scene. Every now and then it stops, shows a little food bubble, and waits. Click it to feed it: it plays an eating animation, you get a reward (like Happiness + 1), and it wanders off again.</p>
+  <p><strong>Before you start, you need:</strong></p>
+  <ul>
+  <li>the pet as a character, with its body pictures in <strong>Sprite Layers</strong>;</li>
+  <li>two bubble pictures: a food bubble and a heart;</li>
+  <li>the numbers you want to change, made in the <strong>Variables</strong> tab, for example <em>Food</em> and <em>Happiness</em> (type: number).</li>
+</ul>
+  <p><strong>1. Add the bubble</strong> (open the pet in <strong>Characters</strong>):</p>
+  <ol>
+  <li>In <strong>Sprite Layers</strong>, add a layer called <strong>Bubble</strong> and put the food bubble and the heart in it.</li>
+  <li>In <strong>Expressions</strong>, set the <strong>Bubble</strong> layer to <strong>(None)</strong> in the pet's normal expression, so no bubble shows most of the time.</li>
+</ol>
+  <p><strong>2. Make four animations:</strong> in the pet's editor, click <strong>Animations</strong>, then <strong>Add animation</strong> for each one. To change a picture partway through, click an empty spot on that layer's row in the timeline ("a frame change") and pick the picture.</p>
+  <ul>
+  <li><strong>Walk</strong> and <strong>Stand</strong>, for wandering. Set <strong>How many times?</strong> to <strong>Repeat</strong> for both.</li>
+  <li><strong>Eat</strong>, which plays once, so leave <strong>How many times?</strong> on <strong>Once</strong> and <strong>When it ends</strong> on <strong>Go back to normal</strong> (the heart goes away and the pet's own animations come back). Add chewing frames, and a frame change on the <strong>Bubble</strong> row that shows the heart. Tick <strong>Stop moving while it plays</strong>.</li>
+  <li><strong>Hungry</strong>: add a frame change at the start of the <strong>Bubble</strong> row that shows the food bubble. To make the bubble bob, add a few keys on the Bubble row's <strong>Glide (smooth move)</strong> lane. Then set:
+  <ul>
+  <li><strong>When does it play?</strong> → <strong>Now and then (blinking)</strong>, with <strong>Wait at least (seconds)</strong> 120 and <strong>At most (seconds)</strong> 300 (two to five minutes). The line under the two boxes says how often its turn comes;</li>
+  <li><strong>How many times?</strong> → <strong>Repeat until clicked</strong> (the bubble keeps bobbing until the pet is clicked);</li>
+  <li><strong>Chance it plays (%)</strong>, only if it shouldn't happen every time its turn comes (empty = every time);</li>
+  <li>tick <strong>Stop moving while it plays</strong>;</li>
+  <li><strong>On click</strong> → <strong>Edit…</strong>, then add <strong>Play Character Animation</strong> → the pet → <strong>Eat</strong>, and <strong>Set Variable</strong> for the reward (for example <em>Happiness</em> add 1, or <em>Food</em> subtract 1). To play another animation after Eat (a happy hop), tick <strong>Wait until it ends</strong> on Eat, then add the second <strong>Play Character Animation</strong>.</li>
+</ul></li>
+</ul>
+  <p><strong>3. Put the pet in the scene:</strong></p>
+  <ol>
+  <li>Add a <strong>Show Character</strong> for the pet. To make it appear only sometimes, use <strong>Chance &amp; On click</strong> → <strong>Chance to appear</strong> on that Show Character.</li>
+  <li>Open the scene's <strong>Settings</strong> (the button above the scene's command list), then <strong>More options</strong> → <strong>Player controls</strong>.</li>
+  <li>Click <strong>Wander on its own</strong> and pick the pet. Under <strong>While it moves</strong>, pick <strong>Walk</strong> and <strong>Stand</strong>.</li>
+</ol>
+  <p><strong>4. Try it:</strong> press <strong>Play</strong>. Waiting minutes is slow for testing, so set Hungry's waits to 5 and 10 seconds while you test, then change them back.</p>
+  <p><strong>What happens:</strong> the pet wanders until Hungry's turn comes. Then it stands still with its food bubble until you click it. The click plays Eat and gives the reward, and the pet wanders off again when Eat finishes. Clicking only feeds the pet while it's hungry.</p>
+  <p><strong>A food bar that runs down instead:</strong> maybe a timer lowers a number like <em>Food</em>, and the pet should ask for food the moment it reaches 0. Then let the number decide, not the wait:</p>
+  <ul>
+  <li>set Hungry's waits to 1 and 2 seconds;</li>
+  <li>under <strong>Play only when…</strong>, add <em>Food</em> is 0.</li>
+</ul>
+  <p><strong>Play only when…</strong> is checked each time Hungry's turn comes, not in between. So with a wait of 100 seconds, the bubble can show up to 100 seconds after the bar runs out. <strong>Chance it plays</strong> doesn't change that: it only decides whether Hungry plays once its turn has come.</p>
+  <p><strong>More pets:</strong> a character can only be on stage once, so for three cats, duplicate the cat character (the copy button next to its name in the <strong>Characters</strong> list) and repeat step 3 for each one. Each pet gets hungry on its own timer. If only one pet at a time should get hungry, set Hungry to <strong>When told to (command)</strong> instead, and use a looping <strong>Start Timer</strong> that picks a pet at random (<strong>Set Variable</strong> → <em>Pick</em>, a random number) and plays that pet's Hungry animation.</p>
+  <p><strong>Make it your own:</strong></p>
+  <ul>
+  <li>a sound or hearts when it eats: <strong>Effects</strong> on the Eat animation (see "Add sparkles or a sound to an animation");</li>
+  <li>a little hop or tail wag that goes on for a few repeats: <strong>How many times?</strong> → <strong>A few times each time</strong> (see "Make a 'Now and then' animation repeat a few times");</li>
+  <li>a sad walk while it's hungry, or slower steps: <strong>Other walk and stand</strong> with a <strong>Speed (%)</strong> (see "Change a pet's walk and idle with its mood");</li>
+  <li>a pet that trots after the player: <strong>Follow a character</strong> (see "Make a character follow or chase another").</li>
+</ul>
+  <p><strong>An animation's On click</strong> works for any animation, not just pets: it runs while that animation plays. By default it replaces the character's own On click. Choose <strong>Run it too, after these</strong> to keep both.</p>
+  <h2 id="a-pet-that-grows-up-baby-teen-adult">A pet that grows up (baby, teen, adult)</h2>
+  <p>Make the pet <strong>one character</strong> with a pose for each stage, so its movement, clicks and everything else keep working as it grows.</p>
+  <ol>
+  <li>Open the character and click <strong>Add pose</strong> for each stage, for example <em>Baby</em>, <em>Teen</em> and <em>Adult</em>.</li>
+  <li>Select a stage and add its pieces with <strong>Add Layer</strong>. They belong to that stage only. Shared pieces (a collar, say) can stay on <strong>All poses</strong>.</li>
+  <li>Give each stage its own faces: select an expression and click <strong>Make a [stage] version</strong>, or <strong>Add</strong> new ones while that stage is selected.</li>
+  <li>Open <strong>Animations</strong> with the stage selected and click <strong>Make a [stage] version</strong> on <em>Walk</em>, <em>Stand</em>, <em>Blink</em> and so on. Change the frames and timing for that stage. The name is what links them: a movement set to <em>Walk</em> plays each stage's own <em>Walk</em>, so its walk and stand lists show each name once.</li>
+  <li>Select <em>Baby</em> and click <strong>Make it the starting pose</strong>.</li>
+  <li>To grow up, use <strong>Change Pose</strong> → <em>Teen</em> when <em>Age</em> reaches 10. Put it in a Watcher in Player controls, or in a <strong>Parallel</strong> common event: a <strong>Branch</strong> with <em>Age</em> <strong>is at least</strong> 10, and <strong>Change Pose</strong> → <em>Teen</em> inside it. Use <strong>is at least</strong> rather than <strong>is</strong>, in case the number jumps past 10. The event checks again and again, but it only changes the pose once.</li>
+</ol>
+  <p><strong>Nothing happens when the number is reached?</strong> Look at the event's tag in the Common Events list. <strong>Called</strong> means it only runs when a Call Common Event command or a button starts it, so it never notices the number changing. Change its <strong>Trigger</strong> to <strong>Parallel</strong>.</p>
+  <p><strong>More than two stages:</strong> <em>Age is at least 10</em> is still true at 20, so two separate branches would both run. Use <strong>one</strong> Branch with the highest stage first: <strong>If</strong> <em>Age</em> is at least 20 → <em>Adult</em>, then <strong>+ Otherwise if</strong> <em>Age</em> is at least 10 → <em>Teen</em>. Only the first part that fits runs. (Watchers don't need this: each one runs once, when its condition first becomes true.)</p>
+  <p>The pet keeps its spot, its stats and its expression name; its pictures, faces and animations switch to the new stage. Movement keeps using <em>Walk</em>, which is now the teen's walk.</p>
+  <p><strong>A stage that doesn't move</strong>, like an egg that hatches into a baby: open the pet's movement in <strong>Player controls</strong> and untick <em>Egg</em> under <strong>Moves in these poses</strong>. The egg stays still, without that movement's walk or stand, and starts moving as soon as it changes to a ticked pose.</p>
+  <p><strong>A different movement for each stage</strong>, like a slow baby and a fast adult that follows the player: add one movement per stage, and on each one tick only that stage under <strong>Moves in these poses</strong>. Only the movement for the pet's stage moves it and plays its walk and stand.</p>
+  <p>If you'd rather make each stage a separate character, use <strong>Change Character</strong> in the Watcher instead. Each stage then needs its own movement in Player controls. The new character appears right where the old one is standing, even after it walked there, and plays its own animations.</p>
+  <h2 id="make-a-pixel-art-game-look-sharp">Make a pixel art game look sharp</h2>
+  <p>Pixel art is drawn small and shown big. By default the game smooths pictures as it makes them bigger, which suits painted art but turns pixel art soft and blurry. Tell Flourish the game is pixel art and it keeps the hard edges instead.</p>
+  <p><strong>For a new game:</strong> in the <strong>New project</strong> window, tick <strong>Pixel art game</strong>.</p>
+  <p><strong>For a game you already have:</strong> open <strong>Settings → General → Game window</strong> and switch on <strong>This is a pixel art game</strong>. You can switch it off again there at any time.</p>
+  <p>With it on:</p>
+  <ul>
+  <li>every picture in the game keeps its hard edges however big the window is: characters, backgrounds, images, the pictures on your screens and menus, particle pictures and custom mouse pointers;</li>
+  <li>the editor shows your art the same way, so what you see while you work is what players get;</li>
+  <li>built games keep every pixel. <strong>Build Game → Make the game smaller → Make pictures smaller</strong> always saves with <strong>No quality loss</strong>, because the smaller setting would smudge flat colours;</li>
+  <li>shrinking pictures in the sprite importer keeps hard edges as well.</li>
+</ul>
+  <p>Rain, fog, light and other effects stay soft, so they don't turn blocky.</p>
+  <p>Good to know:</p>
+  <ul>
+  <li>It is one setting for the whole game. If the game mixes pixel art with painted pictures, the painted ones will look rougher than before when they are shown smaller or bigger than they were drawn.</li>
+  <li>Text stays smooth. Pick a pixel font in <strong>Settings → Fonts</strong> and use it at the size it was made for.</li>
+  <li>Pixels look most even when the picture is shown at a whole multiple of its size (2×, 3×, 4×). At in-between sizes some pixels come out a little wider than others. Drawing your art for the game's size (<strong>Settings → General → Game window → Game Resolution</strong>) keeps that small.</li>
+</ul>
+  <h2 id="make-an-animation-speed-up-and-slow-down-by-itself">Make an animation speed up and slow down by itself</h2>
+  <ol>
+  <li>Open the character, then <strong>Animations</strong>, and pick the animation.</li>
+  <li>Under <strong>Speed (%)</strong>, set <strong>From</strong> and <strong>to</strong>, for example 70 to 130.</li>
+</ol>
+  <p>A new speed is picked each time it plays or repeats, so a tail wag or a breathing loop never looks mechanical. Use the same number twice for a fixed speed (50 = half speed, 200 = twice as fast). 100 plays it as it was made.</p>
+  <h2 id="make-a-now-and-then-animation-repeat-a-few-times">Make a "Now and then" animation repeat a few times</h2>
+  <p>A <strong>Now and then</strong> animation plays once when its turn comes. For a tail wag, a hop or a yawn that should go on for a bit before the character goes back to normal, let its turn repeat:</p>
+  <ol>
+  <li>Open the character, then <strong>Animations</strong>, and pick the animation.</li>
+  <li>Set <strong>When does it play?</strong> to <strong>Now and then (blinking)</strong>.</li>
+  <li>Under <strong>How many times?</strong>, pick one of these:
+  <ul>
+  <li><strong>A few times each time</strong>: set <strong>Times</strong>, for example 2 to 4. It plays that many times in a row.</li>
+  <li><strong>For a while each time</strong>: set <strong>Seconds</strong>, for example 3 to 8. It keeps repeating for that long, then finishes the repeat it's on, so it never stops halfway through.</li>
+</ul></li>
+</ol>
+  <p>A new number is picked each turn, so no two turns look the same. Use the same number twice to always get that one. The line under the boxes says what will happen.</p>
+  <p>Everything else works as before:</p>
+  <ul>
+  <li><strong>Chance it plays (%)</strong> is rolled once, when the turn comes. If it plays, it plays the whole turn.</li>
+  <li><strong>Wait at least</strong> and <strong>At most</strong> count from the end of one turn to the start of the next.</li>
+  <li><strong>Speed (%)</strong> with two different numbers picks a new speed for each repeat.</li>
+  <li>In <strong>Effects</strong>, a sound or particles set to <strong>Each time it starts</strong> play at every repeat, and a variable change counts every repeat. For something that happens once per turn, use <strong>Once, when it begins</strong> (see "Play a sound when a character's animation changes").</li>
+</ul>
+  <p>The animation should end the way it starts, so the repeats join up smoothly. Press play in the Animation Studio to see it repeat.</p>
+  <p><strong>An animation a command plays</strong> can do the same. With <strong>When does it play?</strong> on <strong>When told to (command)</strong>, <strong>How many times?</strong> offers <strong>A few times</strong> and <strong>For a while</strong> next to <strong>Once</strong> and <strong>Repeat</strong>. A <strong>Play Character Animation</strong> then plays it that many times, or for that long, and it ends:</p>
+  <ul>
+  <li><strong>When it ends</strong> decides what shows afterwards, as for <strong>Once</strong>;</li>
+  <li><strong>Wait until it ends</strong> on the command waits for the whole run, so the next command starts after the last repeat;</li>
+  <li>a Parallel common event leaves it alone until it has finished, then plays it again.</li>
+</ul>
+  <p>Use it for a wave that goes on for three swings, or a cheer that lasts a few seconds, without having to stop a repeating animation yourself.</p>
+  <p><strong>An animation that plays when the character appears</strong> can do it too. With <strong>When does it play?</strong> on <strong>All the time</strong>, <strong>How many times?</strong> offers <strong>A few times, when they appear</strong> and <strong>For a while, when they appear</strong> next to <strong>Repeat</strong> and <strong>Once, when they appear</strong>. With a <strong>Chance it plays (%)</strong>, the chance is rolled once as the character appears; if it plays, it plays the whole run, and <strong>When it ends</strong> decides what shows afterwards.</p>
+  <h2 id="what-animations-do-while-the-game-is-paused">What animations do while the game is paused</h2>
+  <p>They stand still, and carry on from the same frame afterwards. Nothing plays ahead while a menu is open: a <strong>Now and then</strong> animation's turn doesn't come, an animation a command played doesn't run out, and no start or end sounds play.</p>
+  <p>The game counts as paused while any of these is showing: the pause menu, the Save, Load or Settings screen, the text log, a "do you want to quit?" box, a screen of yours set to <strong>While it's open → The game pauses</strong>, or when the game window is hidden. It is the same rule timers and Parallel common events follow.</p>
+  <p>A character placed <strong>on a screen</strong> (a Character Preview) keeps animating while that screen is open, so a pet room built as a screen stays alive. Only characters on the stage behind it stand still.</p>
+  <h2 id="make-a-characters-animations-faster-or-slower">Make a character's animations faster or slower</h2>
+  <p><strong>Always:</strong> open the character's <strong>Animations</strong>. Under <strong>Add animation</strong>, set <strong>Speed of all animations (%)</strong>: 50 = half speed, 200 = twice as fast. Each animation's own <strong>Speed (%)</strong> still works on top.</p>
+  <p><strong>During the game:</strong> add <strong>Change Animation Speed</strong>, or the same action on a button or key.</p>
+  <ol>
+  <li>Pick the character (or the player's character).</li>
+  <li>Under <strong>Which animations</strong>, keep <strong>All of them</strong>, or pick just one, like <em>Blink</em> or <em>Walk</em>.</li>
+  <li>Under <strong>Change</strong>, pick <strong>Faster by</strong>, <strong>Slower by</strong>, <strong>Set to</strong> or <strong>Back to normal</strong>, and set the <strong>Amount (%)</strong>.</li>
+  <li>Leave <strong>For (seconds)</strong> empty to keep it until changed, or set it for a while, like a sleepy pet for 10 seconds.</li>
+</ol>
+  <p><strong>All of them</strong> changes walking, standing, blinking, talking and every other animation the character plays. A single animation's change multiplies with it: Blink at 50% while all of them are at 200% blinks at the usual speed. <strong>Back to normal</strong> on one animation resets only that one. To change how fast a character moves across the screen, use <strong>Change Movement Speed</strong>.</p>
+  <h2 id="add-sparkles-or-a-sound-to-an-animation">Add sparkles or a sound to an animation</h2>
+  <ol>
+  <li>Open the animation in <strong>Animations</strong>, then <strong>Effects</strong>.</li>
+  <li>Add <strong>Particles</strong> (pick an effect, how many, and <strong>Where on them</strong>: <strong>Head</strong>, <strong>Middle</strong>, <strong>Feet</strong> or <strong>Custom</strong>, with an optional spread) or a <strong>Sound</strong>.</li>
+  <li>Choose when: <strong>Each time it starts</strong>, <strong>Each time it ends</strong>, or <strong>Both</strong>. A sound can also <strong>Loop while it plays</strong>, like a purr. <strong>Once, when it begins</strong> is for a sound or burst that marks the change to this animation (see the next recipe).</li>
+</ol>
+  <p>Add as many as you like, for example a heart burst and a "pop" sound together. Effects set to <strong>Each time it starts</strong> or <strong>Each time it ends</strong> run every time the animation loops, and looping sounds stop when the animation or the character goes away.</p>
+  <h2 id="play-a-sound-when-a-characters-animation-changes">Play a sound when a character's animation changes</h2>
+  <p>A pet that chirps when it starts to walk, or a "hm?" when its sad idle takes over from the happy one:</p>
+  <ol>
+  <li>Open the animation it changes <strong>to</strong> in <strong>Animations</strong>, then <strong>Effects</strong>.</li>
+  <li>Click <strong>+ Sound</strong> and pick the sound.</li>
+  <li>Under <strong>When</strong>, choose <strong>Once, when it begins</strong>.</li>
+</ol>
+  <p>The sound plays when that animation takes over, and not again while it repeats. That covers every way an animation can begin:</p>
+  <ul>
+  <li>a <strong>Play Character Animation</strong> command or action plays it;</li>
+  <li>its turn comes (<strong>Now and then</strong>), once per turn even when the turn repeats;</li>
+  <li>its <strong>Play only when…</strong> becomes true, for an <strong>All the time</strong> animation;</li>
+  <li>the character starts walking or stops (walk and stand animations), or its mood swaps in <strong>another walk and stand</strong>;</li>
+  <li>the character appears, or changes to a pose with its own version of the animation.</li>
+</ul>
+  <p>For the same sound on every change, add it to each animation the character can change to. <strong>Particles</strong> have <strong>Once, when it begins</strong> too.</p>
+  <p><strong>A character shown on a screen</strong> (a Character Preview, in a pet room or a status screen) plays its animations without their Effects unless you say so: select the preview in <strong>UI / Screens</strong> and tick <strong>Play their effects too</strong>, under <strong>Play its animations</strong>. Its sounds, particles and variable changes then happen on that screen as they do on the stage. It is off to start, so a character that is on the stage and on a screen at once doesn't make every sound twice or count a variable twice.</p>
+  <p>Closing a menu doesn't play it again: the animation was already playing. After loading a saved game it does play, as the animations start up again.</p>
+  <h2 id="make-a-number-go-up-each-time-an-animation-plays">Make a number go up each time an animation plays</h2>
+  <ol>
+  <li>Open the animation in <strong>Animations</strong>, then <strong>Effects</strong>.</li>
+  <li>Click <strong>+ Variable</strong> and pick the variable. Number and yes/no variables are listed.</li>
+  <li>For a number, choose <strong>Add</strong>, <strong>Subtract</strong> or <strong>Set to</strong>, and the <strong>Amount</strong>. A yes/no variable is set to <strong>Yes</strong> or <strong>No</strong>.</li>
+</ol>
+  <p>The variable changes each time the animation <strong>finishes</strong>: once for a one-time animation, and once for every repeat of a repeating one. An animation that is cut short (another one replaces it, or the character changes pose) doesn't count. It works for every animation: ones you play, <strong>All the time</strong>, <strong>Now and then</strong>, and walking and standing.</p>
+  <p>The change is the same as a <strong>Set Variable</strong> action, so the variable's lowest and highest value still apply, and anything waiting on it reacts: a <strong>Watcher</strong>, a <strong>Parallel</strong> event, or another animation's <strong>Play only when…</strong>. For example, let the main animation add 10 to <em>Excitement</em>, and give a second animation <strong>Play only when</strong> <em>Excitement</em> is at least 100.</p>
+  <p>While the game is paused nothing counts. If the game window was hidden for a while, the repeats it missed are not added afterwards.</p>
+  <h2 id="change-a-pets-walk-and-idle-with-its-mood">Change a pet's walk and idle with its mood</h2>
+  <p><strong>An animation that only plays in a mood:</strong> in the animation's settings, click <strong>Play only when…</strong> and add a condition, for example <em>Happy</em> is 80 or more. A happy hop that plays <strong>Now and then</strong> then only happens while the pet is happy. The condition is checked each time the animation's turn comes, so keep its waits short if it should start quickly. It also counts when the animation is a walk or stand animation; a <strong>Play Animation</strong> command still plays it.</p>
+  <p><strong>A different walk and stand:</strong> in the scene's <strong>Player controls</strong>, open the pet's movement, and under <strong>While it moves</strong> click <strong>+ Another walk and stand</strong>. Pick the walk and stand animations, and when to use them (for example <em>Hungry</em> is 50 or more). The first one whose conditions are true is used, and the usual walk and stand otherwise.</p>
+  <h2 id="make-a-character-follow-or-chase-another">Make a character follow or chase another</h2>
+  <ol>
+  <li>Show both characters in the scene.</li>
+  <li>In the scene's <strong>Player controls</strong>, click <strong>Follow a character</strong> or <strong>Chase a character</strong>. The other character on stage is chosen for you; change it in the <strong>Follow</strong> box if needed.</li>
+  <li><strong>Follow:</strong> set <strong>Stay this close</strong> (% of the screen width). It walks after them and stops once it's that close.</li>
+  <li><strong>Chase:</strong> add actions under <strong>When it catches them, run</strong>, for example a variable + 1, an animation, or a jump to another scene. They run each time it catches them again after they got away.</li>
+</ol>
+  <p>The walk and stand animations, turning to face, the allowed area and <strong>Stop or Start Moving</strong> all work as they do for wandering.</p>
+  <p><strong>Tip:</strong> "touching" uses each character's picture. If a picture has a lot of empty space at the sides, use <strong>Trim</strong> on the stage so the characters really meet.</p>
+  <h2 id="pick-up-and-carry-a-character-or-a-picture">Pick up and carry a character or a picture</h2>
+  <ol>
+  <li>Add <strong>Pick Up</strong>: <strong>Who picks it up</strong>, and <strong>What it picks up</strong>: another character, or a picture (Show Image) or video (Play Movie as an overlay) from this scene.</li>
+  <li>Set where it's held: <strong>Held at, across</strong> and <strong>down</strong> (% of the carrier's picture; 50 and 45 is the middle of the body). The middle of what's carried goes there.</li>
+  <li>Move the carrier any way you like (<strong>Move Character</strong>, the arrow keys, wandering, following) and what it carries comes along, drawn in front of it.</li>
+  <li>Add <strong>Put Down</strong> with <strong>What to put down</strong> to leave it where it is now.</li>
+</ol>
+  <p>Both are actions too, so a button or key can pick things up. Each thing is carried by one character at a time: picking it up with another character takes it from the first. Saved games remember what's carried, and hiding either one ends the carry.</p>
+  <h2 id="make-a-character-faster-or-slower-power-ups-running-tired-pets">Make a character faster or slower (power-ups, running, tired pets)</h2>
+  <p><strong>A speed-up or slow-down:</strong> add <strong>Change Movement Speed</strong> (in <strong>Characters</strong>), or use it as a button or key action.</p>
+  <ol>
+  <li>Pick the character (or the player's character).</li>
+  <li><strong>Change:</strong> <strong>Faster by</strong>, <strong>Slower by</strong>, <strong>Set to</strong>, or <strong>Back to normal</strong>.</li>
+  <li><strong>Amount (%)</strong>, as a share of its normal speed: <strong>Faster by 50</strong> is one and a half times as fast, and <strong>Set to 200</strong> is twice as fast.</li>
+  <li><strong>For (seconds)</strong>, if it should only last a while (a power-up, a slippery floor). Leave it empty to keep it until changed.</li>
+</ol>
+  <p>It works however the character moves: arrow keys, wandering, following or chasing. <strong>Faster</strong> and <strong>Slower</strong> add up, so each power-up can add a bit more. <strong>Walk animation keeps pace</strong> makes its steps speed up too. Saved games remember the speed. Showing the character again sets it back to normal.</p>
+  <p><strong>Running with a key:</strong> in the scene's <strong>Player controls</strong>, open the character's key movement and tick <strong>Hold a key to run</strong>. Shift is the run key unless you pick another, and <strong>Running speed (%)</strong> is 200 unless you change it. The <strong>Check controls</strong> list tells players "hold Shift to run".</p>
+  <p><strong>Slower when tired or hungry:</strong> in the movement's <strong>Other walk and stand</strong>, add a row with a condition (for example <em>Tired</em> is 50 or more) and a <strong>Speed (%)</strong>, like 50. You can leave its walk and stand animations empty. The usual walk then slows down to match.</p>
+  <h2 id="slow-down-the-music-or-play-it-backwards">Slow down the music, or play it backwards</h2>
+  <ol>
+  <li>Add <strong>Change Music</strong> (in <strong>Audio</strong>) where it should happen.</li>
+  <li>Set <strong>Speed (%)</strong>: 50 is half speed, 200 is twice as fast. Without <strong>Keep the pitch</strong>, slower sounds lower, like a record. <strong>Slide to the new speed</strong> makes it change gradually.</li>
+  <li>For backwards, set <strong>Direction</strong> to <strong>Backwards</strong>.</li>
+  <li>Later, add another <strong>Change Music</strong> and leave it as it is (100% and forwards) to go back to normal.</li>
+</ol>
+  <p>It works on whatever song is playing, from where it is: going backwards at 1:00 into a 3:00 song continues from that same moment, backwards. Going forwards again carries on from where it got to.</p>
+  <p><strong>Backwards copies:</strong> each song that plays backwards needs a backwards copy, made once in the editor. When you choose <strong>Backwards</strong>, copies are made automatically for the songs that scene plays. Use <strong>Add a song…</strong> for others. Each copy is saved with your sounds as "(reversed)" and adds about one song's size to your game. Playing backwards then costs nothing while the game runs. A song without a copy keeps playing forwards.</p>
+  <p>Change Music is an action too, so a button or key can rewind the music. Saved games remember the speed and direction.</p>
+  <h2 id="do-something-when-the-player-walks-onto-a-spot">Do something when the player walks onto a spot</h2>
+  <ol>
+  <li>Add a <strong>Hot Spot</strong> where it should happen (any shape, including triangles and hexagons).</li>
+  <li>Set <strong>Trigger</strong> to <strong>When a player-controlled object enters</strong> and pick the moving object.</li>
+  <li>Add the actions: change scene, give an item, set a variable, start a mini game…</li>
+</ol>
+  <h2 id="run-actions-when-a-number-reaches-a-value-watchers">Run actions when a number reaches a value (Watchers)</h2>
+  <ol>
+  <li>In the scene's <strong>Player controls</strong> (or <strong>Settings</strong> → <strong>Player controls</strong> for the whole game), find <strong>Watchers</strong> and click <strong>Add watcher</strong>.</li>
+  <li>Under <strong>When this becomes true</strong>, add a condition, for example <em>HP ≤ 0</em> or <em>Coins ≥ 10</em>.</li>
+  <li>Choose whether it <strong>Runs</strong> <strong>Once per playthrough</strong> or <strong>Every time it becomes true</strong>.</li>
+  <li>Under <strong>Then run</strong>, add the actions: go to a game over scene, give an item, show a message…</li>
+</ol>
+  <p>A watcher waits while menus, choices or the pause menu are open, and saved games remember which watchers have already run.</p>
+  <h2 id="make-a-hot-spot-follow-a-character">Make a hot spot follow a character</h2>
+  <ol>
+  <li>Add a <strong>Hot Spot</strong> in the scene where the character is shown.</li>
+  <li>Under <strong>Follow</strong>, pick the character (or a picture).</li>
+  <li>Set its <strong>Size</strong> if you want it bigger or smaller than the character's outline.</li>
+</ol>
+  <p>The spot covers the character wherever it moves and hides while the character is off screen. It works for clicks, hovering and walking onto it.</p>
+  <h2 id="lose-hp-when-an-enemy-touches-the-player">Lose HP when an enemy touches the player</h2>
+  <ol>
+  <li>Make the player move with keys, and the enemy wander or move with <strong>Move Character</strong>.</li>
+  <li>Add a <strong>Hot Spot</strong> that <strong>Follows</strong> the enemy, with <strong>Trigger</strong> set to <strong>When a player-controlled object enters</strong>.</li>
+  <li>Pick the player under <strong>Object</strong>, and tick <strong>Also notice other movement</strong> so it counts when the enemy walks into the player.</li>
+  <li>Add the action <strong>Set Variable</strong> → <em>HP</em>, <strong>Subtract</strong>, 1.</li>
+  <li>Add a <strong>Watcher</strong> for <em>HP ≤ 0</em> that goes to your game over scene.</li>
+</ol>
+  <h2 id="give-a-character-a-shadow-on-the-ground">Give a character a shadow on the ground</h2>
+  <ol>
+  <li>Open the character and find <strong>Shadow and light</strong>.</li>
+  <li>Under <strong>Ground shadow</strong>, pick <strong>Soft oval</strong> (a soft shadow at the feet) or <strong>Cast shadow</strong> (the character's own outline lying on the ground).</li>
+  <li>Set the width or length, <strong>Darkness</strong> and <strong>Softness</strong>. If the art has empty space under the feet, use <strong>Raise</strong> to move the shadow up to them.</li>
+  <li>A cast shadow <strong>Leans</strong> left, right, or <strong>Away from lights</strong>. With <strong>Away from lights</strong>, it falls away from any light that lights up characters (see the next recipe):
+  <ul>
+  <li>it's shorter, darker and crisper near a light, and longer, lighter and softer further away;</li>
+  <li>when the light is behind the character, the shadow falls toward you, onto the floor in front of their feet, so leave some floor showing below them.</li>
+</ul></li>
+</ol>
+  <p>The shadow moves, turns and flips with the character, swings round smoothly as they walk past a light, and stays on the ground when they hop.</p>
+  <h2 id="let-lights-shine-on-characters">Let lights shine on characters</h2>
+  <ol>
+  <li>Add <strong>Place Lights</strong> and place your candles, stars or bulbs.</li>
+  <li>Tick <strong>Light up characters</strong>. Set the <strong>Strength</strong> and how far the light <strong>Reaches</strong>.</li>
+  <li>Press <strong>Play</strong>: characters near a light get brighter on the side facing it, in the light's color, and cast shadows set to <strong>Away from lights</strong> fall away from it.</li>
+</ol>
+  <p>Placed lights sit behind the characters (unless you tick <strong>Show in front of characters</strong>), so they work like real light from behind:</p>
+  <ul>
+  <li>as a character walks up to a light, the side facing it lights up more;</li>
+  <li>standing right in front of it, the front of the body stays unlit, and the light glows around their edges;</li>
+  <li>walking on, the other side lights up.</li>
+</ul>
+  <p>The <strong>Spotlight</strong> and <strong>Flashlight</strong> commands have the same <strong>Light up characters</strong> option, and so do particle effects (<strong>Spawn Particles</strong> → effects): glowing fireflies, magic or embers brighten the characters they pass. Particles drifting behind a character light it from behind in the same way.</p>
+  <p>To keep a character out of the light, tick <strong>Not lit by any lights</strong> in its <strong>Shadow and light</strong> settings.</p>
+  <h2 id="place-a-sunbeam-a-shimmer-or-fireworks">Place a sunbeam, a shimmer or fireworks</h2>
+  <ol>
+  <li>Add <strong>Place Lights</strong>, then click <strong>+ Sunbeam</strong>, <strong>+ Shimmer</strong> or <strong>+ Fireworks</strong>.</li>
+  <li>Drag it into place on the scene preview.</li>
+  <li>Set it up:
+  <ul>
+  <li><strong>Sunbeam:</strong> a soft shaft of light from its spot, like light through a window. Set its angle, length and width, or drag the small square at the end of the beam to aim it.</li>
+  <li><strong>Shimmer:</strong> a shimmering patch of light, like over water or a magic portal. Set its width and height, and whether sparkles rise through it.</li>
+  <li><strong>Fireworks:</strong> rockets that burst around the spot again and again. Choose a festive mix or one colour, how far they spread and how often they go up.</li>
+</ul></li>
+  <li>Tick <strong>Light up characters</strong> so they light characters near them too: a sunbeam along its length, a shimmer softly, and fireworks with a flash as they burst.</li>
+</ol>
+  <p>They also work on UI screens: <strong>Screen effects</strong> → <strong>Lights</strong>.</p>
+  <h2 id="hearts-floating-up-from-a-characters-head">Hearts floating up from a character's head</h2>
+  <ol>
+  <li>Add <strong>Spawn Particles</strong> and pick or make an effect, for example with <strong>Shape</strong> set to <strong>Heart</strong>.</li>
+  <li>Under <strong>Start from</strong>, pick the character. Set <strong>Where on them</strong> to <strong>Head</strong> (or <strong>Middle</strong>, <strong>Feet</strong> or <strong>Custom</strong>).</li>
+  <li>To scatter them over the head instead of one point, set <strong>Spread across (%)</strong> (like 40) and <strong>Spread up and down (%)</strong> (like 5).</li>
+  <li>Choose how they move:
+  <ul>
+  <li><strong>Float up and fade:</strong> <strong>Direction from</strong> 90 <strong>to</strong> 90 (80 to 100 for a little fan), <strong>Wind</strong> 0, <strong>Gravity</strong> 0 or a little below, like -10, and <strong>Fade out</strong> on.</li>
+  <li><strong>A fountain that falls back down:</strong> <strong>Direction</strong> 70 to 110, speed 260 to 300, <strong>Gravity</strong> about 400.</li>
+</ul></li>
+  <li>For mixed sizes, set <strong>Minimum size</strong> and <strong>Maximum size</strong> apart, like 12 and 32. Turn on <strong>Start upright</strong> and set <strong>Spin</strong> to 0 so the hearts don't tilt.</li>
+</ol>
+  <p>The particles keep coming and follow the character as they move. <strong>Particles / second</strong> sets how many, and <strong>Stop Particles</strong> with the same tag stops them. Sparkles at the feet work the same way with <strong>Feet</strong>.</p>
+  <p>For a puff each time an animation plays (a happy hop), use the animation's <strong>Effects</strong> instead (see "Add sparkles or a sound to an animation").</p>
+  <h2 id="send-particles-to-a-character-xp-orbs-coins-magic">Send particles to a character (XP orbs, coins, magic)</h2>
+  <ol>
+  <li>Add <strong>Spawn Particles</strong> and pick an effect (stars or magic look good).</li>
+  <li>Set the emitter where the particles start, for example where an enemy was.</li>
+  <li>Under <strong>Send to</strong>, pick a character, a picture or a hot spot in the scene.</li>
+  <li>Set <strong>How many</strong>, the <strong>Flight</strong> time and how long they <strong>Skim</strong> around the target.</li>
+  <li>Under <strong>When they arrive</strong>, add actions, for example <strong>Set Variable</strong> → <em>XP</em>, <strong>Add</strong>, 1. Choose whether they <strong>Run</strong> <strong>Once, when all have arrived</strong> or <strong>As each one arrives</strong>.</li>
+</ol>
+  <p>The particles curve toward the target, swirl around its outline and fade.</p>
+  <h2 id="send-out-an-exact-number-of-particles">Send out an exact number of particles</h2>
+  <p>For a burst of exactly 10 hearts or 20 coins:</p>
+  <ol>
+  <li>Add <strong>Spawn Particles</strong> and pick an effect.</li>
+  <li>Under <strong>Effects</strong>, set <strong>How many</strong> to <strong>A set number, once</strong>, then type the <strong>Number of particles</strong> (up to 200).</li>
+</ol>
+  <p>They all come out together, and the effect ends by itself when they're gone, so it needs no Duration or Stop Particles. To make them fly to a character, use <strong>Send to</strong> and its own <strong>How many</strong> instead (see "Send particles to a character").</p>
+  <h2 id="particles-that-bounce-off-characters">Particles that bounce off characters</h2>
+  <p>On a particle effect, set <strong>Around characters</strong> to <strong>Bounce off</strong> (sparks or confetti hitting someone) or <strong>Flow around</strong> (petals or dust sliding past).</p>
+  <h2 id="show-a-countdown-on-screen">Show a countdown on screen</h2>
+  <ol>
+  <li>Add a <strong>Start Timer</strong> command. Choose <strong>Countdown</strong> and how many seconds.</li>
+  <li>Under <strong>Show the time</strong>, tick <strong>Show it on screen</strong>. A <strong>Start Timer</strong> action (on a button, a click or a watcher) has the same tick box.</li>
+  <li>Pick where it goes, whether it shows <strong>1:30</strong> or <strong>90</strong>, its size and colors, and optional words before it ("Time left").</li>
+  <li>For a countdown, <strong>Warn at</strong> turns the time red and makes it pulse near the end (for example at 10 seconds).</li>
+</ol>
+  <p>Fill in <strong>When it finishes, run</strong> for what happens when time runs out.</p>
+  <h2 id="make-a-number-go-up-or-down-by-itself">Make a number go up or down by itself</h2>
+  <p>A pet's hunger that rises by 2 every 5 seconds, or money that ticks up fast:</p>
+  <ol>
+  <li>Add a <strong>Start Timer</strong> command. Choose <strong>Stopwatch</strong> to count up or <strong>Countdown</strong> to count down.</li>
+  <li>Set where it starts and stops: <strong>Start at</strong> and <strong>Stop at</strong> for a stopwatch, <strong>Count down from</strong> and <strong>Count down to</strong> for a countdown.</li>
+  <li>Set <strong>Tick every</strong> (how often it changes, in seconds) and <strong>Change by each tick</strong> (how much).</li>
+  <li>Under <strong>Show the time</strong>, pick the number variable in <strong>Show on a number variable</strong>.</li>
+</ol>
+  <p>The variable changes on its own while the game plays. Show it with a Meter or <code>{Hunger}</code> in text, and use it in conditions. Tick <strong>Loop</strong> to start over each time it reaches the end, and use <strong>Stop Timer</strong> with the timer's name to stop it.</p>
+  <h2 id="change-something-a-while-after-a-variable-changes">Change something a while after a variable changes</h2>
+  <p>For example, set <em>Thirst</em> back to 0 twenty seconds after it reaches 100.</p>
+  <ol>
+  <li>In <strong>Common Events</strong>, make an event and set its <strong>Trigger</strong> to <strong>Parallel</strong> (it repeats in the background while the game plays).</li>
+  <li>Add a <strong>Branch</strong> with the condition <em>Thirst</em> <strong>is at least</strong> 100.</li>
+  <li>Inside the branch, add <strong>Start Timer</strong>: <strong>Countdown</strong> from 20, named <em>thirst</em>. Under <strong>When it finishes, run</strong>, add <strong>Set Variable</strong> → <em>Thirst</em>, <strong>Set</strong>, 0.</li>
+</ol>
+  <p>In a Parallel event, Start Timer starts the timer only if it isn't already running, so the event repeating doesn't restart it. Give each timer its own <strong>Timer name</strong>: timers with the same name, or with no name at all, count as one timer, so one would restart or hold up the other. The name box tells you when another timer has the same name. Timers keep counting while your screens are open. A screen whose <strong>While it's open</strong> is <strong>The game pauses</strong> stops them until it closes.</p>
+  <p>If a click fills <em>Thirst</em> (a button, or clicking the pet), you can skip the event: add the same <strong>Start Timer</strong> to that click's actions.</p>
+  <h2 id="show-a-mood-bubble-or-animation-while-a-variable-is-set">Show a mood bubble or animation while a variable is set</h2>
+  <p>For example, a pet shows a "!" bubble and plays its Hungry animation while <em>Hunger</em> is at least 100.</p>
+  <ol>
+  <li>In <strong>Common Events</strong>, make an event with the <strong>Trigger</strong> <strong>Parallel</strong>.</li>
+  <li>Add a <strong>Branch</strong> with the condition <em>Hunger</em> <strong>is at least</strong> 100. Inside it, add <strong>Show Image</strong> (the bubble, placed over the pet) and <strong>Play Animation</strong> → the pet → <em>Hungry</em> (with <strong>How many times?</strong> on <strong>Repeat</strong> in the Animation Studio).</li>
+  <li>Click <strong>+ Otherwise</strong> on the branch. In that part, add <strong>Hide Image</strong> → the bubble, and <strong>Play Animation</strong> → the pet → <strong>None (stop the current one)</strong>.</li>
+</ol>
+  <p>The event repeats, but it doesn't start things over: a picture that's already showing stays, and an animation that's already playing keeps going. An animation that plays <strong>Once</strong> plays to its end, then plays again while the condition is still true. The stop in the Otherwise part leaves an animation that's still playing to finish, so an <em>Eat</em> started by a click isn't cut off. To also stop the pet wandering while it's hungry, add <strong>Stop or Start Moving</strong> in each part.</p>
+  <h2 id="count-things-and-show-the-count">Count things and show the count</h2>
+  <ol>
+  <li>Make a number variable, for example <em>Coins</em>.</li>
+  <li>Each time the player earns one, use <strong>Set Variable</strong> → <em>Coins</em>, <strong>Add</strong>, 1.</li>
+  <li>Show it with <strong>Show Text</strong>: write <code>Coins: {Coins}</code> and tick <strong>Keep the {variables} in this text up to date</strong>. The number changes as the player collects.</li>
+  <li>To react at a number, add a branch after the Set Variable with a condition such as <em>Coins ≥ 10</em>.</li>
+</ol>
+  <h2 id="fade-part-of-a-character-in-and-out">Fade part of a character in and out</h2>
+  <ol>
+  <li>Open the character, then <strong>Animations</strong>.</li>
+  <li>On a layer's row, click the <strong>Fade</strong> strip to add a key, and pick how visible it is (0% is fully see-through, 100% fully visible).</li>
+  <li>Add a second key later in the timeline. The piece fades smoothly between them.</li>
+</ol>
+  <p>Good for a glow that pulses (loop it), a blush that fades in, or tears that appear.</p>
+  <h2 id="fireflies-or-petals-drifting-around-your-characters">Fireflies or petals drifting around your characters</h2>
+  <ol>
+  <li>Add <strong>Spawn Particles</strong> and pick an effect (fireflies, petals, magic…).</li>
+  <li>Set <strong>In front or behind characters</strong> to <strong>Some in front, some behind</strong>. New Fireflies, Petals, Confetti, Dust, Bubbles and Embers effects start that way.</li>
+  <li><strong>Share in front (%)</strong> sets how many drift in front (50% = half). To keep them all on one side, pick <strong>In front of characters</strong> or <strong>Behind characters</strong> instead.</li>
+</ol>
+  <p>Each particle stays on its side; the ones behind look a little smaller and softer, which gives the scene depth.</p>
+  <h2 id="let-players-hide-the-text-box-to-look-at-the-scene">Let players hide the text box to look at the scene</h2>
+  <p>During the story, players can <strong>right-click</strong> or <strong>middle-click</strong> to hide the text box, its name tag and the Quick Menu. Any click, tap or key brings them back, and the story doesn't move on.</p>
+  <ul>
+  <li><strong>A Hide button:</strong> new projects have one in the Quick Menu. In older projects, tick <strong>Hide</strong> in <strong>UI / Screens → In-Game UI → Quick Menu</strong>.</li>
+  <li><strong>A key or your own button:</strong> use the <strong>Hide Text Box</strong> action, for example in a key binding.</li>
+  <li><strong>No right-click hiding:</strong> untick <strong>Right-click hides the text box</strong> in <strong>Settings → Player Controls</strong>. The Hide button and the action still work.</li>
+</ul>
+  <p>The text box doesn't hide while a choice, text input or mini game is on screen.</p>
+  <h2 id="let-players-skip-only-the-text-theyve-read">Let players skip only the text they've read</h2>
+  <p>Flourish remembers which lines each player has read, in every playthrough.</p>
+  <ol>
+  <li>Go to <strong>Settings → General → Player defaults</strong> and turn on <strong>Skip only text they've read</strong> (under Enable Skip). New projects start with it on.</li>
+  <li>To let players choose, put a <strong>Settings Toggle</strong> set to <strong>Skip only text I've read</strong> on your Settings screen. New projects have one. In older projects, select the Settings screen and use <strong>Add missing settings</strong>.</li>
+</ol>
+  <p>Skip and Ctrl then stop at the first line the player hasn't read. With it off, they skip everything. A click always stops skipping.</p>
+  <h2 id="add-a-language-button-to-the-settings-screen">Add a Language button to the Settings screen</h2>
+  <p>New projects have one. It stays hidden until your game has a second language and a language screen, then opens that screen.</p>
+  <ul>
+  <li><strong>Older projects:</strong> once the game is translated, open the Settings screen in <strong>UI / Screens</strong> and click <strong>Add missing settings</strong>.</li>
+  <li><strong>Any other button:</strong> use the <strong>Choose Language</strong> action.</li>
+  <li><strong>A button for one language:</strong> use the <strong>Set Language</strong> action, for example on two flags in your own menu.</li>
+</ul>
+  <p>Players can switch in the middle of a scene. The line on screen and everything after it change right away.</p>
+  <h2 id="let-players-quick-save-and-quick-load">Let players quick save and quick load</h2>
+  <p>In every game, players press <strong>F5</strong> to quick save and <strong>F9</strong> to load it. This works at any moment, also at a choice, on a map or in a mini game, unless you set it otherwise (see below). The quick save has its own slot, so it never replaces a numbered save.</p>
+  <ul>
+  <li><strong>Q.Save and Q.Load buttons:</strong> new projects have them in the Quick Menu. In older projects, tick them in <strong>UI / Screens → In-Game UI → Quick Menu</strong>.</li>
+  <li><strong>On the Load screen:</strong> select the save slots and tick <strong>Show the quick save on Load screen</strong>.</li>
+  <li><strong>Your own button:</strong> use the <strong>Quick Save</strong> or <strong>Quick Load</strong> action.</li>
+</ul>
+  <p>The words "Saved" and "No quick save yet" can be changed in <strong>UI / Screens → In-Game UI → Player Labels</strong>.</p>
+  <h2 id="choose-when-players-can-save">Choose when players can save</h2>
+  <p>In <strong>Settings → Player Controls</strong>, <strong>When players can save</strong> offers:</p>
+  <ul>
+  <li><strong>Any time</strong>: the usual way.</li>
+  <li><strong>Not at choices and mini games</strong>: also not at text inputs, maps, phone questions and calls. Good when each decision should count.</li>
+  <li><strong>Only when…</strong>: you add conditions. For a horror game with safe rooms, make a variable <code>Safe</code>, turn it on in the safe room and off when the player leaves, and pick it as the condition.</li>
+  <li><strong>Never</strong>: F5 doesn't save, and the Quick Menu has no Save buttons.</li>
+</ul>
+  <p>Tick <strong>Also on Save screens</strong> if your Save screen should follow the same rule. The message players see when they can't save is yours to write, or leave it empty. <strong>Auto Save</strong> and save buttons you place yourself always work, so a typewriter or a bed can still save the game.</p>
+  <h2 id="choose-when-players-can-go-back">Choose when players can go back</h2>
+  <p>Players go back with the Quick Menu's <strong>Back</strong> button, the up arrow key, Page Up or the mouse wheel. In <strong>Settings → Player Controls</strong>, <strong>When players can go back</strong> offers:</p>
+  <ul>
+  <li><strong>Always</strong>: they can also answer differently. New projects start with this.</li>
+  <li><strong>Always, answers replay by themselves</strong>: going on again gives the same choices and typed answers by themselves, without showing them. Mini games, maps and replies play again. Projects made before December 25, 2026 do this until you pick something else, because games did it then.</li>
+  <li><strong>Always, but answers stay</strong>: they can read everything again, but choices and typed answers can't be changed. Mini games, maps and replies stop the way back.</li>
+  <li><strong>Not past an answer</strong>: choices, text inputs, mini games, maps and replies are final.</li>
+  <li><strong>Only when…</strong>: you add conditions.</li>
+  <li><strong>Never</strong>: the Quick Menu has no Back button.</li>
+</ul>
+  <p>With <strong>Only when…</strong> and <strong>Never</strong>, a button you place yourself with the <strong>Skip Backward</strong> action still works. That way going back can be a power in your story, for example a watch that turns back time.</p>
+  <h2 id="let-the-story-wait-while-the-phone-is-open">Let the story wait while the phone is open</h2>
+  <p>In <strong>UI / Screens → In-Game UI → Phone</strong>, under <strong>Shell &amp; position</strong>, <strong>While it's open</strong> offers:</p>
+  <ul>
+  <li><strong>The story waits during calls</strong>: lines, Auto and Skip wait until the call is over. Chats and apps don't stop them.</li>
+  <li><strong>The story always waits</strong>: also while the player reads chats or uses apps. A click beside the phone puts it away.</li>
+  <li><strong>The story keeps playing</strong>: for games where the phone is part of the scene.</li>
+</ul>
+  <p>One corner call can be different: set <strong>While they talk</strong> on its <strong>Incoming Call</strong> command.</p>
+  <h2 id="let-players-change-the-text-size">Let players change the text size</h2>
+  <p>New projects have a <strong>Text size</strong> slider on the Settings screen, from 80% to 150%. It changes the story text, names, choices and the text log.</p>
+  <p>In older projects, select the Settings screen in <strong>UI / Screens</strong> and click <strong>Add missing settings</strong>.</p>
+  <h2 id="play-with-a-controller">Play with a controller</h2>
+  <p>Every game works with a controller (Xbox, PlayStation and most others), with no setup:</p>
+  <ul>
+  <li><strong>A</strong> continues the story or presses the highlighted button. <strong>B</strong> goes back, and during the story it puts the highlight away, so <strong>A</strong> reads on again. <strong>Start</strong> opens the pause menu.</li>
+  <li><strong>Y</strong> opens and closes the text log, <strong>X</strong> hides the text box, <strong>LB</strong> rewinds, <strong>RB</strong> skips, <strong>Back</strong> turns auto mode on and off.</li>
+  <li>The <strong>D-pad</strong> or left stick moves a highlight between buttons, also in questions, on the phone and on maps. In scenes where the player walks, it walks, whichever keys you chose. In mini games that use the arrow keys, it works as those.</li>
+  <li>The <strong>right stick</strong> moves a pointer that works like a finger: <strong>A</strong> presses what it points at, and holding <strong>A</strong> drags. Use it for hot spots, puzzles and buttons in walking scenes. <strong>B</strong> puts it away.</li>
+  <li>In a mini game, <strong>A</strong> starts it after its intro, and <strong>RB</strong> highlights <strong>Skip</strong> if the game can be skipped.</li>
+  <li>To type a name, press <strong>A</strong> on the text box: an on-screen keyboard opens.</li>
+</ul>
+  <p>The highlight only shows while the controller is used, so mouse and touch players see nothing new.</p>
+  <h2 id="make-a-demo-of-your-game">Make a demo of your game</h2>
+  <ol>
+  <li>Open <strong>Build Game</strong> and tick <strong>Make a demo</strong>.</li>
+  <li>Under <strong>The demo ends when the player reaches</strong>, pick the first scene that isn't in the demo.</li>
+  <li>Check the scenes under <strong>Choose the scenes</strong>. Untick any you want to keep for the full game.</li>
+  <li>Under <strong>At the end, show</strong>, keep the ready-made "Thanks for playing" screen or pick one of yours. You can add a link to your store page for <strong>Get the full game</strong>.</li>
+</ol>
+  <p>Your project isn't changed. The scenes left out aren't in the build, and most pictures and sounds only they use aren't either. All pictures of your characters, gallery and chapter pictures, and what your common events use stay in.</p>
+  <h2 id="make-your-built-game-smaller">Make your built game smaller</h2>
+  <p>In <strong>Build Game</strong>, under <strong>Make the game smaller</strong>:</p>
+  <ul>
+  <li><strong>Make music and sounds smaller</strong> saves them in a smaller format. <strong>Best sound</strong> shrinks them a bit; <strong>Smallest</strong> shrinks them more and still sounds good. Each sound keeps its exact length.</li>
+  <li><strong>Make pictures smaller</strong> saves still PNG pictures as WebP. <strong>No quality loss</strong> keeps every pixel the same; <strong>Smallest</strong> makes them much smaller with a tiny quality loss. Animated pictures stay as they are.</li>
+</ul>
+  <p>Both start off, and only the built game changes; your project stays as it is. A file is only swapped when its new version is clearly smaller. The first build takes longer; later builds reuse the work. Listen to your game after building, in case a sound lost more quality than you like.</p>
+  <p>Web games use a sound format every browser can play, so their music and sounds shrink less.</p>
+  <p><strong>Which desktop format?</strong> A <strong>Standalone .exe</strong> unpacks the whole game every time it opens, so a big game can take a long time to start. For a big game, choose <strong>Installer</strong> or <strong>Folder</strong>: they open much faster.</p>
+  <h2 id="add-achievements">Add achievements</h2>
+  <ol>
+  <li>Go to <strong>Settings → Achievements</strong> and click <strong>+ Add achievement</strong>. Give it a name.</li>
+  <li>Unlock it with the <strong>Unlock Achievement</strong> command, or with the <strong>Unlock Achievement</strong> action on a button or choice.</li>
+</ol>
+  <p>Every game remembers unlocked achievements on the player's computer. To show them on Steam too, see the next recipe.</p>
+  <h2 id="put-your-game-on-steam-with-achievements-and-cloud-saves">Put your game on Steam, with achievements and cloud saves</h2>
+  <p>You need a Steamworks account and your game's <strong>App ID</strong> (Steamworks gives one to each game you add).</p>
+  <ol>
+  <li>In <strong>Settings → Achievements</strong>, give each achievement a <strong>Steam name</strong>, like BEST_FRIENDS. On the Steamworks website, make the same achievements with the same API names, and add their pictures there.</li>
+  <li>Open <strong>Build Game → Desktop</strong>, tick <strong>Add Steam features</strong> and type your <strong>Steam App ID</strong>.</li>
+  <li>The first time, click <strong>Download Steam support</strong>. It's a small download, kept for every later build.</li>
+  <li>Build. The game comes out as a folder, with <strong>HOW TO PUT YOUR GAME ON STEAM.txt</strong> next to it. The guide covers uploading, cloud saves and testing achievements.</li>
+</ol>
+  <p>Cloud saves need no setup in Flourish: you turn on Steam Auto-Cloud in Steamworks, as the guide says. Under the desktop formats, <strong>Steam Deck check</strong> shows what Valve looks for before a game gets the Steam Deck Verified badge.</p>
+  <h2 id="keep-your-android-signing-key-safe-or-bring-it-back">Keep your Android signing key safe, or bring it back</h2>
+  <p>Every update of an Android game needs the same key the game was first published with. Flourish makes one with your first Android build, and puts a copy of it and a note next to your game.</p>
+  <ol>
+  <li>Open <strong>Build Game → Android</strong> and look for <strong>Signing key</strong>. It says whether there is a key on this computer.</li>
+  <li><strong>Save a copy</strong> puts the key and its note into a folder you choose. Keep both somewhere safe, and never give them to players.</li>
+  <li>On a new computer, or after installing Windows again, bring the key back before your first build. Click <strong>Download Android tools</strong> and wait until they're ready: Flourish checks the key with them. Then click <strong>Use a key I already have</strong>, pick the key file and click <strong>Use this key</strong>. If the note is in the same folder, Flourish fills in the password for you.</li>
+</ol>
+  <p>If there is a key already, Flourish asks before it uses another one, and keeps the old one. You can go back to it with <strong>Use again</strong>.</p>
+  <p>Players only need the <strong>.apk</strong> file, not the files next to it.</p>
+  <h2 id="find-a-command-when-you-dont-know-its-name">Find a command when you don't know its name</h2>
+  <p>The command list's search looks at what each command does, not only its name. For example, searching <em>dice</em>, <em>roll</em> or <em>random</em> finds <strong>Set Variable</strong>.</p>
+  <h2 id="all-the-mini-game-types">All the mini game types</h2>
+  <p>Wipe away · Assemble · Painting · Memory match · Hidden objects · Sliding puzzle · Quick taps · Timing meter · Code lock · Quiz · Spot the difference · Target practice · Blackjack · Rock, paper, scissors · Match-3 · Dice roll · Lockpick.</p>
+  <p>Ready-made games to start from: Go fishing, Pick the lock, Clean the window, Fix the photo and Cooking rush.</p>
+  <p>Every mini game can have conditions per stage, actions when something happens (an object found, a stage cleared), settings taken from variables, Easy / Normal / Hard, and its own look.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

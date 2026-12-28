@@ -1,0 +1,25 @@
+{
+  "save": "儲存",
+  "cancel": "取消",
+  "confirm": "確認",
+  "close": "關閉",
+  "delete": "刪除",
+  "contextMenu": {
+    "cut": "剪下",
+    "copy": "複製",
+    "paste": "貼上",
+    "selectAll": "全選",
+    "addToDictionary": "加入字典",
+    "noSuggestions": "沒有拼字建議"
+  },
+  "add": "新增",
+  "rename": "重新命名",
+  "duplicate": "複製",
+  "ok": "確定",
+  "reset": "重設",
+  "done": "完成",
+  "helpTip": {
+    "open": "說明：{{topic}}"
+  },
+  "undo": "復原"
+}

@@ -1,0 +1,72 @@
+{
+  "panelTitle": "ステージングエリア",
+  "dragToResize": "ドラッグしてサイズ変更 · Shiftで形を保つ",
+  "dragToResizeScale": "ドラッグしてサイズ変更（スケール）",
+  "showEventIndicators": "コマンドインジケーターを表示",
+  "hideEventIndicators": "コマンドインジケーターを非表示",
+  "showVariableState": "変数の状態を表示",
+  "hideVariableState": "変数の状態を非表示",
+  "variableStateHeading": "変数の状態",
+  "variableStateEmpty": "まだ変数がありません — 変数タブで追加してください。",
+  "variableTrackerToggle": "変数",
+  "variableTrackerTip": "変数トラッカー — コマンドを進めるにつれて変数の値がリアルタイムに更新される様子を確認できます。",
+  "eventNotificationsToggle": "通知",
+  "eventNotificationsTip": "コマンド通知 — 現在再生中のコマンドのラベルをステージ上に表示します。",
+  "boolOn": "はい",
+  "boolOff": "いいえ",
+  "videoLabel": "動画: {{name}}",
+  "submitButton": "送信",
+  "inputPlaceholder": "ここに入力…",
+  "quickMenuBack": "戻る",
+  "quickMenuLog": "ログ",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "スキップ",
+  "lightMarkerTitle": "{{type}} #{{n}} — ドラッグして配置",
+  "lightCandle": "ろうそく",
+  "lightStar": "星",
+  "lightChristmas": "クリスマス",
+  "lightSunbeam": "光線",
+  "lightShimmer": "きらめき",
+  "lightFireworks": "花火",
+  "beamEndTitle": "ドラッグして光線の向きと長さを決める",
+  "characterSize": "サイズ：",
+  "fitHeight": "高さに合わせる",
+  "fitHeightTip": "キャラクターを画面の高さいっぱいに拡大縮小します",
+  "fitWidth": "幅に合わせる",
+  "fitWidthTip": "キャラクターを画面の幅いっぱいに拡大縮小します",
+  "resetSize": "100%",
+  "resetSizeTip": "キャラクターを元のサイズに戻します",
+  "snapToggle": "スナップ",
+  "snapTip": "端・中央・他の要素にスマートにスナップします。ドラッグ中に Alt を押すと自由に配置できます。",
+  "chromeShow": "キャンバスのボタンを表示",
+  "chromeHide": "キャンバスのボタンを隠します（位置合わせ中の絵を覆ってしまうことがあります）",
+  "zoomIn": "拡大（Ctrl+スクロール）",
+  "zoomOut": "縮小（Ctrl+スクロール）",
+  "zoomReset": "全体表示に戻す",
+  "fromCommonEvent": "コモンイベント「{{name}}」の要素です。ここでの変更は、このイベントを呼び出すすべてのシーンに反映されます。ダブルクリックで開きます。",
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "ゲーム HUD のクリックできる範囲をこのキャンバスに表示します。ゲーム中の HUD はシーンより手前にあるため、その下に隠れたシーンのホットスポットはクリックを受け取れません。",
+  "hudOverlayToggle": "HUD の範囲",
+  "hc": {
+    "backgroundLayer": "背景レイヤー"
+  },
+  "canvas": {
+    "crawlBadge": "↑ 自動スクロール",
+    "scrollBadge": "↕ プレイヤーがスクロール"
+  },
+  "explanation": {
+    "toggle": "ステージの説明",
+    "help": "ヘルプ",
+    "dismiss": "ステージの説明を閉じる"
+  },
+  "consistentSample": "ステージ・プロジェクトの初期値・乱数は範囲の中央",
+  "consistentSampleHelp": "このキャンバスは、既定値と選択中の分岐を使った静止プレビューです。ランダムな値は範囲の中央になります。待機、ジャンプ、スクリプト、操作を確認するにはプレイを使ってください。",
+  "f06": {
+    "stage": {
+      "scope": "これはレイアウトのプレビューなので、時間は進みません。アニメーション、動画、パーティクル、動くライト、時間制の効果はプレイを使ったときだけ動きます。"
+    }
+  },
+  "zoomFit": "全体 · {{pct}}%",
+  "zoomRealTip": "実際のゲームサイズの{{pct}}%で表示中。クリックで全体表示。",
+  "dragToRotate": "ドラッグして回転 · Shiftで15°ずつ回転"
+}

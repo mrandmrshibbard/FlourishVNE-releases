@@ -1,0 +1,95 @@
+{
+  "cssSource": "https://fonts.googleapis.com/css2?family=Caveat&family=Lato&family=Merriweather&family=Oswald&family=Pacifico&family=Playfair+Display&family=Poppins:ital,wght@0,400;0,700;1,400&family=Roboto&display=swap",
+  "resources": [
+    {
+      "file": "caveat-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjfJ9SII.ttf",
+      "bytes": 251024,
+      "sha256": "012f33f9814bf9614973983335c3a375fe267c094e7c09a02a276cd1dcd4180a",
+      "family": "Caveat",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "lato-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHvxk.ttf",
+      "bytes": 72312,
+      "sha256": "f43f1c7780d69792278f04b136c934a0298fc66f2e974bac13dd2e53adc52bde",
+      "family": "Lato",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "merriweather-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/merriweather/v33/u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr3icqEw.ttf",
+      "bytes": 585976,
+      "sha256": "e029d3b71e5bae3877c73f4f2b15af28db16593d49b0aed2a328d37ff7075846",
+      "family": "Merriweather",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "oswald-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvgUE.ttf",
+      "bytes": 86068,
+      "sha256": "bd6ff5a83bcdc92d7aac6dbb16e4dd2b0b0320bec6402bb81f5dd9735b500e46",
+      "family": "Oswald",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "pacifico-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/pacifico/v23/FwZY7-Qmy14u9lezJ96A.ttf",
+      "bytes": 251232,
+      "sha256": "0adbdce4f5422e632945cc29001dc19f0bbda1336626ca7ea9c921d49bcc0bf4",
+      "family": "Pacifico",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "playfair-display-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDQ.ttf",
+      "bytes": 123240,
+      "sha256": "1609a54fa3ad1abc8d0037132f73700333241ea0b65672079998e352f151dea7",
+      "family": "Playfair Display",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "poppins-400-italic.ttf",
+      "url": "https://fonts.gstatic.com/s/poppins/v24/pxiGyp8kv8JHgFVrJJLedw.ttf",
+      "bytes": 178112,
+      "sha256": "d455310e3d1e4393723dbe5836cb27c351751123b89a74c7034ec60c861d5556",
+      "family": "Poppins",
+      "style": "italic",
+      "weight": "400"
+    },
+    {
+      "file": "poppins-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrFJA.ttf",
+      "bytes": 154628,
+      "sha256": "cdedb1729acac414ed01744a11da7badb86adf13108e7bd3fa161b9323f7fe54",
+      "family": "Poppins",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "file": "poppins-700-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7V1s.ttf",
+      "bytes": 150292,
+      "sha256": "1984efdda0fbe207d7ac20feac2ba7c2768c92a90094b02a206c9d58cc30ff2e",
+      "family": "Poppins",
+      "style": "normal",
+      "weight": "700"
+    },
+    {
+      "file": "roboto-400-normal.ttf",
+      "url": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf",
+      "bytes": 123720,
+      "sha256": "dece7c71bbe61710787f0839c722c65e87355dd2eb4a823e6b5488121ff81e4b",
+      "family": "Roboto",
+      "style": "normal",
+      "weight": "400"
+    }
+  ]
+}

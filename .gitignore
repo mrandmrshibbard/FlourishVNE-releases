@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-standalone
+release
+build-tools
+offline-toolchains
+*.log

@@ -1,0 +1,25 @@
+{
+  "save": "Save",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "close": "Close",
+  "delete": "Delete",
+  "contextMenu": {
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "selectAll": "Select all",
+    "addToDictionary": "Add to dictionary",
+    "noSuggestions": "No spelling suggestions"
+  },
+  "add": "Add",
+  "rename": "Rename",
+  "duplicate": "Duplicate",
+  "ok": "OK",
+  "reset": "Reset",
+  "done": "Done",
+  "helpTip": {
+    "open": "About {{topic}}"
+  },
+  "undo": "Undo"
+}

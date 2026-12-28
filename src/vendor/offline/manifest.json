@@ -1,0 +1,47 @@
+{
+  "purpose": "Shipped resources, acquired only during application development; no author/build-time download.",
+  "resources": [
+    {
+      "file": "tailwind-3.4.17.js",
+      "url": "https://cdn.tailwindcss.com/3.4.17",
+      "bytes": 407279,
+      "sha256": "176e894661aa9cdc9a5cba6c720044cbbf7b8bd80d1c9a142a7c24b1b6c50d15"
+    },
+    {
+      "file": "react-18.3.1.js",
+      "url": "https://unpkg.com/react@18.3.1/umd/react.production.min.js",
+      "bytes": 10751,
+      "sha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+    },
+    {
+      "file": "react-dom-18.3.1.js",
+      "url": "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js",
+      "bytes": 131835,
+      "sha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+    },
+    {
+      "file": "file-saver-2.0.5.js",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js",
+      "bytes": 2749,
+      "sha256": "c68874cbaa2fd1650b7d770b328680ea765fb3376023cc3608427fde4f0d0481"
+    },
+    {
+      "file": "LICENSE-react.txt",
+      "url": "https://unpkg.com/react@18.3.1/LICENSE",
+      "bytes": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "file": "LICENSE-tailwind.txt",
+      "url": "https://unpkg.com/tailwindcss@3.4.17/LICENSE",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "file": "LICENSE-file-saver.txt",
+      "url": "https://unpkg.com/file-saver@2.0.5/LICENSE.md",
+      "bytes": 1101,
+      "sha256": "2d1d7a93b46e4274355ac2904428707c4ee47ee8c6029fa394ebf405648d3f63"
+    }
+  ]
+}

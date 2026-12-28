@@ -1,0 +1,72 @@
+{
+  "panelTitle": "Bühne",
+  "dragToResize": "Zum Skalieren ziehen · Umschalt behält die Form",
+  "dragToResizeScale": "Zum Skalieren ziehen (Größe)",
+  "characterSize": "Größe:",
+  "fitHeight": "Höhe anpassen",
+  "fitHeightTip": "Skaliert den Charakter auf die volle Bildschirmhöhe",
+  "fitWidth": "Breite anpassen",
+  "fitWidthTip": "Skaliert den Charakter auf die volle Bildschirmbreite",
+  "resetSize": "100%",
+  "resetSizeTip": "Setzt den Charakter auf seine Originalgröße zurück",
+  "snapToggle": "Einrasten",
+  "snapTip": "Intelligentes Einrasten an Kanten, Mitten & anderen Elementen. Halte Alt beim Ziehen, um frei zu platzieren.",
+  "showEventIndicators": "Befehls-Marker anzeigen",
+  "hideEventIndicators": "Befehls-Marker ausblenden",
+  "showVariableState": "Variablen-Status anzeigen",
+  "hideVariableState": "Variablen-Status ausblenden",
+  "variableStateHeading": "Variablen-Status",
+  "variableStateEmpty": "Noch keine Variablen — füge welche im Variablen-Tab hinzu.",
+  "variableTrackerToggle": "Variablen",
+  "variableTrackerTip": "Variablen-Tracker — sieh live zu, wie sich deine Variablenwerte ändern, während du durch die Befehle gehst.",
+  "eventNotificationsToggle": "Benachrichtigungen",
+  "eventNotificationsTip": "Befehls-Benachrichtigungen — zeigt auf der Bühne ein Label für den gerade laufenden Befehl.",
+  "boolOn": "Ja",
+  "boolOff": "Nein",
+  "videoLabel": "Video: {{name}}",
+  "submitButton": "Absenden",
+  "inputPlaceholder": "Hier tippen…",
+  "quickMenuBack": "Zurück",
+  "quickMenuLog": "Verlauf",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "Skip",
+  "lightMarkerTitle": "{{type}} Nr. {{n}} — zum Platzieren ziehen",
+  "lightCandle": "Kerze",
+  "lightStar": "Stern",
+  "lightChristmas": "Weihnachten",
+  "lightSunbeam": "Sonnenstrahl",
+  "lightShimmer": "Schimmern",
+  "lightFireworks": "Feuerwerk",
+  "beamEndTitle": "Ziehen, um den Sonnenstrahl auszurichten und seine Länge festzulegen",
+  "chromeShow": "Canvas-Buttons anzeigen",
+  "chromeHide": "Canvas-Buttons ausblenden (sie können Grafik verdecken, die du ausrichtest)",
+  "zoomIn": "Hineinzoomen (Strg+Scrollen)",
+  "zoomOut": "Herauszoomen (Strg+Scrollen)",
+  "zoomReset": "Zurück zur Einpassung",
+  "hc": {
+    "backgroundLayer": "Hintergrund-Ebene"
+  },
+  "fromCommonEvent": "Aus gemeinsamem Ereignis: {{name}} — Änderungen wirken auf jede Szene, die es aufruft. Doppelklick zum Öffnen.",
+  "canvas": {
+    "crawlBadge": "↑ scrollt von selbst",
+    "scrollBadge": "↕ Spieler scrollt"
+  },
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "Zeigt die klickbaren Bereiche des Spiel-HUDs auf diesem Canvas. Das HUD liegt im Spiel über der Szene — ein Hotspot darunter erhält keine Klicks.",
+  "hudOverlayToggle": "HUD-Bereiche",
+  "explanation": {
+    "toggle": "Erklärung zur Lage",
+    "help": "Hilfe",
+    "dismiss": "Erklärung zur Inszenierung ablehnen"
+  },
+  "consistentSample": "Stufe · Projektvorgaben · mittlere Zufallsprobe",
+  "consistentSampleHelp": "Diese Arbeitsfläche zeigt eine Standvorschau mit deinen Standardwerten und ausgewählten Zweigen. Zufallswerte nutzen die Mitte ihres Bereichs. Nutze Abspielen, um Wartezeiten, Sprünge, Skripte und Interaktion zu sehen.",
+  "f06": {
+    "stage": {
+      "scope": "Dies ist eine Layout-Vorschau, hier vergeht keine Zeit. Animationen, Videos, Partikel, bewegte Lichter und zeitgesteuerte Effekte laufen nur mit Abspielen."
+    }
+  },
+  "zoomFit": "Passend · {{pct}} %",
+  "zoomRealTip": "Angezeigt mit {{pct}} % der echten Spielgröße. Klicken zum Einpassen.",
+  "dragToRotate": "Zum Drehen ziehen · Umschalt dreht in 15°-Schritten"
+}

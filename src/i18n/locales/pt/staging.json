@@ -1,0 +1,72 @@
+{
+  "panelTitle": "Área de Palco",
+  "dragToResize": "Arraste para redimensionar · Shift mantém a forma",
+  "dragToResizeScale": "Arraste para redimensionar (escala)",
+  "fromCommonEvent": "Do evento comum: {{name}} — alterações aqui afetam todas as cenas que o chamam. Clique duas vezes para abrir.",
+  "showEventIndicators": "Mostrar Indicadores de Comando",
+  "hideEventIndicators": "Ocultar Indicadores de Comando",
+  "showVariableState": "Mostrar Estado de Variáveis",
+  "hideVariableState": "Ocultar Estado de Variáveis",
+  "variableStateHeading": "Estado de Variáveis",
+  "variableStateEmpty": "Nenhuma variável ainda — adicione algumas na aba Variáveis.",
+  "variableTrackerToggle": "Variáveis",
+  "variableTrackerTip": "Rastreador de Variáveis — acompanhe os valores das suas variáveis sendo atualizados ao percorrer os comandos.",
+  "eventNotificationsToggle": "Notificações",
+  "eventNotificationsTip": "Notificações de Comando — mostra no palco um rótulo do comando que está sendo executado.",
+  "boolOn": "Sim",
+  "boolOff": "Não",
+  "videoLabel": "Vídeo: {{name}}",
+  "submitButton": "Enviar",
+  "inputPlaceholder": "Digite aqui…",
+  "quickMenuBack": "Voltar",
+  "quickMenuLog": "Log",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "Pular",
+  "lightMarkerTitle": "{{type}} #{{n}} — arraste para posicionar",
+  "lightCandle": "vela",
+  "lightStar": "estrela",
+  "lightChristmas": "natal",
+  "lightSunbeam": "raio de sol",
+  "lightShimmer": "brilho",
+  "lightFireworks": "fogos de artifício",
+  "beamEndTitle": "Arraste para apontar o raio de sol e definir o comprimento",
+  "chromeShow": "Mostrar botões do canvas",
+  "chromeHide": "Esconder botões do canvas (eles podem cobrir a arte que você está alinhando)",
+  "zoomIn": "Aproximar (Ctrl+rolagem)",
+  "zoomOut": "Afastar (Ctrl+rolagem)",
+  "zoomReset": "Voltar ao ajuste",
+  "characterSize": "Tamanho:",
+  "fitHeight": "Ajustar à altura",
+  "fitHeightTip": "Redimensiona o personagem para preencher a altura da tela",
+  "fitWidth": "Ajustar à largura",
+  "fitWidthTip": "Redimensiona o personagem para ocupar a largura da tela",
+  "resetSize": "100%",
+  "resetSizeTip": "Voltar o personagem ao tamanho original",
+  "snapToggle": "Encaixe",
+  "snapTip": "Encaixe inteligente em bordas, centros e outros elementos. Segure Alt ao arrastar para posicionar livremente.",
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "Mostra as áreas clicáveis do HUD do jogo neste canvas. No jogo o HUD fica acima da cena — um ponto de interação da cena embaixo de um deles não recebe cliques.",
+  "hudOverlayToggle": "Áreas do HUD",
+  "hc": {
+    "backgroundLayer": "camada de fundo"
+  },
+  "canvas": {
+    "crawlBadge": "↑ rola sozinho",
+    "scrollBadge": "↕ o jogador rola"
+  },
+  "explanation": {
+    "toggle": "Explicação de escala",
+    "help": "Ajuda",
+    "dismiss": "Rejeitar explicação de estadiamento"
+  },
+  "consistentSample": "Etapa · projeto padrão · amostra aleatória média",
+  "consistentSampleHelp": "Esta tela mostra uma prévia parada com seus padrões e ramos selecionados. Valores aleatórios usam o meio do intervalo. Use Jogar para ver esperas, saltos, scripts e interação.",
+  "f06": {
+    "stage": {
+      "scope": "Esta é uma prévia de layout, então o tempo não passa aqui. Animações, vídeos, partículas, luzes em movimento e efeitos temporizados só rodam quando você usa Jogar."
+    }
+  },
+  "zoomFit": "Ajustar · {{pct}}%",
+  "zoomRealTip": "Exibido a {{pct}}% do tamanho real. Clique para ajustar.",
+  "dragToRotate": "Arraste para girar · Shift gira de 15° em 15°"
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Story-Bibel",
+  "empty": {
+    "title": "Deine Story-Bibel",
+    "body": "Bewahre alles über deine Geschichte an einem Ort auf — Zusammenfassung, Charakternotizen, Orte, Handlungsbögen. Nur du siehst das: Es wird nie mit deinem Spiel ausgeliefert.",
+    "starterButton": "Starter-Abschnitte erstellen"
+  },
+  "starter": {
+    "synopsis": "Zusammenfassung",
+    "chapters": "Kapitel",
+    "characters": "Charaktere",
+    "locations": "Orte",
+    "arcs": "Handlungsbögen"
+  },
+  "sections": {
+    "add": "Abschnitt hinzufügen",
+    "newName": "Neuer Abschnitt",
+    "unnamed": "Ohne Titel",
+    "none": "Noch keine Abschnitte.",
+    "namePlaceholder": "Abschnittsname",
+    "delete": "Abschnitt löschen",
+    "deleteConfirm": "\"{{name}}\" löschen?",
+    "deleteConfirmWithSubs": "\"{{name}}\" und seine {{count}} Unterabschnitte löschen? Mit den Notizen darin lässt sich das nicht rückgängig machen.",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten"
+  },
+  "subsections": {
+    "add": "Unterabschnitt hinzufügen",
+    "newName": "Neuer Unterabschnitt",
+    "namePlaceholder": "Name des Unterabschnitts",
+    "delete": "Unterabschnitt löschen",
+    "deleteConfirm": "\"{{name}}\" löschen?"
+  },
+  "editor": {
+    "edit": "✏ Bearbeiten",
+    "preview": "👁 Vorschau",
+    "heading": "Überschrift (nochmal klicken für kleiner)",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "bulletList": "Aufzählung",
+    "numberedList": "Nummerierte Liste",
+    "placeholder": "Schreib deine Notizen hier… Nutze die Buttons oben für Überschriften, Fett und Listen.",
+    "placeholderWord": "Text"
+  },
+  "glossary": {
+    "title": "Glossar",
+    "navHint": "Wörter, über die Spieler im Dialog fahren können, um eine Erklärung zu sehen",
+    "back": "Story-Bibel",
+    "emptyTitle": "Glossar",
+    "emptyBody": "Füge Wörter hinzu, die deine Spieler vielleicht nicht kennen. Taucht eins im Dialog auf, wird es hervorgehoben, und beim Darüberfahren erscheint deine Erklärung.",
+    "addTerm": "Begriff hinzufügen",
+    "newTerm": "Neuer Begriff",
+    "search": "Begriffe durchsuchen…",
+    "none": "Noch keine Begriffe.",
+    "noResults": "Keine Begriffe passen.",
+    "term": "Wort oder Wendung",
+    "alternatives": "Andere Schreibweisen oder Formen",
+    "alternativesHelp": "z. B. der Plural — Enter drücken zum Hinzufügen",
+    "caseSensitive": "Großbuchstaben genau beachten",
+    "color": "Hervorhebungsfarbe",
+    "useDefaultColor": "Standardfarbe verwenden",
+    "tooltipTitle": "Tooltip-Titel (leer = das Wort selbst)",
+    "description": "Erklärung",
+    "extra": "Kleine Fußnote (optional)",
+    "enabledEntry": "Im Spiel anzeigen",
+    "preview": "So sieht es im Spiel aus (fahre über das Wort):",
+    "previewLine": "Man sagt, {{term}} erscheint nur bei Nacht.",
+    "previewNoMatch": "Der Begriff passte nicht zum Beispieltext — prüfe die Großbuchstaben, wenn „Großbuchstaben genau beachten“ an ist.",
+    "delete": "Begriff löschen",
+    "deleteConfirm": "\"{{term}}\" aus dem Glossar löschen?",
+    "import": "Importieren…",
+    "export": "Exportieren",
+    "importSuccess": "{{count}} Begriffe importiert",
+    "importError": "Diese Datei ist kein Flourish-Glossar.",
+    "settings": {
+      "enabled": "Glossarbegriffe im Spiel hervorheben",
+      "defaultColor": "Standardfarbe",
+      "style": "Wie Begriffe hervorstechen",
+      "styleUnderline": "Unterstrichen",
+      "styleColor": "Farbiger Text",
+      "styleGlow": "Sanftes Leuchten"
+    }
+  },
+  "pluginBanner": {
+    "text": "Die Story-Bibel ist jetzt fest in den Editor eingebaut, und deine Notizen aus dem alten Plugin wurden hierher importiert. Du kannst das Plugin unter Werkzeuge → Plugin-Manager gefahrlos deinstallieren.",
+    "dismiss": "Alles klar"
+  }
+}

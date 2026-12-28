@@ -1,0 +1,3 @@
+background.webp, heart_on.png, heart_off.png: drawn by Flourish (make-theme-assets.cjs).
+MomoSignature-Regular.woff2: Momo Signature, Copyright 2024 The Momo Signature Project Authors, SIL Open Font License 1.1 (see OFL-MomoSignature.txt). Shipped unmodified.
+Quicksand-Bold.ttf: Quicksand, Copyright 2011 The Quicksand Project Authors, Reserved Font Name "Quicksand", SIL Open Font License 1.1 (see OFL-Quicksand.txt). Shipped unmodified.

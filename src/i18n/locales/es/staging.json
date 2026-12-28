@@ -1,0 +1,72 @@
+{
+  "panelTitle": "Área de escenario",
+  "dragToResize": "Arrastra para redimensionar · Mayús mantiene la forma",
+  "dragToResizeScale": "Arrastra para redimensionar (escala)",
+  "showEventIndicators": "Mostrar indicadores de comandos",
+  "hideEventIndicators": "Ocultar indicadores de comandos",
+  "showVariableState": "Mostrar estado de variables",
+  "hideVariableState": "Ocultar estado de variables",
+  "variableStateHeading": "Estado de variables",
+  "variableStateEmpty": "Aún no hay variables — añade algunas en la pestaña Variables.",
+  "variableTrackerToggle": "Variables",
+  "variableTrackerTip": "Rastreador de variables — observa cómo se actualizan en vivo los valores de tus variables mientras avanzas por los comandos.",
+  "eventNotificationsToggle": "Notificaciones",
+  "eventNotificationsTip": "Notificaciones de comandos — muestra en el escenario una etiqueta del comando que se está ejecutando.",
+  "boolOn": "Sí",
+  "boolOff": "No",
+  "videoLabel": "Video: {{name}}",
+  "submitButton": "Enviar",
+  "inputPlaceholder": "Escribe aquí…",
+  "quickMenuBack": "Atrás",
+  "quickMenuLog": "Registro",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "Saltar",
+  "lightMarkerTitle": "{{type}} #{{n}} — arrastra para posicionar",
+  "lightCandle": "vela",
+  "lightStar": "estrella",
+  "lightChristmas": "navidad",
+  "lightSunbeam": "rayo de sol",
+  "lightShimmer": "brillo",
+  "lightFireworks": "fuegos artificiales",
+  "beamEndTitle": "Arrastra para orientar el rayo de sol y fijar su largo",
+  "characterSize": "Tamaño:",
+  "fitHeight": "Ajustar a la altura",
+  "fitHeightTip": "Escala el personaje para llenar el alto de la pantalla",
+  "fitWidth": "Ajustar al ancho",
+  "fitWidthTip": "Escala el personaje para abarcar el ancho de la pantalla",
+  "resetSize": "100%",
+  "resetSizeTip": "Devuelve el personaje a su tamaño original",
+  "snapToggle": "Ajuste",
+  "snapTip": "Ajuste inteligente a bordes, centros y otros elementos. Mantén Alt al arrastrar para colocar libremente.",
+  "chromeShow": "Mostrar los botones del lienzo",
+  "chromeHide": "Ocultar los botones del lienzo (pueden tapar el arte que estás alineando)",
+  "zoomIn": "Acercar (Ctrl+rueda)",
+  "zoomOut": "Alejar (Ctrl+rueda)",
+  "zoomReset": "Volver al ajuste",
+  "fromCommonEvent": "Del evento común: {{name}} — los cambios afectan a todas las escenas que lo llaman. Haz doble clic para abrirlo.",
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "Muestra en este lienzo las zonas en las que se puede hacer clic del HUD del juego. En el juego el HUD queda por encima de la escena: un punto interactivo de la escena situado debajo no recibirá clics.",
+  "hudOverlayToggle": "Zonas del HUD",
+  "hc": {
+    "backgroundLayer": "capa de fondo"
+  },
+  "canvas": {
+    "crawlBadge": "↑ se desplaza solo",
+    "scrollBadge": "↕ lo desplaza el jugador"
+  },
+  "explanation": {
+    "toggle": "Explicación de la fase",
+    "help": "Ayuda",
+    "dismiss": "Retírese de la explicación de estadificación"
+  },
+  "consistentSample": "Etapa · Defaults de proyecto · Muestra aleatoria media",
+  "consistentSampleHelp": "Este lienzo muestra una vista previa fija con tus valores predeterminados y las ramas seleccionadas. Los valores aleatorios usan el centro de su rango. Usa Jugar para ver esperas, saltos, scripts e interacción.",
+  "f06": {
+    "stage": {
+      "scope": "Esto es una vista previa de diseño, así que aquí no pasa el tiempo. Las animaciones, vídeos, partículas, luces en movimiento y efectos temporizados solo funcionan al usar Jugar."
+    }
+  },
+  "zoomFit": "Ajustar · {{pct}} %",
+  "zoomRealTip": "Se ve al {{pct}} % del tamaño real. Haz clic para ajustar.",
+  "dragToRotate": "Arrastra para girar · Mayús gira de 15° en 15°"
+}

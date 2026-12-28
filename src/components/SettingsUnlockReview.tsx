@@ -1,0 +1,20 @@
+import React,{useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import type {VNProject} from '../types/project';
+import {useProject} from '../contexts/ProjectContext';
+import {inventoryProjectReferences} from '../utils/projectReferences';
+import {referenceLocation} from '../utils/referencePresentation';
+
+export default function SettingsUnlockReview({project,kind}:{project:VNProject;kind:'cgGallery'|'musicGallery'|'chapters'}){
+    const {t}=useTranslation('settings'),{dispatch}=useProject();
+    const [selected,setSelected]=useState<{id:string;scope:'global'|'persistent';before:VNProject}|null>(null),[error,setError]=useState('');
+    React.useEffect(()=>{setSelected(null);setError('');},[kind,project.id]);
+    const entries=Object.values(project[kind]?.entries??{}).filter((e:any)=>e.unlockable||e.availability==='whenReached');
+    const variable=selected?project.variables[selected.id]:undefined;
+    const uses=selected?inventoryProjectReferences(project).references.filter(r=>r.target.category==='variables'&&r.target.id===selected.id):[];
+    return <details className="border border-slate-600 rounded p-3 my-3 text-sm"><summary>{t('f08.unlock.review','Review how unlocks are remembered')}</summary>
+        <p>{t('f08.unlock.explain','Each unlock switch decides whether its unlock is remembered between playthroughs. Changing the default only affects new switches. Galleries unlock when your story turns their switch on; chapters can turn theirs on when reached.')}</p>
+        {entries.map((entry:any)=>{const v=project.variables[entry.unlockVariableId];return <div key={entry.id} className="py-2 border-b border-slate-700"><strong>{entry.name}</strong> — {v?.type==='boolean'?<>{v.name}: {v.scope==='persistent'?t('f08.unlock.forever','Remembered across playthroughs'):t('f08.unlock.save','Stored in the current playthrough and its saves')} <button className="underline ml-2" onClick={()=>{setSelected({id:v.id,scope:v.scope==='persistent'?'global':'persistent',before:project});setError('');}}>{t('f08.unlock.change','Review a change')}</button></>:t('f08.unlock.missing','Choose or create a Yes/No switch for this entry.')}</div>;})}
+        {selected&&variable&&<section className="bg-slate-900 p-3 space-y-2" role="dialog" aria-label={t('f08.unlock.dialog','Review unlock memory')}><h4>{variable.name}</h4><label>{t('f08.unlock.memory','Remember this switch')}<select className="bg-slate-800 block p-2" value={selected.scope} onChange={e=>setSelected({...selected,scope:e.target.value as 'persistent'|'global'})}><option value="persistent">{t('f08.unlock.forever','Remembered across playthroughs')}</option><option value="global">{t('f08.unlock.save','Stored in the current playthrough and its saves')}</option></select></label><p>{t('f08.unlock.playerData','This doesn’t change your project or players’ save files. Once an unlock is remembered, it stays unlocked even if an older save says otherwise — but unlocks in old saves are only remembered after the player loads them. Test old saves and New Game before releasing.')}</p><p>{t('f08.unlock.uses','Affected uses:')}</p><ul>{uses.map((r,i)=><li key={i}>{referenceLocation(project,r.path)}</li>)}</ul><button className="underline mr-3" onClick={()=>{try{const ok=dispatch({type:'APPLY_PROJECT_TRANSACTION',payload:{label:'Change unlock memory',guard:{projectId:selected.before.id,path:[],value:selected.before},actions:[{type:'UPDATE_VARIABLE',payload:{variableId:selected.id,updates:{scope:selected.scope,unlockMemory:selected.scope==='persistent'?'remember-on-v1':variable.unlockMemory}}}]}});if(ok!==false)setSelected(null);else setError(t('f08.unlock.stale','The project changed. Cancel and review the current uses again.'));}catch{setError(t('f08.unlock.stale','The project changed. Cancel and review the current uses again.'));}}}>{t('f08.unlock.apply','Apply this memory choice')}</button><button onClick={()=>setSelected(null)}>{t('f08.unlock.cancel','Cancel')}</button>{error&&<p role="alert">{error}</p>}</section>}
+    </details>;
+}

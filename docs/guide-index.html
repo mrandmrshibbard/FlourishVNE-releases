@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feature Guides — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Feature Guides</span>
+  </div>
+  <nav>
+    <a href="#writing">Writing</a>
+    <a href="#testing-and-safety">Testing and safety</a>
+    <a href="#characters">Characters</a>
+    <a href="#building-your-game">Building your game</a>
+    <a href="#more-guides">More guides</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Feature Guides</h1>
+  <p class="subtitle">Step-by-step guides to Flourish's newer features, one page each. Every guide explains where to find the feature, how to use it, tips, and what to do when something doesn't work as expected.</p>
+  <p>For short answers to common questions, see <strong><a href="how-do-i.html">How Do I…?</a></strong>. In the editor, the <strong>💡 How do I…?</strong> button above the editor answers the questions for the tab you're on and links to these guides.</p>
+  <h2 id="writing">Writing</h2>
+  <ul>
+  <li><strong><a href="guide-fast-writing.html">Write Scenes Quickly</a></strong>: type lines as fast as in a document, change who speaks with a name or Tab, make new characters as you go, and paste many lines at once.</li>
+  <li><strong><a href="guide-script-import.html">Import a Script</a></strong>: turn a script from Word, Google Docs or a text file into scenes, with choices, backgrounds, characters, music and variables.</li>
+  <li><strong><a href="guide-script-export.html">Export the Script</a></strong>: save your scenes as a Word, Markdown or text document: the full script, just the lines for a proofreader, or every character's lines for voice actors.</li>
+  <li><strong><a href="guide-find-and-replace.html">Find and Replace</a></strong>: rename a character or change a word everywhere players read it, with a preview and one Undo.</li>
+  <li><strong><a href="guide-word-count.html">Word Count</a></strong>: words, dialogue lines and reading time, by scene and by speaker.</li>
+  <li><strong><a href="guide-notes.html">Notes on Commands</a></strong>: leave yourself reminders on any line. They show as 📝 and are never in your built game.</li>
+</ul>
+  <h2 id="testing-and-safety">Testing and safety</h2>
+  <ul>
+  <li><strong><a href="guide-test-play-tools.html">Test-Play Tools</a></strong>: see and change variables while you test, jump to any scene, skip to the next choice, and find out why a route didn't unlock.</li>
+  <li><strong><a href="guide-version-history.html">Version History</a></strong>: go back to a version from an earlier save, or save one as a copy.</li>
+</ul>
+  <h2 id="characters">Characters</h2>
+  <ul>
+  <li><strong><a href="guide-movement-per-pose.html">Movement in Each Pose</a></strong>: choose the poses a character moves in, like an egg that stays put until it hatches, and how walk animations work with several movements.</li>
+</ul>
+  <h2 id="building-your-game">Building your game</h2>
+  <ul>
+  <li><strong><a href="guide-smaller-builds.html">Make Your Game Smaller</a></strong>: shrink music, sounds and pictures in the built game, with a choice between best quality and smallest size.</li>
+</ul>
+  <h2 id="more-guides">More guides</h2>
+  <ul>
+  <li><strong><a href="getting-started.html">Getting Started</a></strong>: your first project, step by step.</li>
+  <li><strong><a href="character-poses-and-expressions.html">Character Layers, Expressions &amp; Poses</a></strong>: build characters from pictures or pieces.</li>
+  <li><strong><a href="dialogue-and-encounters.html">Dialogue &amp; Clickable Characters</a></strong>: text effects and characters players can click.</li>
+  <li><strong><a href="point-and-click-puzzles.html">Point-and-Click Puzzles</a></strong>: hot spots, items and puzzles.</li>
+  <li><strong><a href="feature-workflows.html">Feature Workflows</a></strong>: how the bigger features fit together.</li>
+</ul>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

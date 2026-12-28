@@ -1,0 +1,25 @@
+{
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
+  "close": "Fermer",
+  "delete": "Supprimer",
+  "contextMenu": {
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "selectAll": "Tout sélectionner",
+    "addToDictionary": "Ajouter au dictionnaire",
+    "noSuggestions": "Aucune suggestion d’orthographe"
+  },
+  "add": "Ajouter",
+  "rename": "Renommer",
+  "duplicate": "Dupliquer",
+  "ok": "OK",
+  "reset": "Réinitialiser",
+  "done": "Terminé",
+  "helpTip": {
+    "open": "Aide : {{topic}}"
+  },
+  "undo": "Annuler"
+}

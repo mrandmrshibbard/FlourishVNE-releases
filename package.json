@@ -1,0 +1,196 @@
+{
+  "name": "flourish-visual-novel-engine",
+  "private": true,
+  "version": "4.7.8",
+  "description": "Flourish Visual Novel Engine",
+  "author": "Memento_Morii",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build:app": "npm run check:offline-resources && npm run check:offline-dictionaries && node scripts/clean-build-output.cjs dist && vite build",
+    "build": "npm run build:engine && npm run build:app",
+    "preview": "vite preview",
+    "build:standalone": "node scripts/clean-build-output.cjs dist-standalone && vite build --config vite.config.standalone.ts",
+    "generate:engine-bundle": "node scripts/generate-engine-bundle.js",
+    "stage:build-tools": "node scripts/stage-build-tools.cjs",
+    "build:engine": "npm run build:standalone && npm run generate:engine-bundle",
+    "build:player": "node scripts/build-player.js",
+    "build:docs": "node scripts/build-docs.mjs",
+    "build:full": "npm run build",
+    "electron:dev": "npm run build:full && electron .",
+    "electron:dev:nogpu": "npm run build:full && electron . --disable-gpu --disable-gpu-compositing",
+    "electron:build": "npm run check:offline-tools && npm run build:full && electron-builder",
+    "electron:build:win": "npm run check:offline-tools && npm run build:full && electron-builder --win",
+    "electron:build:mac": "npm run check:offline-tools && npm run build:full && electron-builder --mac",
+    "electron:build:linux": "npm run check:offline-tools && npm run build:full && electron-builder --linux",
+    "dist": "npm run check:offline-tools && npm run build:full && electron-builder --win --x64",
+    "check:offline-resources": "node scripts/check-offline-resources.mjs",
+    "stage:offline-tools": "node scripts/stage-offline-packs.cjs",
+    "check:offline-tools": "node scripts/check-offline-tools.cjs",
+    "check:offline-dictionaries": "node scripts/check-offline-dictionaries.cjs"
+  },
+  "dependencies": {
+    "ag-psd": "^31.0.2",
+    "electron-updater": "^6.6.2",
+    "i18next": "^26.3.0",
+    "jszip": "^3.10.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-i18next": "^17.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@xenova/transformers": "^2.17.2",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  },
+  "build": {
+    "afterPack": "scripts/verify-packaged-tools.cjs",
+    "appId": "com.flourish.vne",
+    "productName": "Flourish Visual Novel Engine",
+    "copyright": "© 2026 Bradley Hibbard (Memento_Morii). All rights reserved.",
+    "directories": {
+      "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "mrandmrshibbard",
+      "repo": "FlourishVNE-releases"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/Flourish.png",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "public/THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "electron/offlineProcess.cjs",
+        "to": "offlineProcess.cjs"
+      },
+      {
+        "from": "offline-toolchains",
+        "to": "offline-toolchains",
+        "filter": [
+          "desktop/**/*"
+        ]
+      },
+      {
+        "from": "docs",
+        "to": "docs",
+        "filter": [
+          "index.html",
+          "getting-started.html",
+          "getting-started.md",
+          "feature-workflows.html",
+          "feature-workflows.md",
+          "scripting-and-plugins.html",
+          "scripting-and-plugins.md",
+          "point-and-click-puzzles.html",
+          "point-and-click-puzzles.md",
+          "character-poses-and-expressions.html",
+          "character-poses-and-expressions.md",
+          "examples/sample.plugin.js",
+          "examples/story-bible.plugin.js",
+          "examples/project-stats-panel.plugin.js",
+          "examples/custom-elements.plugin.js",
+          "examples/pointer-feedback.png",
+          "examples/particle-library.png",
+          "dialogue-and-encounters.html",
+          "dialogue-and-encounters.md",
+          "examples/dialogue-encounter-play.png",
+          "examples/dialogue-effects-editor.png",
+          "examples/character-encounter-editor.png",
+          "license.html",
+          "how-do-i.html",
+          "how-do-i.md",
+          "guide-index.html",
+          "guide-index.md",
+          "guide-fast-writing.html",
+          "guide-fast-writing.md",
+          "guide-script-import.html",
+          "guide-script-import.md",
+          "guide-script-export.html",
+          "guide-script-export.md",
+          "guide-find-and-replace.html",
+          "guide-find-and-replace.md",
+          "guide-word-count.html",
+          "guide-word-count.md",
+          "guide-notes.html",
+          "guide-notes.md",
+          "guide-test-play-tools.html",
+          "guide-test-play-tools.md",
+          "guide-version-history.html",
+          "guide-version-history.md",
+          "guide-movement-per-pose.html",
+          "guide-movement-per-pose.md",
+          "guide-smaller-builds.html",
+          "guide-smaller-builds.md"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/Flourish.png",
+      "artifactName": "Flourish-VNE-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Flourish Visual Novel Engine",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "public/Flourish.png",
+      "uninstallerIcon": "public/Flourish.png",
+      "installerHeaderIcon": "public/Flourish.png"
+    },
+    "fileAssociations": [
+      {
+        "ext": "flourish",
+        "name": "Flourish Visual Novel Engine Project",
+        "description": "Flourish Visual Novel Engine Project",
+        "mimeType": "application/x-flourish-project",
+        "icon": "public/Flourish.png",
+        "role": "Editor"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "public/Flourish.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "icon": "public/Flourish.png"
+    }
+  }
+}

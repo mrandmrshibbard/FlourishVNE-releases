@@ -1,0 +1,919 @@
+import PlayerControlsEditor from '../../features/player-controls/PlayerControlsEditor';
+import HelpTip from '../ui/HelpTip';
+import LookAroundSettings from '../ui/LookAroundSettings';
+import React from 'react';
+import RelatedUses from '../references/RelatedUses';
+import { useTranslation } from 'react-i18next';
+import Panel from '../ui/Panel';
+import { useProject } from '../../contexts/ProjectContext';
+import MissingSettingsNotice from '../themes/MissingSettingsNotice';
+import { VNID } from '../../types';
+import { VarFollowSelect } from '../inspector/fields';
+import { SpotlightBeamsEditor, ScreenLightsEditor } from './ScreenLightFxEditors';
+import { VNUIScreen, VNScreenCategory, VNHotZoneWinCondition, VNUIElement, UIElementType, UIHotSpotElement, UIImageElement, UIdraggableImageElementElement, VNScreenBackgroundLayer } from '../../features/ui/types';
+import { getScreenCategory, getScreenCategoryColor, SCREEN_CATEGORY_ORDER, SCREEN_CATEGORY_LABEL_KEY } from '../../utils/screenCategory';
+import { FormField, TextInput, Select, ColorInput, RangeInput } from '../ui/Form';
+import { NumberField } from '../ui/NumberField';
+import { screenBackgroundIsVideo, changeScreenBackgroundType } from '../../utils/screenMedia';
+import { resolveScreenTransition } from '../../utils/screenTransition';
+import AssetSelector from '../ui/AssetSelector';
+import VideoTrimFields from '../ui/VideoTrimFields';
+import AudioAdjustFields from '../ui/AudioAdjustFields';
+import WinConditionEditor from '../ui/WinConditionEditor';
+import UIActionsListEditor from '../ui/UIActionsListEditor';
+import { isInteractiveElement } from '../../utils/interactiveElements';
+import { requestImageMapStudio } from './imageMapStudioBus';
+import { upsertOverlayEffect, type VNScreenOverlayEffectType, type VNEffectParams } from '../../types';
+import CollapsibleSection from '../ui/CollapsibleSection';
+import EffectStyleSwitch from '../inspector/EffectStyleSwitch';
+import { ENHANCED_OVERLAY_TYPES } from '../live-preview/fx/glFx';
+import { createUIElement } from '../../utils/uiElementFactory';
+import WhileOpenSetting, { offersWhileOpen } from './WhileOpenSetting';
+import { screenLetsThrough } from '../../utils/screenPassThrough';
+
+const newInteractiveId = (prefix: string): VNID =>
+    `${prefix}-${Math.random().toString(36).substring(2, 9)}` as VNID;
+
+const ParamSlider: React.FC<{ label: string; value: number; onChange: (v: number) => void }> = ({ label, value, onChange }) => (
+    <div className="mt-1">
+        <div className="text-xs text-slate-400 mb-0.5 flex justify-between">
+            <span>{label}</span>
+            <span>{Math.round(value * 100)}%</span>
+        </div>
+        <RangeInput min="0" max="1" step="0.01" value={value}
+            onChange={e => onChange(parseFloat(e.target.value))}
+            className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-sky-500" />
+    </div>
+);
+
+const HotkeyCapture: React.FC<{ value?: string; onChange: (key: string | undefined) => void; t: any }> = ({ value, onChange, t }) => {
+    const [listening, setListening] = React.useState(false);
+    React.useEffect(() => {
+        if (!listening) return;
+        const onKey = (e: KeyboardEvent) => {
+            e.preventDefault(); e.stopPropagation();
+            if (e.key === 'Escape') { setListening(false); return; }
+            if (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta') return;
+            onChange(e.key);
+            setListening(false);
+        };
+        window.addEventListener('keydown', onKey, true);
+        return () => window.removeEventListener('keydown', onKey, true);
+    }, [listening, onChange]);
+    const display = (k?: string) => !k ? '' : (k === ' ' ? 'Space' : k.length === 1 ? k.toUpperCase() : k);
+    return (
+        <div className="flex items-center gap-2">
+            <button type="button" onClick={() => setListening(l => !l)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${listening ? 'bg-sky-500/20 border-sky-500 text-sky-300 animate-pulse' : 'bg-[var(--bg-primary)] border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-default)]'}`}>
+                {listening ? t('screenInspector.openHotkeyPress') : (value ? `${t('screenInspector.openHotkeyKey')}: ${display(value)}` : t('screenInspector.openHotkeySet'))}
+            </button>
+            {value && !listening && (
+                <button type="button" onClick={() => onChange(undefined)} className="text-xs text-red-400 hover:text-red-300">{t('screenInspector.openHotkeyClear')}</button>
+            )}
+        </div>
+    );
+};
+
+const ScreenInspector: React.FC<{ screenId: VNID }> = ({ screenId }) => {
+    const { t } = useTranslation('ui');
+    const { project, dispatch } = useProject();
+    const screen = project.uiScreens[screenId];
+
+    if (!screen) return <Panel title={t('screenInspector.propertiesTitle')}>{t('screenInspector.notFound')}</Panel>;
+
+    const updateScreen = (updates: Partial<VNUIScreen>) => {
+        dispatch({ type: 'UPDATE_UI_SCREEN', payload: { screenId, updates }});
+    };
+
+    const isSpecialScreen = Object.values(project.ui).includes(screenId);
+
+    const isGameHud = screenId === project.ui.gameHudScreenId;
+
+    const currentEffects = screen.effects ?? [];
+    const getIntensity = (type: VNScreenOverlayEffectType): number => {
+        const e = currentEffects.find(x => x.type === type);
+        return e ? e.intensity : 0;
+    };
+    const getSnowAshVariant = (): 'snow' | 'ash' => {
+        const e = currentEffects.find(x => x.type === 'snowAsh');
+        return (e?.variant as any) === 'ash' ? 'ash' : 'snow';
+    };
+    const getColor = (type: VNScreenOverlayEffectType): string => {
+        const e = currentEffects.find(x => x.type === type);
+        return e?.color ?? '';
+    };
+    const getParams = (type: VNScreenOverlayEffectType): VNEffectParams => {
+        const e = currentEffects.find(x => x.type === type);
+        return e?.params ?? {};
+    };
+    const getVarId = (type: VNScreenOverlayEffectType) => currentEffects.find(x => x.type === type)?.intensityVariableId ?? null;
+    const getStyle = (type: VNScreenOverlayEffectType): 'enhanced' | undefined =>
+        currentEffects.find(x => x.type === type)?.effectStyle === 'enhanced' ? 'enhanced' : undefined;
+    const setEffect = (type: VNScreenOverlayEffectType, intensity: number, variant?: 'snow' | 'ash', color?: string, params?: VNEffectParams, intensityVariableId?: VNID | null, effectStyle?: 'enhanced' | 'classic') => {
+        const resolvedStyle = effectStyle !== undefined
+            ? (effectStyle === 'enhanced' ? 'enhanced' as const : undefined)
+            : getStyle(type);
+        const bound = intensityVariableId !== undefined ? intensityVariableId : getVarId(type);
+        const existing = currentEffects.find(effect => effect.type === type);
+        if (intensity <= 0 && !bound && existing) {
+            updateScreen({ effects: currentEffects.filter(effect => effect.type !== type), inactiveEffects: [...(screen.inactiveEffects ?? []).filter(effect => effect.type !== type), existing] });
+            return;
+        }
+        updateScreen({
+            effects: upsertOverlayEffect(currentEffects, {
+                type,
+                intensity,
+                variant,
+                color,
+                params,
+                ...(intensity > 0 && resolvedStyle ? { effectStyle: resolvedStyle } : {}),
+                intensityVariableId: bound,
+            })
+        });
+    };
+
+    const addlBgs = screen.additionalBackgrounds || [];
+    const updateAddlBg = (id: VNID, patch: Partial<VNScreenBackgroundLayer>) =>
+        updateScreen({ additionalBackgrounds: addlBgs.map(b => b.id === id ? { ...b, ...patch } : b) });
+    const addAddlBg = () =>
+        updateScreen({ additionalBackgrounds: [...addlBgs, {
+            id: newInteractiveId('sbg'),
+            background: { type: 'image', assetId: null },
+            layer: addlBgs.length ? Math.max(...addlBgs.map(b => b.layer ?? 0)) + 1 : 1,
+        }] });
+    const removeAddlBg = (id: VNID) =>
+        updateScreen({ additionalBackgrounds: addlBgs.filter(b => b.id !== id) });
+
+    return (
+        <Panel title={t('screenInspector.title')} className="w-[26rem] flex-shrink-0">
+            <div className="flex-grow overflow-y-auto pr-1 space-y-2">
+                <RelatedUses category="uiScreens" id={screenId}/>
+                <MissingSettingsNotice screenId={screenId} />
+                <FormField label={t('screenInspector.screenName')}>
+                    <TextInput value={screen.name} onChange={e => updateScreen({ name: e.target.value })} disabled={isSpecialScreen} />
+                </FormField>
+
+                <FormField label={t('screenInspector.category')}>
+                    <div className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: getScreenCategoryColor(screen, project) }} />
+                        <Select value={screen.category || ''} onChange={e => updateScreen({ category: (e.target.value || undefined) as VNScreenCategory | undefined })} className="flex-1">
+                            <option value="">{t('screenCategory.auto', { name: t(SCREEN_CATEGORY_LABEL_KEY[getScreenCategory(screen, project)]) })}</option>
+                            {SCREEN_CATEGORY_ORDER.map(c => <option key={c} value={c}>{t(SCREEN_CATEGORY_LABEL_KEY[c])}</option>)}
+                        </Select>
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-1">{t('screenInspector.categoryHint')}</p>
+                </FormField>
+
+                <FormField label={t('screenInspector.openHotkey')}>
+                    <HotkeyCapture value={screen.openHotkey} onChange={k => updateScreen({ openHotkey: k })} t={t} />
+                    <div className="text-[10px] text-slate-500 mt-1 flex items-start gap-1.5"><span>{t('screenInspector.openHotkeyShort', 'Opens and closes this screen during play (e.g. “I” for an inventory).')}</span><HelpTip topic={t('screenInspector.openHotkey')}><p>{t('screenInspector.openHotkeyHint', 'Built-in keys come first: Space, Enter, H, Ctrl and Esc can’t be used for screens.')}</p></HelpTip></div>
+                </FormField>
+
+                {offersWhileOpen(project, screenId) && <WhileOpenSetting screenId={screenId} />}
+
+                <CollapsibleSection title={t('screenInspector.background')} defaultOpen>
+                    <div className="grid grid-cols-2 gap-2">
+                        <FormField label={t('screenInspector.type')}>
+                             <Select value={screen.background.type} onChange={e => {
+                                const newType = e.target.value as 'color' | 'image' | 'video';
+                                if (newType === 'color') {
+                                    updateScreen({ background: changeScreenBackgroundType(screen.background, 'color')});
+                                } else {
+                                    updateScreen({ background: changeScreenBackgroundType(screen.background, newType)});
+                                }
+                             }}>
+                                <option value="color">{t('screenInspector.bgColor')}</option>
+                                <option value="image">{t('screenInspector.bgImage')}</option>
+                                <option value="video">{t('screenInspector.bgVideo')}</option>
+                            </Select>
+                        </FormField>
+                        {screen.background.type === 'color' ? (
+                            <FormField label={t('screenInspector.colorValue')}>
+                                <ColorInput value={screen.background.value} onChange={val => updateScreen({ background: { ...screen.background, type: 'color', value: val }})} className="p-1 h-10"/>
+                            </FormField>
+                        ) : (
+                             <AssetSelector label={t('screenInspector.asset')} assetType={screen.background.type === 'image' ? 'images' : 'videos'} allowVideo value={screen.background.assetId}
+                                onChange={id => {
+                                    if (screen.background.type !== 'color') {
+                                        updateScreen({ background: { ...screen.background, type: screen.background.type, assetId: id }});
+                                    }
+                                }} />
+                        )}
+                    </div>
+                    <FormField label={t('screenInspector.bgOpacity', 'See-through (opacity): {{pct}}%', { pct: Math.round(((screen.background as any).opacity ?? 1) * 100) })}>
+                        <RangeInput min="0" max="100" value={Math.round(((screen.background as any).opacity ?? 1) * 100)}
+                            onChange={e => { const v = parseInt(e.target.value, 10) / 100; updateScreen({ background: { ...(screen.background as any), opacity: v >= 1 ? undefined : Math.max(0, v) } }); }}
+                            className="w-full accent-purple-500" />
+                    </FormField>
+                    <p className="text-[10px] text-slate-500 -mt-1">{t('screenInspector.bgOpacityHint', '100% = solid. Lower it to let whatever is behind this screen show through.')}</p>
+                    {screenBackgroundIsVideo(project, screen.background) && (
+                        <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer mt-2">
+                            <input type="checkbox" checked={(screen.background as any).loop ?? true}
+                                onChange={e => updateScreen({ background: { ...(screen.background as any), loop: e.target.checked } })} />
+                            {t('screenInspector.loopVideo')} <span className="text-[10px] text-slate-500">{t('screenInspector.loopVideoHint')}</span>
+                        </label>
+                    )}
+                    {screenBackgroundIsVideo(project, screen.background) && (
+                        <VideoTrimFields className="mt-2" start={(screen.background as any).trimStart} end={(screen.background as any).trimEnd}
+                            onChange={patch => updateScreen({ background: { ...(screen.background as any), ...patch } })} />
+                    )}
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                        <FormField label={t('screenInspector.bgTransition')}>
+                            <Select value={screen.backgroundTransition || 'none'}
+                                onChange={e => updateScreen({ backgroundTransition: (e.target.value as any) === 'none' ? undefined : e.target.value as any })}>
+                                <option value="none">{t('screenInspector.bgTransNone')}</option>
+                                <option value="fade">{t('screenInspector.bgTransFade')}</option>
+                                <option value="crossfade">{t('screenInspector.bgTransCrossfade')}</option>
+                                <option value="dissolve">{t('screenInspector.bgTransDissolve')}</option>
+                                <option value="slide">{t('screenInspector.bgTransSlide')}</option>
+                                <option value="iris">{t('screenInspector.bgTransIris')}</option>
+                                <option value="wipe">{t('screenInspector.bgTransWipe')}</option>
+                            </Select>
+                        </FormField>
+                        {screen.backgroundTransition && screen.backgroundTransition !== 'none' && (
+                            <FormField label={t('screenInspector.bgTransDuration')}>
+                                <NumberField mode="required" value={screen.backgroundTransitionDuration} default={400} min={0} step={50} onChange={n => { if (n === undefined) return; updateScreen({ backgroundTransitionDuration: Number.isFinite(n) ? n : undefined }); }} />
+                            </FormField>
+                        )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                        <FormField label={t('screenInspector.layerN', { n: screen.backgroundLayer ?? -1000 })}>
+                            <div className="flex items-center gap-1">
+                                <button type="button" title={t('screenInspector.sendBackLayer')} onClick={() => updateScreen({ backgroundLayer: (screen.backgroundLayer ?? -1000) - 1 })} className="px-2 py-0.5 text-xs rounded bg-[var(--bg-tertiary)] hover:bg-[var(--bg-hover)]">↓</button>
+                                <NumberField mode="optional" value={screen.backgroundLayer} default={-1000} step={1} onChange={backgroundLayer => updateScreen({ backgroundLayer })} />
+                                <button type="button" title={t('screenInspector.bringForwardLayer')} onClick={() => updateScreen({ backgroundLayer: (screen.backgroundLayer ?? -1000) + 1 })} className="px-2 py-0.5 text-xs rounded bg-[var(--bg-tertiary)] hover:bg-[var(--bg-hover)]">↑</button>
+                            </div>
+                        </FormField>
+                        <FormField label={t('screenInspector.depthN', { n: (screen.backgroundParallaxDepth ?? 0).toFixed(2) })}>
+                            <RangeInput min="0" max="2" step="0.05" value={screen.backgroundParallaxDepth ?? 0} onChange={e => updateScreen({ backgroundParallaxDepth: parseFloat(e.target.value) || undefined })} className="w-full accent-purple-500" />
+                        </FormField>
+                    </div>
+                    <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">{t('screenInspector.layerDepthHint')}</p>
+
+                    <div className="mt-3 border-t border-slate-700/40 pt-2">
+                        <div className="flex items-center justify-between mb-1">
+                            <span className="text-xs font-semibold text-slate-300">{t('screenInspector.additionalBgs')}</span>
+                            <button type="button" onClick={addAddlBg} className="text-xs px-2 py-0.5 rounded bg-purple-600/30 hover:bg-purple-600/50 text-purple-200">{t('screenInspector.addBtn')}</button>
+                        </div>
+                        <p className="text-[10px] text-[var(--text-muted)] mb-2">{t('screenInspector.additionalBgsHint')}</p>
+                        {addlBgs.length === 0 && <p className="text-[10px] text-slate-500 italic">{t('screenInspector.noAdditionalBgs')}</p>}
+                        <div className="space-y-2">
+                            {addlBgs.map((b, i) => (
+                                <div key={b.id} className="rounded border border-slate-700/60 p-2">
+                                    <div className="flex items-center justify-between mb-1">
+                                        <span className="text-[11px] font-semibold text-slate-400">{t('screenInspector.planeN', { n: i + 1 })}</span>
+                                        <button type="button" onClick={() => removeAddlBg(b.id)} className="text-[10px] px-1.5 py-0.5 rounded bg-red-600/30 hover:bg-red-600/50 text-red-200">{t('screenInspector.remove')}</button>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <FormField label={t('screenInspector.type')}>
+                                            <Select value={b.background.type} onChange={e => {
+                                                const nt = e.target.value as 'color' | 'image' | 'video';
+                                                updateAddlBg(b.id, { background: changeScreenBackgroundType(b.background, nt) });
+                                            }}>
+                                                <option value="color">{t('screenInspector.bgColor')}</option>
+                                                <option value="image">{t('screenInspector.bgImage')}</option>
+                                                <option value="video">{t('screenInspector.bgVideo')}</option>
+                                            </Select>
+                                        </FormField>
+                                        {b.background.type === 'color' ? (
+                                            <FormField label={t('screenInspector.colorValue')}>
+                                                <ColorInput value={b.background.value} onChange={val => updateAddlBg(b.id, { background: { ...b.background, type: 'color', value: val } })} className="p-1 h-10" />
+                                            </FormField>
+                                        ) : (
+                                            <AssetSelector label={t('screenInspector.asset')} assetType={b.background.type === 'image' ? 'images' : 'videos'} allowVideo value={b.background.assetId}
+                                                onChange={id => { if (b.background.type !== 'color') updateAddlBg(b.id, { background: { ...b.background, type: b.background.type, assetId: id } }); }} />
+                                        )}
+                                    </div>
+                                    {screenBackgroundIsVideo(project, b.background) && (
+                                        <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer mt-1">
+                                            <input type="checkbox" checked={(b.background as any).loop ?? true}
+                                                onChange={e => updateAddlBg(b.id, { background: { ...(b.background as any), loop: e.target.checked } })} />
+                                            {t('screenInspector.loopVideo')}
+                                        </label>
+                                    )}
+                                    {screenBackgroundIsVideo(project, b.background) && (
+                                        <VideoTrimFields className="mt-1" start={(b.background as any).trimStart} end={(b.background as any).trimEnd}
+                                            onChange={patch => updateAddlBg(b.id, { background: { ...(b.background as any), ...patch } })} />
+                                    )}
+                                    <FormField label={t('screenInspector.bgOpacity', 'See-through (opacity): {{pct}}%', { pct: Math.round(((b.background as any).opacity ?? 1) * 100) })}>
+                                        <RangeInput min="0" max="100" value={Math.round(((b.background as any).opacity ?? 1) * 100)}
+                                            onChange={e => { const v = parseInt(e.target.value, 10) / 100; updateAddlBg(b.id, { background: { ...(b.background as any), opacity: v >= 1 ? undefined : Math.max(0, v) } }); }}
+                                            className="w-full accent-purple-500" />
+                                    </FormField>
+                                    <div className="grid grid-cols-2 gap-2 mt-1">
+                                        <FormField label={t('screenInspector.layerN', { n: b.layer ?? -1000 })}>
+                                            <div className="flex items-center gap-1">
+                                                <button type="button" onClick={() => updateAddlBg(b.id, { layer: (b.layer ?? -1000) - 1 })} className="px-2 py-0.5 text-xs rounded bg-[var(--bg-tertiary)] hover:bg-[var(--bg-hover)]">↓</button>
+                                                <NumberField mode="optional" step={1} value={b.layer} default={-1000} onChange={layer => updateAddlBg(b.id, { layer })} />
+                                                <button type="button" onClick={() => updateAddlBg(b.id, { layer: (b.layer ?? -1000) + 1 })} className="px-2 py-0.5 text-xs rounded bg-[var(--bg-tertiary)] hover:bg-[var(--bg-hover)]">↑</button>
+                                            </div>
+                                        </FormField>
+                                        <FormField label={t('screenInspector.depthN', { n: (b.parallaxDepth ?? 0).toFixed(2) })}>
+                                            <RangeInput min="0" max="2" step="0.05" value={b.parallaxDepth ?? 0} onChange={e => updateAddlBg(b.id, { parallaxDepth: parseFloat(e.target.value) || undefined })} className="w-full accent-purple-500" />
+                                        </FormField>
+                                    </div>
+                                    <FormField label={t('screenInspector.bgTransition')}>
+                                        <Select value={b.transition || 'none'}
+                                            onChange={e => updateAddlBg(b.id, { transition: e.target.value as any })}>
+                                            <option value="none">{t('screenInspector.bgTransNone')}</option>
+                                            <option value="fade">{t('screenInspector.bgTransFade')}</option>
+                                            <option value="crossfade">{t('screenInspector.bgTransCrossfade')}</option>
+                                            <option value="dissolve">{t('screenInspector.bgTransDissolve')}</option>
+                                            <option value="slide">{t('screenInspector.bgTransSlide')}</option>
+                                            <option value="iris">{t('screenInspector.bgTransIris')}</option>
+                                            <option value="wipe">{t('screenInspector.bgTransWipe')}</option>
+                                        </Select>
+                                    </FormField>
+                                    {b.transition && b.transition !== 'none' && <FormField label={t('screenInspector.bgTransDuration')}><NumberField mode="optional" unit="ms" min={0} value={b.transitionDuration} default={400} onChange={transitionDuration => updateAddlBg(b.id, { transitionDuration })} /></FormField>}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.music')}>
+                     <div className="grid grid-cols-2 gap-2">
+                        <AssetSelector label={t('screenInspector.track')} assetType="audio" value={screen.music.audioId} onChange={id => updateScreen({ music: { ...screen.music, audioId: id } })} />
+                        <FormField label={t('f06.screen.pauseAudio','While the game is paused')}>
+                             <Select value={screen.music.policy} onChange={e => updateScreen({ music: { ...screen.music, policy: e.target.value as any }})}>
+                                <option value="continue">{t('f06.screen.keepSceneMusic','Keep scene music')}</option>
+                                <option value="stop">{t('f06.screen.usePauseMusic','Use this screen’s track (or silence)')}</option>
+                            </Select>
+                        </FormField>
+                    </div>
+                    <FormField label={t('screenInspector.defaultVolume', { pct: Math.round((screen.music.volume ?? 1) * 100) })}>
+                        <RangeInput min="0" max="100" value={Math.round((screen.music.volume ?? 1) * 100)}
+                            onChange={e => updateScreen({ music: { ...screen.music, volume: parseInt(e.target.value) / 100 } })}
+                            className="w-full accent-purple-500" />
+                    </FormField>
+                    {screen.music.audioId && (
+                        <div className="mt-2">
+                            <AudioAdjustFields
+                                value={screen.music.audioAdjust}
+                                onChange={next => updateScreen({ music: { ...screen.music, audioAdjust: next } })}
+                                allowReverse={false}
+                                project={project}
+                                audioId={screen.music.audioId}
+                            />
+                        </div>
+                    )}
+                    <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer mt-2">
+                        <input
+                            type="checkbox"
+                            checked={screen.allowGalleryMusic === true}
+                            onChange={e => updateScreen({ allowGalleryMusic: e.target.checked || undefined })}
+                            className="accent-purple-500"
+                        />
+                        {t('screenInspector.allowGalleryMusic', 'Let gallery music keep playing here')}
+                    </label>
+                    <p className="text-[10px] text-slate-500 mt-0.5 ml-5">{t('screenInspector.allowGalleryMusicHint', 'If a Music Gallery song set to "keep playing" is on, it continues over this screen instead of this screen\'s own music.')}</p>
+                </CollapsibleSection>
+
+                <div className="text-xs text-slate-300 flex items-start gap-1.5"><span>{t('f06.screen.musicShort', 'What music plays while this screen is open.')}</span><HelpTip topic={t('f06.screen.musicTopic', 'Screen music')}><p>{t('f06.screen.musicPolicy', 'On a pause screen, Continue keeps the scene’s music playing. On a title or menu screen, its chosen track plays, and no track fades the music out. Gallery music can take over if you allow it above. The next screen decides what plays after this one.')}</p></HelpTip></div>
+                <CollapsibleSection title={t('screenInspector.ambientNoise')}>
+                     <div className="grid grid-cols-2 gap-2">
+                        <AssetSelector label={t('screenInspector.track')} assetType="audio" value={screen.ambientNoise.audioId} onChange={id => updateScreen({ ambientNoise: { ...screen.ambientNoise, audioId: id } })} />
+                        <FormField label={t('f06.screen.pauseAudio','While the game is paused')}>
+                             <Select value={screen.ambientNoise.policy} onChange={e => updateScreen({ ambientNoise: { ...screen.ambientNoise, policy: e.target.value as any }})}>
+                                <option value="continue">{t('f06.screen.playAmbient','Play this screen’s ambient track')}</option>
+                                <option value="stop">{t('f06.screen.muteAmbient','Silence ambient audio')}</option>
+                            </Select>
+                        </FormField>
+                    </div>
+                    <FormField label={t('screenInspector.defaultVolume', { pct: Math.round((screen.ambientNoise.volume ?? 1) * 100) })}>
+                        <RangeInput min="0" max="100" value={Math.round((screen.ambientNoise.volume ?? 1) * 100)}
+                            onChange={e => updateScreen({ ambientNoise: { ...screen.ambientNoise, volume: parseInt(e.target.value) / 100 } })}
+                            className="w-full accent-purple-500" />
+                    </FormField>
+                    {screen.ambientNoise.audioId && (
+                        <div className="mt-2">
+                            <AudioAdjustFields
+                                value={screen.ambientNoise.audioAdjust}
+                                onChange={next => updateScreen({ ambientNoise: { ...screen.ambientNoise, audioAdjust: next } })}
+                                allowReverse={false}
+                                project={project}
+                                audioId={screen.ambientNoise.audioId}
+                            />
+                        </div>
+                    )}
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.transitions')}>
+                    <div className="grid grid-cols-2 gap-2">
+                        <FormField label={t('screenInspector.transitionIn')}>
+                            <Select value={screen.transitionIn || 'fade'} onChange={e => updateScreen({ transitionIn: e.target.value as any })}>
+                                <option value="none">{t('screenInspector.transNone')}</option>
+                                <option value="fade">{t('screenInspector.transFade')}</option>
+                                <option value="crossfade">{t('screenInspector.transCrossfade')}</option>
+                                <option value="slideUp">{t('screenInspector.transSlideUp')}</option>
+                                <option value="slideDown">{t('screenInspector.transSlideDown')}</option>
+                                <option value="slideLeft">{t('screenInspector.transSlideLeft')}</option>
+                                <option value="slideRight">{t('screenInspector.transSlideRight')}</option>
+                                {Object.values(project.customTransitions ?? {}).length > 0 && (
+                                    <optgroup label={t('config.yourTransitions', 'Your transitions')}>
+                                        {(Object.values(project.customTransitions ?? {}) as Array<{ id: VNID; name: string }>).map(ct => (
+                                            <option key={ct.id} value={`custom:${ct.id}`}>{ct.name}</option>
+                                        ))}
+                                    </optgroup>
+                                )}
+                            </Select>
+                        </FormField>
+                        <FormField label={t('screenInspector.transitionOut')}>
+                            <Select value={screen.transitionOut || 'fade'} onChange={e => updateScreen({ transitionOut: e.target.value as any })}>
+                                <option value="none">{t('screenInspector.transNone')}</option>
+                                <option value="fade">{t('screenInspector.transFade')}</option>
+                                <option value="crossfade">{t('screenInspector.transCrossfade')}</option>
+                                <option value="slideUp">{t('screenInspector.transSlideUp')}</option>
+                                <option value="slideDown">{t('screenInspector.transSlideDown')}</option>
+                                <option value="slideLeft">{t('screenInspector.transSlideLeft')}</option>
+                                <option value="slideRight">{t('screenInspector.transSlideRight')}</option>
+                                {Object.values(project.customTransitions ?? {}).length > 0 && (
+                                    <optgroup label={t('config.yourTransitions', 'Your transitions')}>
+                                        {(Object.values(project.customTransitions ?? {}) as Array<{ id: VNID; name: string }>).map(ct => (
+                                            <option key={ct.id} value={`custom:${ct.id}`}>{ct.name}</option>
+                                        ))}
+                                    </optgroup>
+                                )}
+                            </Select>
+                        </FormField>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                        <FormField label={t('screenInspector.fadeInDuration')}>
+                            <NumberField mode="optional" unit="ms" min={0} value={screen.transitionInDuration} default={screen.transitionDuration ?? 300} disabled={resolveScreenTransition(screen, 'in', project.customTransitions).kind !== 'css'} onChange={n => updateScreen({ transitionInDuration: n })} />
+                        </FormField>
+                        <FormField label={t('screenInspector.fadeOutDuration')}>
+                            <NumberField mode="optional" unit="ms" min={0} value={screen.transitionOutDuration} default={screen.transitionDuration ?? 300} disabled={resolveScreenTransition(screen, 'out', project.customTransitions).kind !== 'css'} onChange={n => updateScreen({ transitionOutDuration: n })} />
+                        </FormField>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                        {(screen.transitionIn || 'fade') !== 'none' && !(screen.transitionIn || '').startsWith('custom:') && (
+                            <FormField label={t('screenInspector.transitionInColor', 'Opening fade color')}>
+                                <ColorInput value={(screen as any).transitionInColor || '#000000'}
+                                    onChange={v => updateScreen({ transitionInColor: (!v || v.toLowerCase() === '#000000') ? undefined : v } as any)} />
+                            </FormField>
+                        )}
+                        {(screen.transitionOut || 'fade') !== 'none' && !(screen.transitionOut || '').startsWith('custom:') && (
+                            <FormField label={t('screenInspector.transitionOutColor', 'Closing fade color')}>
+                                <ColorInput value={(screen as any).transitionOutColor || '#000000'}
+                                    onChange={v => updateScreen({ transitionOutColor: (!v || v.toLowerCase() === '#000000') ? undefined : v } as any)} />
+                            </FormField>
+                        )}
+                    </div>
+                    <p className="text-[10px] text-[var(--text-muted)]">{t('screenInspector.curtainHint', 'Any color but black turns the fade into a curtain that sweeps away. Black gives the classic fade.')}</p>
+                    {(['in', 'out'] as const).map(dir => { const resolved = resolveScreenTransition(screen, dir, project.customTransitions); return <p key={dir} className="text-sm">{dir === 'in' ? t('f06.screen.openTime', 'Opening time:') : t('f06.screen.closeTime', 'Closing time:')} {resolved.kind === 'none' ? 0 : resolved.durationMs} ms. {resolved.kind === 'custom' && t('f06.screen.customTime', 'Uses the selected half of this transition, without its covered pause. Edit its timing in Scene Transitions.')}</p>; })}
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.dialogueBox')}>
+                    <FormField label={t('screenInspector.showDialogue')}>
+                        <input type="checkbox" checked={screen.showDialogue || false} onChange={e => updateScreen({ showDialogue: e.target.checked })} className="w-5 h-5" />
+                    </FormField>
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.overlayBehavior')}>
+                    <FormField label={t('screenInspector.gameHud')}>
+                        <input
+                            type="checkbox"
+                            checked={isGameHud}
+                            onChange={e => dispatch({ type: 'UPDATE_UI_CONFIG', payload: { key: 'gameHudScreenId', value: e.target.checked ? screenId : null } })}
+                            className="w-5 h-5"
+                        />
+                    </FormField>
+                    <div className="text-[10px] text-slate-500 -mt-1 flex items-start gap-1.5"><span>{t('screenInspector.gameHudShort', 'Always shows on top of gameplay — no command needed.')}</span><HelpTip topic={t('screenInspector.gameHud')}><p>{t('screenInspector.gameHudHint', 'Use it for a status bar, a button bar or affection meters. Only one screen can be the game HUD.')}</p></HelpTip></div>
+                    <FormField label={t('screenInspector.showBeneath', 'Keep screens beneath visible')}>
+                        <input
+                            type="checkbox"
+                            checked={!!screen.showScreensBeneath}
+                            onChange={e => updateScreen({ showScreensBeneath: e.target.checked || undefined })}
+                            className="w-5 h-5"
+                        />
+                    </FormField>
+                    <div className="text-[10px] text-slate-500 -mt-1 flex items-start gap-1.5"><span>{t('screenInspector.showBeneathShort', 'The screen underneath stays visible, like a popup.')}</span><HelpTip topic={t('screenInspector.showBeneath')}><p>{t('screenInspector.showBeneathHint', 'Good for an inventory or map opened from a button. Give this screen a see-through background so the one underneath shows. When off, this screen replaces the one before it.')}</p></HelpTip></div>
+                    <hr className="border-[var(--border-subtle)] my-2" />
+                    <FormField label={t('screenInspector.passThrough')}>
+                        <input
+                            type="checkbox"
+                            checked={screenLetsThrough(project, screenId)}
+                            onChange={e => updateScreen({ passThrough: e.target.checked })}
+                            className="w-5 h-5"
+                        />
+                    </FormField>
+                    <div className="text-[10px] text-slate-500 -mt-1 flex items-start gap-1.5"><span>{t('screenInspector.passThroughShort', 'Clicks on empty areas go through to the scene underneath.')}</span><HelpTip topic={t('screenInspector.passThrough')}><p>{t('screenInspector.passThroughHint', 'Only the visible elements on this screen catch clicks. Recommended for the game HUD and for item or drag overlays — the game HUD screen has this on by default.')}</p></HelpTip></div>
+                    {screenLetsThrough(project, screenId) && (
+                        <FormField label={t('screenInspector.hudAboveDialogue')}>
+                            <input
+                                type="checkbox"
+                                checked={screen.hudAboveDialogue ?? false}
+                                onChange={e => updateScreen({ hudAboveDialogue: e.target.checked || undefined })}
+                                className="w-5 h-5"
+                            />
+                            <div className="text-[10px] text-slate-500 mt-0.5 flex items-start gap-1.5"><span>{t('screenInspector.hudAboveDialogueShort', 'Players can use this HUD during dialogue.')}</span><HelpTip topic={t('screenInspector.hudAboveDialogue')}><p>{t('screenInspector.hudAboveDialogueHint', 'The HUD draws above the dialogue box and choices. Clicking its empty areas still moves the story on.')}</p></HelpTip></div>
+                        </FormField>
+                    )}
+                    <hr className="border-[var(--border-subtle)] my-2" />
+                    <FormField label={t('screenInspector.resetElementVisibility', 'Reset hidden elements on open')}>
+                        <input type="checkbox" checked={screen.resetElementVisibilityOnOpen !== false} onChange={e => updateScreen({ resetElementVisibilityOnOpen: e.target.checked ? undefined : false })} className="w-5 h-5" />
+                    </FormField>
+                    <div className="text-[10px] text-slate-500 -mt-1 flex items-start gap-1.5"><span>{t('screenInspector.resetElementVisibilityShort', 'On: shown and hidden elements reset each time the screen opens.')}</span><HelpTip topic={t('screenInspector.resetElementVisibility')}><p>{t('screenInspector.resetElementVisibilityHint', 'For example, a document opens on page 1 again. Off: changes stay between visits, like a map the player uncovers bit by bit.')}</p></HelpTip></div>
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                        <FormField label={t('screenInspector.backdropDim')}>
+                            <NumberField mode="optional" min={0} max={1} step={0.05} value={screen.backdropOpacity} placeholderText="0"
+                                onChange={n => updateScreen({ backdropOpacity: n })} />
+                        </FormField>
+                        <FormField label={t('screenInspector.backdropBlur')}>
+                            <NumberField mode="optional" unit="px" min={0} value={screen.backdropBlur} placeholderText="0"
+                                onChange={n => updateScreen({ backdropBlur: n })} />
+                        </FormField>
+                    </div>
+                    <p className="text-xs text-slate-300">{t('f06.screen.backdrop','Dim and blur only apply behind a pause menu or an overlay that pauses the scene.')}</p>
+                    <FormField label={t('screenInspector.saveLoad', 'When a player loads a save')}>
+                        <Select value={screen.saveLoadPolicy ?? 'restore'} onChange={e => updateScreen({ saveLoadPolicy: e.target.value as 'restore' | 'restart' })}>
+                            <option value="restore">{t('screenInspector.restore', 'Restore saved interaction progress')}</option>
+                            <option value="restart">{t('screenInspector.restart', 'Restart this screen interaction')}</option>
+                        </Select>
+                    </FormField>
+                    <div className="text-sm flex items-start gap-1.5"><span>{t('screenInspector.saveShort', 'Restore picks up where the player was; Restart opens this screen fresh.')}</span><HelpTip topic={t('screenInspector.saveLoad', 'When a player loads a save')}><p>{t('clarity.screenSaveExample', 'Example: a player saves halfway through a drag-and-drop puzzle. Restore keeps the pieces where they were, changed images and timer progress. Restart opens the puzzle fresh, but keeps the saved variables, such as the score.')}</p></HelpTip></div>
+                    <FormField label={t('screenInspector.onClose')}>
+                        <Select value={screen.onCloseBehavior || 'default'} onChange={e => updateScreen({ onCloseBehavior: e.target.value === 'default' ? undefined : (e.target.value as VNUIScreen['onCloseBehavior']) })}>
+                            <option value="default">{t('screenInspector.onCloseDefault')}</option>
+                            <option value="resume">{t('screenInspector.onCloseResume')}</option>
+                            <option value="advance">{t('screenInspector.onCloseAdvance')}</option>
+                            <option value="runActions">{t('screenInspector.onCloseRunActions')}</option>
+                        </Select>
+                    </FormField>
+                    <p className="text-[10px] text-slate-500 -mt-1">{t('screenInspector.onCloseHint')}</p>
+                    {screen.onCloseBehavior === 'runActions' && (
+                        <div className="mt-2">
+                            <UIActionsListEditor actions={screen.onCloseActions || []} project={project} onChange={actions => updateScreen({ onCloseActions: actions })} label={t('screenInspector.onCloseActions')} />
+                        </div>
+                    )}
+                </CollapsibleSection>
+
+                <PlayerControlsEditor owner={{ kind: 'screen', id: screenId }} />
+                <LookAroundSettings roomId={'screen:'+screenId} value={screen.lookAround} onChange={lookAround=>updateScreen({lookAround})}/>
+                <CollapsibleSection title={t('screenInspector.parallax')}>
+                    <FormField label={t('screenInspector.parallaxMode')}>
+                        <Select
+                            value={screen.parallax?.mode || 'off'}
+                            onChange={e => {
+                                const mode = e.target.value as NonNullable<VNUIScreen['parallax']>['mode'];
+                                updateScreen({ parallax: mode === 'off' ? undefined : { ...screen.parallax, mode } });
+                            }}
+                        >
+                            <option value="off">{t('screenInspector.parallaxOff')}</option>
+                            <option value="mouse">{t('screenInspector.parallaxMouse')}</option>
+                            <option value="camera">{t('screenInspector.parallaxCamera')}</option>
+                            <option value="both">{t('screenInspector.parallaxBoth')}</option>
+                        </Select>
+                    </FormField>
+                    {screen.parallax?.mode && screen.parallax.mode !== 'off' && (
+                        <FormField label={t('screenInspector.parallaxIntensity', { n: (screen.parallax.intensity ?? 1).toFixed(2) })}>
+                            <RangeInput min="0" max="3" step="0.05" value={screen.parallax.intensity ?? 1}
+                                onChange={e => updateScreen({ parallax: { ...screen.parallax, intensity: parseFloat(e.target.value) || 0 } })}
+                                className="w-full accent-purple-500" />
+                        </FormField>
+                    )}
+                    <p className="text-[10px] text-[var(--text-secondary)] mt-0.5">{t('screenInspector.parallaxHint')}</p>
+                    {screen.parallax?.mode === 'camera' && (
+                        <p className="text-[10px] text-amber-400/80 mt-1">{t('screenInspector.parallaxCameraNote')}</p>
+                    )}
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.screenEffects')}>
+
+                {([
+                    { type: 'crtScanlines' as const, label: 'CRT Scanlines',
+                      extraParams: ['lineSpacing', 'speed'] as const,
+                      paramLabels: { lineSpacing: 'Line Spacing', speed: 'Scroll Speed' } },
+                    { type: 'chromaticGlitch' as const, label: 'Chromatic Glitch',
+                      extraParams: ['chromaticSpread', 'speed'] as const,
+                      paramLabels: { chromaticSpread: 'Offset Spread', speed: 'Jitter Speed' } },
+                    { type: 'glitch' as const, label: 'Glitch (corruption)',
+                      extraParams: ['blockiness', 'chromaticSpread', 'speed'] as const,
+                      paramLabels: { blockiness: 'Slice Size', chromaticSpread: 'Colour Fringing', speed: 'Burst Speed' } },
+                    { type: 'sunbeams' as const, label: 'Undulating Sunbeams', supportsColor: true, defaultColor: '#FFCC66',
+                      extraParams: ['spread', 'speed'] as const,
+                      paramLabels: { spread: 'Ray Spread', speed: 'Animation Speed' },
+                      supportsBlend: true },
+                    { type: 'shimmer' as const, label: 'Undulating Shimmer', supportsColor: true, defaultColor: '#FFFFFF',
+                      extraParams: ['particleDensity', 'speed'] as const,
+                      paramLabels: { particleDensity: 'Particle Density', speed: 'Animation Speed' },
+                      supportsBlend: true },
+                    { type: 'rain' as const, label: 'Rain', supportsColor: true, defaultColor: '#AADDFF',
+                      extraParams: ['windStrength', 'dropLength', 'speed'] as const,
+                      paramLabels: { windStrength: 'Wind Strength', dropLength: 'Drop Length', speed: 'Fall Speed' } },
+                    { type: 'snowAsh' as const, label: 'Snow / Ash', supportsColor: true, defaultColor: '#FFFFFF',
+                      extraParams: ['particleSize', 'windStrength', 'speed'] as const,
+                      paramLabels: { particleSize: 'Particle Size', windStrength: 'Wind Strength', speed: 'Fall Speed' } },
+                    { type: 'fog' as const, label: t('screenFx.fog'), supportsColor: true, defaultColor: '#CDD2D8',
+                      extraParams: ['speed', 'particleDensity'] as const,
+                      paramLabels: { speed: t('screenFx.driftSpeed'), particleDensity: t('screenFx.density', 'Density') } },
+                    { type: 'haze' as const, label: t('screenFx.haze'), supportsColor: true, defaultColor: '#E1DED2',
+                      extraParams: ['speed', 'particleDensity'] as const,
+                      paramLabels: { speed: t('screenFx.driftSpeed'), particleDensity: t('screenFx.density', 'Density') } },
+                    { type: 'smoke' as const, label: t('screenFx.smoke'), supportsColor: true, defaultColor: '#46484C',
+                      extraParams: ['speed', 'particleDensity'] as const,
+                      paramLabels: { speed: t('screenFx.riseSpeed'), particleDensity: t('screenFx.density', 'Density') } },
+                    { type: 'fireworks' as const, label: t('screenFx.fireworks'), supportsColor: true, defaultColor: '#FFD23B',
+                      extraParams: ['speed'] as const,
+                      paramLabels: { speed: t('screenFx.launchSpeed') } },
+                    { type: 'lightning' as const, label: 'Lightning', supportsColor: true, defaultColor: '#EAF2FF',
+                      extraParams: ['speed'] as const,
+                      paramLabels: { speed: 'Strike Frequency' } },
+                    { type: 'flashlight' as const, label: 'Flashlight', supportsColor: true, defaultColor: '#000000',
+                      extraParams: ['radius', 'softness'] as const,
+                      paramLabels: { radius: 'Light Size', softness: 'Edge Softness' } },
+                    { type: 'spotlight' as const, label: 'Spotlights',
+                      extraParams: [] as const, paramLabels: {}, custom: 'spotlight' as const },
+                    { type: 'lights' as const, label: 'Placed Lights',
+                      extraParams: [] as const, paramLabels: {}, custom: 'lights' as const },
+                ] as const).map(({ type, supportsColor, defaultColor, extraParams, paramLabels, supportsBlend, custom }: { type: any; supportsColor?: boolean; defaultColor?: string; extraParams: readonly (keyof VNEffectParams)[]; paramLabels?: Partial<Record<string, string>>; supportsBlend?: boolean; custom?: 'spotlight' | 'lights' }) => {
+                    const intensity = getIntensity(type);
+                    const enabled = currentEffects.some(effect => effect.type === type);
+                    const effectColor = getColor(type);
+                    const params = getParams(type);
+                    const variant = type === 'snowAsh' ? getSnowAshVariant() : undefined;
+
+                    const updateParam = (key: keyof VNEffectParams, val: number | string | unknown) => {
+                        setEffect(type, intensity, variant, effectColor || undefined, { ...params, [key]: val });
+                    };
+
+                    return (
+                        <div key={type} className="mb-3">
+                            <label className="flex items-center gap-2 text-sm text-slate-200">
+                                <input
+                                    type="checkbox"
+                                    checked={enabled}
+                                    onChange={(e) => {
+                                        if (e.target.checked) {
+                                            const retained = screen.inactiveEffects?.find(effect => effect.type === type);
+                                            if (retained) updateScreen({ effects: [...currentEffects.filter(effect => effect.type !== type), retained], inactiveEffects: screen.inactiveEffects?.filter(effect => effect.type !== type) });
+                                            else setEffect(type, 0.5, type === 'snowAsh' ? getSnowAshVariant() : undefined, supportsColor ? defaultColor : undefined);
+                                        } else {
+                                            const retained = currentEffects.find(effect => effect.type === type);
+                                            updateScreen({ effects: currentEffects.filter(effect => effect.type !== type), inactiveEffects: retained ? [...(screen.inactiveEffects ?? []).filter(effect => effect.type !== type), retained] : screen.inactiveEffects });
+                                        }
+                                    }}
+                                />
+                                <span>{t('screenInspector.effects.' + type)}</span>
+                            </label>
+
+                            {enabled && (
+                                <>
+                                    {ENHANCED_OVERLAY_TYPES.has(type) && (
+                                        <div className="mt-2">
+                                            <EffectStyleSwitch
+                                                compact
+                                                value={getStyle(type) === 'enhanced' ? 'enhanced' : 'classic'}
+                                                onChange={style => setEffect(type, intensity, variant, effectColor || undefined, params, undefined, style)}
+                                            />
+                                        </div>
+                                    )}
+                                    <div className="mt-2">
+                                        <div className="text-xs text-slate-300 mb-1 flex justify-between">
+                                            <span>{t('screenInspector.intensity')}</span>
+                                            <span>{Math.round(intensity * 100)}%</span>
+                                        </div>
+                                        <RangeInput
+                                            min="0"
+                                            max="1"
+                                            step="0.01"
+                                            value={intensity}
+                                            onChange={(e) => setEffect(type, parseFloat(e.target.value), variant, effectColor || undefined, params)}
+                                            className="w-full h-2 bg-slate-600 rounded-lg appearance-none cursor-pointer accent-sky-500"
+                                        />
+                                        <VarFollowSelect value={getVarId(type)} onChange={id => setEffect(type, intensity, variant, effectColor || undefined, params, id)} project={project} min={0} max={1} mode="live" />
+                                    </div>
+
+                                    <div className="mt-1 pl-2 border-l border-slate-700">
+                                        {extraParams.map(pKey => (
+                                            <ParamSlider
+                                                key={pKey}
+                                                label={t('screenInspector.params.' + type + '.' + pKey, paramLabels?.[pKey] ?? pKey)}
+                                                value={typeof params[pKey] === 'number' ? (params[pKey] as number) : (pKey === 'speed' && ['fog', 'haze', 'smoke'].includes(type) && getStyle(type) === 'enhanced' ? 1 : 0.5)}
+                                                onChange={v => updateParam(pKey, v)}
+                                            />
+                                        ))}
+                                        {extraParams.includes('windStrength') && getStyle(type) === 'enhanced' && <p className="text-[11px] text-slate-400">{t('screenInspector.windEnhanced', 'Middle: no wind. Left or right: it blows that way.')}</p>}
+
+                                        {supportsBlend && (
+                                            <div className="mt-1">
+                                                <div className="text-xs text-slate-400 mb-0.5">{t('screenInspector.blendMode')}</div>
+                                                <Select
+                                                    value={params.blendMode || (type === 'sunbeams' ? 'screen' : 'overlay')}
+                                                    onChange={e => updateParam('blendMode', e.target.value)}
+                                                >
+                                                    <option value="screen">{t('screenInspector.blendScreen')}</option>
+                                                    <option value="overlay">{t('screenInspector.blendOverlay')}</option>
+                                                    <option value="soft-light">{t('screenInspector.blendSoftLight')}</option>
+                                                    <option value="normal">{t('screenInspector.blendNormal')}</option>
+                                                </Select>
+                                            </div>
+                                        )}
+
+                                        {type === 'glitch' && (() => {
+                                            const colors: string[] = (params as any).colors?.length ? (params as any).colors : ['#33FF66'];
+                                            const setColors = (next: string[]) => setEffect(type, intensity, variant, effectColor || undefined, { ...params, colors: next } as any);
+                                            return (
+                                                <div className="mt-1">
+                                                    <div className="text-xs text-slate-400 mb-0.5">{t('screenInspector.glitchColors', 'Glitch colours')}</div>
+                                                    <div className="flex flex-wrap gap-1.5 items-center">
+                                                        {colors.map((c, ci) => (
+                                                            <div key={ci} className="relative">
+                                                                <ColorInput value={c} onChange={v => setColors(colors.map((x, i) => i === ci ? v : x))} />
+                                                                {colors.length > 1 && (
+                                                                    <button onClick={() => setColors(colors.filter((_, i) => i !== ci))} className="absolute -top-1.5 -right-1.5 bg-red-500 text-white rounded-full w-4 h-4 text-[10px] leading-none flex items-center justify-center">×</button>
+                                                                )}
+                                                            </div>
+                                                        ))}
+                                                        <button onClick={() => setColors([...colors, '#ff4d9d'])} className="text-xs px-2 py-0.5 rounded border border-slate-600 text-slate-300 hover:text-white">{t('screenInspector.addColor', '+ Colour')}</button>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })()}
+
+                                        {custom === 'spotlight' && (
+                                            <>
+                                                <p className="text-[10px] text-slate-500">{t('screenInspector.spotlightIntensityHint', 'The strength slider sets how dark the rest of the screen goes behind the beams.')}</p>
+                                                <SpotlightBeamsEditor
+                                                    beams={(params as any).beams ?? []}
+                                                    darkness={intensity}
+                                                    onChange={beams => updateParam('beams' as any, beams)}
+                                                />
+                                            </>
+                                        )}
+
+                                        {custom === 'lights' && (
+                                            <>
+                                                <p className="text-[10px] text-slate-500">{t('screenInspector.lightsIntensityHint', 'The strength slider is a master brightness for all the lights — bind it to a variable to dim them in play.')}</p>
+                                                <ScreenLightsEditor resolution={project.gameResolution} intensity={intensity}
+                                                    lights={(params as any).lights ?? []}
+                                                    onChange={ls => updateParam('lights' as any, ls)}
+                                                />
+                                            </>
+                                        )}
+
+                                        {type === 'shimmer' && (
+                                            <>
+                                                <div className="mt-1">
+                                                    <div className="text-xs text-slate-400 mb-0.5">{t('screenInspector.side')}</div>
+                                                    <Select
+                                                        value={(params as any).shimmerSide || 'full'}
+                                                        onChange={e => updateParam('shimmerSide' as any, e.target.value)}
+                                                    >
+                                                        <option value="full">{t('screenInspector.sideFull')}</option>
+                                                        <option value="left">{t('screenInspector.sideLeft')}</option>
+                                                        <option value="right">{t('screenInspector.sideRight')}</option>
+                                                    </Select>
+                                                </div>
+                                                <div className="mt-1">
+                                                    <div className="text-xs text-slate-400 mb-0.5">{t('screenInspector.direction')}</div>
+                                                    <Select
+                                                        value={(params as any).shimmerDirection || 'up'}
+                                                        onChange={e => updateParam('shimmerDirection' as any, e.target.value)}
+                                                    >
+                                                        <option value="up">{t('screenInspector.driftUp')}</option>
+                                                        <option value="down">{t('screenInspector.driftDown')}</option>
+                                                    </Select>
+                                                </div>
+                                                <label className="flex items-center gap-2 text-xs text-slate-300 mt-1 cursor-pointer">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={!!(params as any).shimmerParticlesOnly}
+                                                        onChange={e => updateParam('shimmerParticlesOnly' as any, e.target.checked as any)}
+                                                    />
+                                                    {t('screenInspector.particlesOnly')}
+                                                </label>
+                                            </>
+                                        )}
+                                    </div>
+
+                                    {supportsColor && (
+                                        <div className="mt-2">
+                                            <div className="text-xs text-slate-300 mb-1">{t('screenInspector.color')}</div>
+                                            <div className="flex items-center gap-2">
+                                                <ColorInput value={effectColor || defaultColor} onChange={v => setEffect(type, intensity, variant, v, params)} />
+                                                <input
+                                                    type="text"
+                                                    value={effectColor || defaultColor}
+                                                    onChange={(e) => setEffect(type, intensity, variant, e.target.value, params)}
+                                                    placeholder={defaultColor}
+                                                    className="flex-1 px-2 py-1 text-sm bg-slate-700 border border-slate-600 rounded"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setEffect(type, intensity, variant, defaultColor, params)}
+                                                    className="px-2 py-1 text-xs bg-slate-600 hover:bg-slate-500 rounded"
+                                                    title={t('screenInspector.resetColorTitle')}
+                                                >
+                                                    {t('screenInspector.reset')}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {type === 'snowAsh' && (
+                                        <FormField label={t('screenInspector.mode')}>
+                                            <Select
+                                                value={getSnowAshVariant()}
+                                                onChange={(e) => setEffect('snowAsh', intensity, e.target.value as any, effectColor || undefined, params)}
+                                            >
+                                                <option value="snow">{t('screenInspector.snow')}</option>
+                                                <option value="ash">{t('screenInspector.ash')}</option>
+                                            </Select>
+                                        </FormField>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                    );
+                })}
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.interactivity')}>
+                <p className="text-[10px] text-[var(--text-muted)] mb-2">
+                    {t('screenInspector.interactivityHint')}
+                </p>
+                <div className="space-y-1">
+                    <button
+                        onClick={() => {
+                            const made = createUIElement(UIElementType.HotSpot, project);
+                            if (!made) return;
+                            const existingCount = Object.values(screen.elements).filter(
+                                (e: any) => e.type === UIElementType.HotSpot
+                            ).length;
+                            const newSpot: UIHotSpotElement = {
+                                ...(made as UIHotSpotElement),
+                                id: newInteractiveId('hs'),
+                                name: t('screenInspector.hotSpotName', { n: existingCount + 1 }),
+                            };
+                            dispatch({ type: 'ADD_UI_ELEMENT', payload: { screenId, element: newSpot } });
+                        }}
+                        className="w-full text-left text-xs bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 px-2 py-1.5 rounded transition-colors"
+                    >
+                        {t('screenInspector.addHotSpot')}
+                    </button>
+                    <button
+                        onClick={() => {
+                            const id = newInteractiveId('hze');
+                            const count = Object.values(screen.elements).filter(
+                                (e: any) => e.interactive === true && e.type !== UIElementType.HotSpot
+                            ).length;
+                            const newEl: UIImageElement = {
+                                id,
+                                name: t('screenInspector.interactiveName', { n: count + 1 }),
+                                type: UIElementType.Image,
+                                background: { type: 'color', value: '#00000000' },
+                                image: null,
+                                objectFit: 'contain',
+                                x: 20, y: 20, width: 20, height: 20,
+                                anchorX: 0, anchorY: 0,
+                                interactive: true,
+                            };
+                            dispatch({ type: 'ADD_UI_ELEMENT', payload: { screenId, element: newEl } });
+                        }}
+                        className="w-full text-left text-xs bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 px-2 py-1.5 rounded transition-colors"
+                    >
+                        {t('screenInspector.addInteractive')}
+                    </button>
+                    <button
+                        onClick={() => {
+                            const id = newInteractiveId('imap');
+                            const count = Object.values(screen.elements).filter(
+                                (e: any) => e.type === UIElementType.draggableImageElement
+                            ).length;
+                            const newEl: UIdraggableImageElementElement = {
+                                id,
+                                name: t('screenInspector.imageMapName', { n: count + 1, defaultValue: 'Image Map {{n}}' }),
+                                type: UIElementType.draggableImageElement,
+                                image: null,
+                                draggableImageElementRegions: [],
+                                x: 10, y: 10, width: 80, height: 80,
+                                anchorX: 0, anchorY: 0,
+                            };
+                            dispatch({ type: 'ADD_UI_ELEMENT', payload: { screenId, element: newEl } });
+                            requestImageMapStudio(id);
+                        }}
+                        className="w-full text-left text-xs bg-sky-600/30 hover:bg-sky-600/50 text-sky-200 px-2 py-1.5 rounded transition-colors"
+                    >
+                        {t('screenInspector.addImageMap', '🗺 Add Image Map')}
+                    </button>
+                </div>
+                </CollapsibleSection>
+
+                <CollapsibleSection title={t('screenInspector.winCondition')}>
+                    <WinConditionEditor
+                        winCondition={screen.winCondition}
+                        project={project}
+                        targetableElements={
+                            (Object.values(screen.elements || {}) as VNUIElement[])
+                                .filter(isInteractiveElement)
+                                .map(el => ({ id: el.id, name: el.name }))
+                        }
+                        onChange={(next: VNHotZoneWinCondition | undefined) => updateScreen({ winCondition: next })}
+                    />
+                </CollapsibleSection>
+            </div>
+        </Panel>
+    );
+};
+export default ScreenInspector;

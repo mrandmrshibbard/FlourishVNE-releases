@@ -1,0 +1,31 @@
+{
+  "contentWizard": {
+    "title": "Inhalts-Assistenten",
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "estimatedTime": " · ~{{min}} Min.",
+    "chooseWizard": "Wähle einen Assistenten für geführte Inhaltserstellung.",
+    "steps": "{{count}} Schritte",
+    "approxMin": "~{{min}} Min.",
+    "selectDefault": "Auswählen...",
+    "noOptions": "Keine Optionen verfügbar",
+    "enable": "Aktivieren",
+    "fileUploadHint": "Datei-Upload (nach dem Assistenten einrichten)",
+    "fieldRequired": "{{label}} ist erforderlich",
+    "backToWizards": "← Assistenten",
+    "back": "← Zurück",
+    "skip": "Überspringen",
+    "complete": "✓ Fertig",
+    "next": "Weiter →"
+  },
+  "musicPlayer": {
+    "fabTitlePlaying": "Rechtsklick, um den Player auszudocken",
+    "fabTitleStopped": "Hintergrundmusik abspielen (Rechtsklick für Player)",
+    "rightClickPopOut": "Rechtsklick zum Ausdocken",
+    "panelTitle": "Musik-Player",
+    "dockBack": "Wieder andocken",
+    "selectSong": "Wähle einen Song",
+    "pause": "Pause",
+    "play": "Abspielen",
+    "nextSong": "Nächster Song"
+  }
+}

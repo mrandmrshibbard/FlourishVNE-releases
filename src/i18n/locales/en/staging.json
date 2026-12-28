@@ -1,0 +1,72 @@
+{
+  "panelTitle": "Staging Area",
+  "explanation": {
+    "toggle": "Staging explanation",
+    "help": "Help",
+    "dismiss": "Dismiss staging explanation"
+  },
+  "dragToResize": "Drag to resize · Shift keeps the shape",
+  "dragToResizeScale": "Drag to resize (scale)",
+  "characterSize": "Size:",
+  "fitHeight": "Fit height",
+  "fitHeightTip": "Scale the character to fill the screen height",
+  "fitWidth": "Fit width",
+  "fitWidthTip": "Scale the character to span the screen width",
+  "resetSize": "100%",
+  "resetSizeTip": "Reset the character to its original size",
+  "snapToggle": "Snap",
+  "snapTip": "Smart snapping to edges, centers & other elements. Hold Alt while dragging to place freely.",
+  "showEventIndicators": "Show Command Indicators",
+  "hideEventIndicators": "Hide Command Indicators",
+  "showVariableState": "Show Variable State",
+  "hideVariableState": "Hide Variable State",
+  "variableStateHeading": "Variable State",
+  "variableStateEmpty": "No variables yet — add some in the Variables tab.",
+  "variableTrackerToggle": "Variables",
+  "variableTrackerTip": "Variable Tracker — watch your variables' live values update as you move through the commands.",
+  "eventNotificationsToggle": "Notifications",
+  "eventNotificationsTip": "Command Notifications — shows a label on the stage for the command currently playing.",
+  "boolOn": "Yes",
+  "boolOff": "No",
+  "videoLabel": "Video: {{name}}",
+  "submitButton": "Submit",
+  "inputPlaceholder": "Type here…",
+  "quickMenuBack": "Back",
+  "quickMenuLog": "Log",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "Skip",
+  "lightMarkerTitle": "{{type}} #{{n}} — drag to position",
+  "lightCandle": "candle",
+  "lightStar": "star",
+  "lightChristmas": "christmas",
+  "lightSunbeam": "sunbeam",
+  "lightShimmer": "shimmer",
+  "lightFireworks": "fireworks",
+  "beamEndTitle": "Drag to aim the sunbeam and set its length",
+  "chromeShow": "Show canvas buttons",
+  "chromeHide": "Hide canvas buttons (they can cover art you are aligning)",
+  "zoomIn": "Zoom in (Ctrl+scroll)",
+  "zoomOut": "Zoom out (Ctrl+scroll)",
+  "zoomReset": "Back to fit",
+  "consistentSample": "Stage · project defaults · middle random sample",
+  "consistentSampleHelp": "This canvas shows a still preview using your defaults and selected branches. Random values use the middle of their range. Use Play to see waits, jumps, scripts and interaction.",
+  "f06": {
+    "stage": {
+      "scope": "This is a layout preview, so time doesn’t pass here. Animations, videos, particles, moving lights and timed effects only run when you use Play."
+    }
+  },
+  "hc": {
+    "backgroundLayer": "background layer"
+  },
+  "fromCommonEvent": "From common event: {{name}} — edits change every scene that calls it. Double-click to open.",
+  "canvas": {
+    "crawlBadge": "↑ scrolls by itself",
+    "scrollBadge": "↕ player scrolls"
+  },
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "Show the game HUD's clickable areas on this canvas. The HUD sits above the scene in-game — a scene hot spot underneath one won't receive clicks.",
+  "hudOverlayToggle": "HUD areas",
+  "zoomFit": "Fit · {{pct}}%",
+  "zoomRealTip": "Shown at {{pct}}% of the real game size. Click to fit.",
+  "dragToRotate": "Drag to turn · Shift turns in 15° steps"
+}

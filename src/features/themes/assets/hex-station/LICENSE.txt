@@ -1,0 +1,2 @@
+Wenrexa "Free UI Kit #1" (https://wenrexa.itch.io/ui-different01) — Creative Commons Zero v1.0 Universal (CC0), as listed on its itch.io page (checked 2026-11-11).
+background.webp is drawn by Flourish (make-theme-assets.cjs).

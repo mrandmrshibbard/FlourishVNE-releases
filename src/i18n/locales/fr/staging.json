@@ -1,0 +1,72 @@
+{
+  "panelTitle": "Zone de mise en scène",
+  "dragToResize": "Glisser pour redimensionner · Maj garde la forme",
+  "dragToResizeScale": "Glisser pour redimensionner (échelle)",
+  "showEventIndicators": "Afficher les indicateurs de commandes",
+  "hideEventIndicators": "Masquer les indicateurs de commandes",
+  "showVariableState": "Afficher l'état des variables",
+  "hideVariableState": "Masquer l'état des variables",
+  "variableStateHeading": "État des variables",
+  "variableStateEmpty": "Aucune variable pour l'instant — ajoutez-en dans l'onglet Variables.",
+  "variableTrackerToggle": "Variables",
+  "variableTrackerTip": "Suivi des variables — observez la mise à jour en direct des valeurs de vos variables à mesure que vous parcourez les commandes.",
+  "eventNotificationsToggle": "Notifications",
+  "eventNotificationsTip": "Notifications de commandes — affiche une étiquette sur la scène pour la commande en cours de lecture.",
+  "boolOn": "Oui",
+  "boolOff": "Non",
+  "videoLabel": "Vidéo : {{name}}",
+  "submitButton": "Valider",
+  "inputPlaceholder": "Saisissez ici…",
+  "quickMenuBack": "Retour",
+  "quickMenuLog": "Journal",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "Passer",
+  "lightMarkerTitle": "{{type}} n°{{n}} — glisser pour positionner",
+  "lightCandle": "bougie",
+  "lightStar": "étoile",
+  "lightChristmas": "Noël",
+  "lightSunbeam": "rayon de soleil",
+  "lightShimmer": "miroitement",
+  "lightFireworks": "feux d'artifice",
+  "beamEndTitle": "Faites glisser pour orienter le rayon de soleil et régler sa longueur",
+  "characterSize": "Taille :",
+  "fitHeight": "Ajuster à la hauteur",
+  "fitHeightTip": "Met le personnage à l'échelle pour remplir la hauteur de l'écran",
+  "fitWidth": "Ajuster à la largeur",
+  "fitWidthTip": "Met le personnage à l'échelle pour couvrir la largeur de l'écran",
+  "resetSize": "100 %",
+  "resetSizeTip": "Rétablit la taille d'origine du personnage",
+  "snapToggle": "Aimantation",
+  "snapTip": "Aimantation intelligente aux bords, aux centres et aux autres éléments. Maintenez Alt en glissant pour placer librement.",
+  "chromeShow": "Afficher les boutons du canevas",
+  "chromeHide": "Masquer les boutons du canevas (ils peuvent cacher l'image que vous alignez)",
+  "zoomIn": "Zoom avant (Ctrl+molette)",
+  "zoomOut": "Zoom arrière (Ctrl+molette)",
+  "zoomReset": "Revenir à l'ajustement",
+  "fromCommonEvent": "De l'événement commun : {{name}} — les modifications touchent toutes les scènes qui l'appellent. Double-cliquez pour l'ouvrir.",
+  "hudOverlayLabel": "ATH",
+  "hudOverlayTip": "Affiche sur ce canevas les zones cliquables de l'ATH du jeu. En jeu, l'ATH est au-dessus de la scène : un point interactif situé dessous ne recevra pas les clics.",
+  "hudOverlayToggle": "Zones de l'ATH",
+  "hc": {
+    "backgroundLayer": "calque d'arrière-plan"
+  },
+  "canvas": {
+    "crawlBadge": "↑ défile tout seul",
+    "scrollBadge": "↕ le joueur fait défiler"
+  },
+  "explanation": {
+    "toggle": "Explication de la localisation",
+    "help": "Aide",
+    "dismiss": "Rompez l'explication de l'étape"
+  },
+  "consistentSample": "Étape · par défaut du projet · échantillon aléatoire moyen",
+  "consistentSampleHelp": "Ce canevas montre un aperçu figé avec vos valeurs par défaut et les branches sélectionnées. Les valeurs aléatoires prennent le milieu de leur plage. Utilisez Jouer pour voir attentes, sauts, scripts et interactions.",
+  "f06": {
+    "stage": {
+      "scope": "Ceci est un aperçu de mise en page : le temps ne s’écoule pas ici. Animations, vidéos, particules, lumières mobiles et effets temporisés ne fonctionnent qu’avec Jouer."
+    }
+  },
+  "zoomFit": "Ajusté · {{pct}} %",
+  "zoomRealTip": "Affiché à {{pct}} % de la taille réelle. Cliquez pour ajuster.",
+  "dragToRotate": "Glisser pour faire pivoter · Maj tourne par pas de 15°"
+}

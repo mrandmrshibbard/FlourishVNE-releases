@@ -1,0 +1,698 @@
+{
+  "confirmationModal": {
+    "confirmDelete": "Conferma eliminazione"
+  },
+  "loadingOverlay": {
+    "processing": "Elaborazione in corso..."
+  },
+  "keyboardShortcuts": {
+    "title": "Scorciatoie da tastiera",
+    "footer": "Premi <k>?</k> in qualsiasi momento per mostrare questo pannello",
+    "categories": {
+      "navigation": "Navigazione",
+      "events": "Comandi (Editor di scena)",
+      "history": "Cronologia",
+      "general": "Generale"
+    },
+    "items": {
+      "goScenes": "Vai alla scheda Scene",
+      "goCharacters": "Vai alla scheda Personaggi",
+      "goUiScreens": "Vai alla scheda Schermate UI",
+      "goAssets": "Vai alla scheda Risorse",
+      "goVariables": "Vai alla scheda Variabili",
+      "goSettings": "Vai alla scheda Impostazioni",
+      "deselect": "Deseleziona / Chiudi pannelli",
+      "copyEvents": "Copia i comandi selezionati",
+      "pasteEvents": "Incolla comandi",
+      "selectAllEvents": "Seleziona tutti i comandi",
+      "deleteEvents": "Elimina i comandi selezionati",
+      "selectSingle": "Seleziona un singolo comando",
+      "selectRange": "Seleziona un intervallo di comandi",
+      "addRemoveSelection": "Aggiungi/rimuovi dalla selezione",
+      "undo": "Annulla l'ultima azione",
+      "redo": "Ripeti azione",
+      "redoAlt": "Ripeti azione (alternativa)",
+      "showHelp": "Mostra questo pannello di aiuto",
+      "save": "Salva il progetto",
+      "duplicateEvents": "Duplica i comandi selezionati",
+      "commandPalette": "Cerca un comando e aggiungilo con Invio",
+      "duplicateCharacter": "Duplica il personaggio aperto (Personaggi)"
+    }
+  },
+  "importSummary": {
+    "title": "Riepilogo importazione progetto",
+    "intro": "Controlla il progetto prima di importarlo. Puoi sovrascrivere un progetto esistente, importarlo come copia o annullare.",
+    "exportedAt": "Esportato il: {{date}}",
+    "titleLabel": "Titolo",
+    "idLabel": "ID",
+    "embeddedAssets": "Risorse incorporate",
+    "backgrounds": "Sfondi",
+    "images": "Immagini",
+    "audio": "Audio",
+    "videos": "Video",
+    "characters": "Personaggi",
+    "uiImages": "Immagini UI",
+    "warnings": "Avvisi",
+    "warningsDesc": "Alcuni file non sono stati inclusi quando questo progetto è stato esportato, di solito quelli collegati da un sito web. Mancheranno dopo l'importazione.",
+    "andMore": "...e altri {{count}}",
+    "cancel": "Annulla",
+    "importSave": "Importa e salva",
+    "importCopy": "Importa come copia",
+    "overwrite": "Sovrascrivi"
+  },
+  "autoUpdate": {
+    "updateError": "Errore di aggiornamento: {{message}}",
+    "unknownError": "Errore sconosciuto",
+    "updateFailed": "Aggiornamento non riuscito",
+    "retry": "Riprova",
+    "dismiss": "Ignora",
+    "dismissErrorAria": "Ignora errore",
+    "readyNamed": "Flourish v{{version}} è pronto",
+    "readyGeneric": "L'aggiornamento di Flourish è pronto",
+    "installing": "Installazione in corso...",
+    "restart": "Riavvia e aggiorna",
+    "dismissUpdate": "Ignora — l'aggiornamento verrà applicato alla prossima chiusura dell'app",
+    "dismissUpdateAria": "Ignora notifica di aggiornamento"
+  },
+  "changelog": {
+    "title": "Ultime modifiche",
+    "yourVersion": "La tua versione: v{{version}}",
+    "updateAvailable": "→ Aggiornamento disponibile!",
+    "electronOnly": "Le note di aggiornamento sono disponibili nell'app desktop (Electron).",
+    "noReleases404": "Nessuna release trovata. Torna più tardi per gli aggiornamenti!",
+    "fetchFailed": "Impossibile recuperare il changelog ({{status}})",
+    "loading": "Caricamento del changelog...",
+    "errorPrefix": "Errore: {{message}}",
+    "versionDate": "Versione {{tag}} - {{date}}",
+    "new": "NUOVO",
+    "noNotes": "Nessuna nota di rilascio disponibile.",
+    "downloading": "Download in corso… {{percent}}%",
+    "installing": "Installazione in corso…",
+    "retryUpdate": "Riprova aggiornamento",
+    "restartUpdate": "Riavvia e aggiorna",
+    "viewGithub": "Vedi su GitHub →",
+    "noInfo": "Nessuna informazione di rilascio ancora disponibile.",
+    "updateFailed": "Aggiornamento non riuscito",
+    "updaterCommFailed": "Impossibile comunicare con l'updater",
+    "unknownError": "Errore sconosciuto",
+    "close": "Chiudere le note di rilascio",
+    "cachedNotes": "Mostrando note di rilascio salvate. Connettersi a Internet per controllare le informazioni più recenti."
+  },
+  "guidedTour": {
+    "stepCounter": "Passo {{current}} di {{total}}",
+    "skip": "Salta il tour",
+    "getStarted": "Inizia!",
+    "next": "Avanti",
+    "steps": {
+      "sceneEditorTitle": "Editor di scena",
+      "sceneEditorDesc": "Questo è il tuo editor di scena. Costruisci la tua storia aggiungendo dialoghi, scelte ed effetti a ogni scena.",
+      "livePreviewTitle": "Anteprima dal vivo",
+      "livePreviewDesc": "Guarda la tua visual novel in tempo reale mentre la crei. Le modifiche appaiono all'istante!",
+      "assetsTitle": "Personaggi e risorse",
+      "assetsDesc": "Gestisci personaggi, sfondi, musica e immagini nei pannelli delle risorse.",
+      "commandPaletteTitle": "Tavolozza dei comandi",
+      "commandPaletteDesc": "Cerca i comandi per nome o per ciò che fanno. Un messaggio mostra dove il pulsante + aggiungerà il comando. Inizia con Dialogo, poi aggiungi una Scelta per diramare la conversazione.",
+      "gameSettingsTitle": "Impostazioni di gioco",
+      "gameSettingsDesc": "Impostazioni controlla risoluzione, valori predefiniti e schermate speciali di questo gioco. Le tue preferenze personali dell’editor restano su questo computer.",
+      "buildTitle": "Compila ed esporta",
+      "buildDesc": "Salva il progetto, poi clicca su Crea. Controlla i problemi elencati e apri ognuno per correggerlo. Prova sempre il gioco finito sul dispositivo per cui lo stai creando.",
+      "readyTitle": "Sei pronto!",
+      "readyDesc": "Queste sono le basi! Esplora l'editor, sperimenta liberamente e crea qualcosa di straordinario."
+    }
+  },
+  "helpPanel": {
+    "title": "Aiuto e riferimenti",
+    "searchPlaceholder": "Cerca comandi, scorciatoie, consigli...",
+    "recipes": "Ricette «Come faccio…?»",
+    "allGuides": "Tutte le guide",
+    "gettingStarted": "Per iniziare",
+    "eventsReference": "Riferimento comandi",
+    "eventsCount": "{{count}} comandi",
+    "keyboardShortcuts": "Scorciatoie da tastiera",
+    "tipsTricks": "Consigli e trucchi",
+    "parameters": "Parametri",
+    "example": "Esempio",
+    "noResults": "Nessun risultato trovato per \"{{query}}\"",
+    "noResultsHint": "Prova a cercare il nome di un comando, una categoria o una parola chiave.",
+    "footer": "Flourish Visual Novel Engine",
+    "categories": {
+      "Story": "Storia",
+      "Visual": "Visivo",
+      "Audio": "Audio",
+      "Logic": "Logica",
+      "Flow": "Flusso",
+      "Effects": "Effetti",
+      "Organization": "Organizzazione",
+      "More": "Altro"
+    },
+    "gs": {
+      "step1Title": "1. Crea un progetto",
+      "step1Desc": "Nell'Hub dei progetti, fai clic su «Crea Nuovo Progetto» oppure su «Apri Progetto» per continuare un progetto salvato (un file .flourish).",
+      "step2Title": "2. Aggiungi scene",
+      "step2Desc": "Usa la scheda Scene per creare le scene. Ogni scena contiene una sequenza di comandi che compongono la tua storia.",
+      "step3Title": "3. Aggiungi comandi",
+      "step3Desc": "In una scena, aggiungi comandi come Dialogo, Mostra Personaggio e Imposta Sfondo per raccontare la tua storia.",
+      "step4Title": "4. Aggiungi personaggi e risorse",
+      "step4Desc": "Usa la scheda Personaggi per creare personaggi con espressioni, e la scheda Risorse per importare sfondi, immagini e audio.",
+      "step5Title": "5. Prova e salva",
+      "step5Desc": "Fai clic su «Gioca» per provare il gioco. «Salva» salva il progetto come file .flourish, e «Crea» produce un gioco che i giocatori possono avviare."
+    },
+    "shortcuts": {
+      "undo": "Annulla l'ultima azione",
+      "redo": "Ripeti l'ultima azione",
+      "redoAlt": "Ripeti l'ultima azione (alternativa)",
+      "save": "Esporta / Salva progetto",
+      "delete": "Elimina il comando selezionato",
+      "copy": "Copia il comando selezionato",
+      "paste": "Incolla comando",
+      "play": "Riproduci / Anteprima scena",
+      "escape": "Chiudi pannello o annulla azione",
+      "duplicate": "Duplica il comando selezionato",
+      "commandPalette": "Cerca un comando e aggiungilo con Invio"
+    },
+    "tips": {
+      "itemsTitle": "Gli oggetti sono variabili numeriche",
+      "itemsTip": "Ogni oggetto è basato su una variabile numerica che porta il suo nome, così puoi verificarne il possesso in qualsiasi condizione e mostrarne la quantità con {ItemName}.",
+      "inventoryTitle": "Lascia le righe vuote per riempire automaticamente",
+      "inventoryTip": "Lasciare vuote le Righe di una griglia inventario riempie automaticamente il suo box con gli slot, così l'intero inventario è visibile. Ridimensiona l'elemento per aggiungere righe.",
+      "shopTitle": "Due griglie fanno un negozio",
+      "shopTip": "Una schermata negozio usa due griglie di oggetti: una collegata alla lista del negozio con un pulsante Compra, e una griglia dell'inventario del giocatore con un pulsante Vendi puntato su di essa.",
+      "hotkeysTitle": "Apri le schermate con un tasto",
+      "hotkeysTip": "Nell'inspector di una schermata, imposta una scorciatoia da tastiera per attivarla/disattivarla nel gioco (ottimo per gli inventari). Evita Spazio/Invio, H, Ctrl ed Esc, che sono riservati.",
+      "organizeTitle": "Organizza con le scene",
+      "organizeTip": "Suddividi la tua storia in scene logiche. Ogni scena dovrebbe rappresentare un luogo, una conversazione o un evento distinto. Questo rende più facile navigare e modificare il tuo progetto.",
+      "variablesTitle": "Usa le variabili per le ramificazioni",
+      "variablesTip": "Tieni traccia delle scelte del giocatore con le variabili (es. \"livelloAmicizia\", \"percorso\"). Usa le condizioni per creare percorsi ramificati basati su questi valori, per una storia più dinamica.",
+      "previewTitle": "Visualizza spesso l'anteprima",
+      "previewTip": "Usa spesso il pulsante Riproduci per testare le tue scene. Questo aiuta a individuare in anticipo errori nei dialoghi, transizioni mancanti e problemi di ritmo.",
+      "audioTitle": "Stratifica il tuo audio",
+      "audioTip": "Combina la musica di sottofondo con gli effetti sonori per scene immersive. Usa durate di dissolvenza in entrata/uscita per transizioni audio fluide tra le scene.",
+      "labelsTitle": "Usa le etichette per i cicli",
+      "labelsTip": "Per ripetere una parte di scena, metti un'Etichetta all'inizio e usa «Salta all'Etichetta» per tornare indietro — perfetto per ritentare un enigma o ripetere una conversazione.",
+      "stackingTitle": "Far accadere più cose insieme",
+      "stackingTip": "Trascina un comando su un altro per impilarli. I comandi impilati partono insieme — per esempio mostrare un personaggio, cambiare sfondo e avviare la musica nello stesso momento.",
+      "branchesTitle": "Rami per i percorsi della storia",
+      "branchesTip": "Un ramo esegue i comandi al suo interno solo quando le sue condizioni sono vere. Aggiungi «Altrimenti se» / «Altrimenti» per gli altri casi e dai un colore a ogni ramo per riconoscere i percorsi.",
+      "effectsTitle": "Effetti schermo per il pathos",
+      "effectsTip": "Combina Scuoti Schermo, Lampeggia Schermo e Colora Schermo con un effetto sonoro per grandi momenti drammatici come esplosioni o rivelazioni."
+    },
+    "commands": {
+      "GiveItem": {
+        "desc": "Dà al giocatore una quantità di un oggetto dell'inventario (imposta la quantità a 1 per gli oggetti Unici).",
+        "example": "Dopo una scena con un baule, Dai oggetto Chiave d'oro (quantità 1) così il giocatore può aprire la porta chiusa."
+      },
+      "UseItem": {
+        "desc": "Usa un oggetto: esegue il suo effetto Usa e, se l'oggetto è consumabile, ne diminuisce la quantità di uno.",
+        "example": "Usa oggetto su una Pozione di salute esegue il suo effetto (aumenta salute di 50) e rimuove una pozione dalla borsa."
+      },
+      "DestroyItem": {
+        "desc": "Rimuove dal giocatore una parte o tutto di un oggetto senza usarlo; la quantità non scende mai sotto zero.",
+        "example": "Quando il ponte brucia, Distruggi oggetto su Corda con 'tutto' attivo per togliere ogni corda al giocatore."
+      },
+      "RestockCollection": {
+        "desc": "Riempie di nuovo una lista di oggetti di un negozio o di un deposito riportandola ai livelli di stock, seguendo la regola di rifornimento di quella lista.",
+        "example": "Dopo 'Riposi per la notte', Rifornisci lista oggetti sull'Emporio così la merce torna entro mattina."
+      },
+      "BuyItem": {
+        "desc": "Acquista un oggetto da una lista di un negozio, spendendo la valuta di quella lista (non fa nulla se non te lo puoi permettere o è esaurito).",
+        "example": "In una scena d'intermezzo, Compra oggetto Spada dalla lista del Fabbro; l'Oro viene detratto automaticamente."
+      },
+      "SellItem": {
+        "desc": "Vende un oggetto posseduto dal giocatore a una lista di un negozio, pagando il suo prezzo moltiplicato per il tasso di vendita del negozio.",
+        "example": "Dopo una missione, Vendi oggetto Vecchio anello alla lista del Mercante per rimuoverlo e incassare monete."
+      },
+      "Dialogue": {
+        "desc": "Mostra il dialogo di un personaggio con nome del parlante e ritratto opzionali.",
+        "example": "Mostra Sakura che dice \"Ciao!\" sul lato sinistro dello schermo."
+      },
+      "Choice": {
+        "desc": "Presenta al giocatore più opzioni che influenzano il percorso della storia.",
+        "example": "Chiedi al giocatore \"Dove vai?\" con le opzioni \"Parco\", \"Biblioteca\", \"Casa\"."
+      },
+      "BranchStart": {
+        "desc": "Esegue i comandi al suo interno solo quando le condizioni sono vere. Aggiungi «Altrimenti se» / «Altrimenti» per gli altri casi.",
+        "example": "Se Fiducia è 5 o più, mostra la risposta amichevole; Altrimenti, quella fredda."
+      },
+      "BranchEnd": {
+        "desc": "Termina una sezione di ramo aperta in precedenza.",
+        "example": "Chiudi il blocco del ramo \"Percorso Sakura\"."
+      },
+      "ShowCharacter": {
+        "desc": "Mostra lo sprite di un personaggio sullo schermo con posizione ed espressione.",
+        "example": "Mostra Kai al centro con espressione felice, in dissolvenza in entrata in 0,5 secondi."
+      },
+      "HideCharacter": {
+        "desc": "Rimuove un personaggio dallo schermo con una transizione.",
+        "example": "Nascondi Sakura con una dissolvenza in uscita in 1 secondo."
+      },
+      "SetBackground": {
+        "desc": "Cambia l'immagine di sfondo della scena.",
+        "example": "Imposta lo sfondo su \"corridoio_scuola\" con dissolvenza incrociata in 1 secondo."
+      },
+      "ShowText": {
+        "desc": "Mostra un overlay di testo sullo schermo in una posizione specifica con uno stile.",
+        "example": "Mostra \"Capitolo 1\" centrato sullo schermo in grande testo bianco, in dissolvenza in entrata."
+      },
+      "HideText": {
+        "desc": "Rimuove dallo schermo un overlay di testo mostrato in precedenza.",
+        "example": "Nascondi il testo del titolo del capitolo con una dissolvenza in uscita."
+      },
+      "ShowImage": {
+        "desc": "Mostra un overlay di immagine sullo schermo con posizione, dimensione e rotazione.",
+        "example": "Mostra l'immagine di una lettera centrata sullo schermo al 50% delle dimensioni, in dissolvenza in entrata."
+      },
+      "HideImage": {
+        "desc": "Rimuove dallo schermo un overlay di immagine mostrato in precedenza.",
+        "example": "Nascondi l'immagine della lettera con una transizione in dissolvenza in uscita."
+      },
+      "ShowButton": {
+        "desc": "Mostra un pulsante interattivo sullo schermo con uno stile e azioni al clic.",
+        "example": "Mostra un pulsante \"Continua\" in basso al centro che salta alla scena successiva quando viene cliccato."
+      },
+      "HideButton": {
+        "desc": "Rimuove dallo schermo un pulsante mostrato in precedenza.",
+        "example": "Nascondi il pulsante \"Continua\" con una dissolvenza in uscita."
+      },
+      "ShowdraggableImageElement": {
+        "desc": "Mostra un'immagine con regioni hot-spot cliccabili che attivano azioni (salto, imposta variabile).",
+        "example": "Mostra l'immagine di una mappa del mondo con regioni cliccabili delle città che saltano a scene diverse quando vengono cliccate."
+      },
+      "HidedraggableImageElement": {
+        "desc": "Rimuove dallo schermo una mappa immagine mostrata in precedenza.",
+        "example": "Nascondi la mappa del mondo con una transizione in dissolvenza in uscita."
+      },
+      "PlayMusic": {
+        "desc": "Avvia la riproduzione della musica di sottofondo. In loop per impostazione predefinita.",
+        "example": "Riproduci \"tema_romantico.mp3\" all'80% di volume con dissolvenza in entrata di 2s."
+      },
+      "StopMusic": {
+        "desc": "Ferma la musica di sottofondo attualmente in riproduzione.",
+        "example": "Ferma la musica con una dissolvenza in uscita di 1 secondo."
+      },
+      "ChangeMusic": {
+        "desc": "Accelera, rallenta o inverti la canzone in riproduzione, da dove si trova, e torna normale.",
+        "example": "Il tempo torna indietro: la musica va al contrario, poi di nuovo in avanti."
+      },
+      "PlaySoundEffect": {
+        "desc": "Riproduce un effetto sonoro una tantum.",
+        "example": "Riproduci il suono bussa_alla_porta a volume pieno."
+      },
+      "StopSoundEffect": {
+        "desc": "Ferma tutti gli effetti sonori attualmente in riproduzione.",
+        "example": "Ferma immediatamente tutti gli effetti sonori."
+      },
+      "PlayMovie": {
+        "desc": "Riproduce un file video. In modalità a schermo intero, viene mostrato su uno sfondo nero (scene d'intermezzo). In modalità overlay, viene riprodotto in trasparenza sopra la scena (effetti come petali che cadono, pioggia).",
+        "example": "Riproduci petali che cadono come overlay trasparente in loop mentre il dialogo continua sotto."
+      },
+      "StopMovie": {
+        "desc": "Ferma tutti gli overlay video attualmente in riproduzione.",
+        "example": "Ferma l'overlay dei petali che cadono quando la scena cambia."
+      },
+      "SetVariable": {
+        "desc": "Imposta una variabile di gioco a un valore, un numero casuale o un tiro di dadi (come 2d6). Usata per tenere traccia di scelte e statistiche.",
+        "example": "Imposta \"punteggioGiocatore\" a 10, oppure aggiungi 5 a \"livelloAmicizia\"."
+      },
+      "TextInput": {
+        "desc": "Chiede al giocatore di scrivere una risposta, come il suo nome, e la salva in una variabile. La casella parte con la tua risposta predefinita e non può restare vuota.",
+        "example": "Chiedi \"Come ti chiami?\" e memorizza la risposta in \"nomeGiocatore\"."
+      },
+      "Jump": {
+        "desc": "Salta immediatamente a un'altra scena.",
+        "example": "Salta alla scena \"inizio_capitolo2\"."
+      },
+      "Label": {
+        "desc": "Definisce un punto etichetta con un nome all'interno di una scena, a cui è possibile saltare.",
+        "example": "Crea un'etichetta chiamata \"inizio_ciclo\" per segnare un punto di ritorno."
+      },
+      "JumpToLabel": {
+        "desc": "Salta a un’etichetta con un nome in questa scena o in un’altra, per andare dritto a un momento della storia.",
+        "example": "Salta indietro all'etichetta \"inizio_ciclo\" per ripetere una sezione."
+      },
+      "Wait": {
+        "desc": "Mette in pausa per una durata specificata prima di continuare.",
+        "example": "Attendi 2 secondi prima di mostrare il dialogo successivo, oppure attendi il clic del giocatore."
+      },
+      "ShowScreen": {
+        "desc": "Mostra una schermata UI personalizzata (menu, inventari, ecc.).",
+        "example": "Mostra l'overlay UI \"schermata_inventario\"."
+      },
+      "ShakeScreen": {
+        "desc": "Applica un effetto di scuotimento dello schermo per un impatto drammatico.",
+        "example": "Scuoti lo schermo per 0,5 secondi a intensità media durante un'esplosione."
+      },
+      "TintScreen": {
+        "desc": "Applica un overlay di tinta colorata all'intero schermo.",
+        "example": "Tingi lo schermo di rosso in 1 secondo per indicare pericolo."
+      },
+      "FlashScreen": {
+        "desc": "Fa lampeggiare lo schermo con un colore brillante per un breve istante.",
+        "example": "Fai lampeggiare lo schermo di bianco per 0,3 secondi per un effetto fulmine."
+      },
+      "PanZoomScreen": {
+        "desc": "Sposta e ingrandisce la camera per mettere a fuoco un'area specifica.",
+        "example": "Ingrandisci 2x sul lato sinistro dello schermo in 1 secondo."
+      },
+      "ResetScreenEffects": {
+        "desc": "Reimposta tutti gli effetti schermo attivi (tinta, zoom, ecc.) riportandoli alla normalità.",
+        "example": "Reimposta tutti gli effetti schermo in modo fluido in 0,5 secondi."
+      },
+      "SetScreenOverlayEffect": {
+        "desc": "Applica un effetto overlay persistente come pioggia, neve o particelle.",
+        "example": "Aggiungi un delicato effetto di nevicata al 50% di intensità."
+      },
+      "Group": {
+        "desc": "Raggruppa i comandi per tenere ordinato l'elenco. I gruppi non cambiano ciò che accade nel gioco.",
+        "example": "Raggruppa i comandi di «entrare in classe» (sfondo, personaggi, musica)."
+      },
+      "SetCharacterLayer": {
+        "desc": "Cambia una parte di un personaggio, come abbigliamento o capelli. Scegli il personaggio, strato e opere d'arte.",
+        "example": "Usa lo stesso personaggio con un vestito diverso."
+      },
+      "SetCharacterPose": {
+        "desc": "Passare un carattere ad una delle pose create in caratteri.",
+        "example": "Cambiare un personaggio in piedi alla loro posizione seduta."
+      },
+      "PlayCharacterAnimation": {
+        "desc": "Gioca una animazione fatta nello studio di animazione del personaggio.",
+        "example": "Fai l'onda di personaggio parlante."
+      },
+      "CharacterMovement": {
+        "desc": "Ferma un personaggio che vaga o si muove con i tasti, o lascialo muovere di nuovo.",
+        "example": "Fai fermare un animaletto mentre gli dai da mangiare."
+      },
+      "ChangeMovementSpeed": {
+        "desc": "Fa muovere un personaggio più veloce o più lento, in qualunque modo si muova, per un po' o finché non cambia.",
+        "example": "Un potenziamento rende l'eroina due volte più veloce per 10 secondi."
+      },
+      "ChangeAnimationSpeed": {
+        "desc": "Fa andare tutte le animazioni di un personaggio più veloci o più lente, per un po' o finché non cambia.",
+        "example": "Un cucciolo assonnato sbatte le palpebre e respira a metà velocità."
+      },
+      "PickUp": {
+        "desc": "Un personaggio raccoglie un altro personaggio, un’immagine o un video e lo porta ovunque vada.",
+        "example": "Un cane raccoglie una palla e scappa via con essa."
+      },
+      "PutDown": {
+        "desc": "Posa ciò che un personaggio sta portando, proprio dove si trova.",
+        "example": "Il cane lascia la palla ai tuoi piedi."
+      },
+      "BranchElseIf": {
+        "desc": "Provare un'altra condizione quando le parti precedenti di questo ramo non è stato eseguito.",
+        "example": "Se l'amicizia non era alta, controllare se è media."
+      },
+      "BranchElse": {
+        "desc": "Eseguire questa parte quando nessuna delle condizioni precedenti in questo ramo corrisponde.",
+        "example": "Mostra la risposta rimanente quando gli altri percorsi non si applicano."
+      },
+      "AutoSave": {
+        "desc": "Salva la partita qui senza menu. Di norma usa lo slot 0, quello caricato dal pulsante Continua della schermata del titolo. Scegli lo slot 1 o superiore solo se vuoi sovrascrivere il salvataggio del giocatore in quello slot.",
+        "example": "Aggiungere un punto di controllo dopo la fine di un capitolo, quindi provare Continua dalla schermata del titolo."
+      },
+      "HideScreen": {
+        "desc": "Chiudere una schermata creata usando la transizione selezionata.",
+        "example": "Chiudere l'inventario prima di continuare una conversazione."
+      },
+      "ShowItem": {
+        "desc": "Posizionare un elemento di inventario nella scena. Configurare il suo aspetto e l'interazione.",
+        "example": "Lasciate che il giocatore clicchi su una chiave per raccoglierla."
+      },
+      "RunScript": {
+        "desc": "Esegue uno script creato nell'Editor di script. La maggior parte delle storie non ne ha bisogno: i comandi visivi coprono le funzioni abituali.",
+        "example": "Per un plugin personalizzato o una funzione script, scegli il suo script e gli input."
+      },
+      "SpawnParticles": {
+        "desc": "Creare un effetto particella in una posizione scelta. Aspetto, movimento e durata sono modificabili.",
+        "example": "Crea neve alla deriva dietro un personaggio."
+      },
+      "StopParticles": {
+        "desc": "Interrompe un effetto particella esistente. Scegliere l'effetto per fermare.",
+        "example": "Metti fine alla neve quando la storia si muove al chiuso."
+      },
+      "CallCommonEvent": {
+        "desc": "Esegue una serie riutilizzabile di comandi dagli Eventi Comuni. Scegli l'evento comune e compila i suoi input; quelli lasciati vuoti usano il valore predefinito.",
+        "example": "Chiama un evento comune «Saluto» passandogli un nome diverso ogni volta che lo usi."
+      },
+      "ShowHotSpot": {
+        "desc": "Posizionare una regione interattiva nella scena. Impostare le sue azioni e le condizioni che consentono l'interazione.",
+        "example": "Lasciate che il giocatore clicchi una porta o lanci una chiave corrispondente su di essa."
+      },
+      "HideHotSpot": {
+        "desc": "Rimuovere una regione interattiva precedentemente mostrata.",
+        "example": "Disabilita un'uscita dopo che il giocatore ha lasciato la stanza."
+      },
+      "TweenElement": {
+        "desc": "Anima un elemento scenico dal suo aspetto attuale verso i valori che scegli.",
+        "example": "Spostare un'immagine e sbiadirla su un secondo."
+      },
+      "MoveCharacter": {
+        "desc": "Spostare un carattere visualizzato verso una nuova posizione, con variazioni opzionali di scala, rotazione e opacità.",
+        "example": "Fai avvicinare un personaggio durante una conversazione."
+      },
+      "Lightning": {
+        "desc": "Crea un lampo con tempi configurabili e un tuono facoltativo.",
+        "example": "Flash la scena durante una tempesta."
+      },
+      "Flashlight": {
+        "desc": "Oscurate la scena intorno ad una luce che segue il puntatore.",
+        "example": "Lasciate che il giocatore cerchi in una stanza oscura."
+      },
+      "Spotlight": {
+        "desc": "Aggiungi un raggio di luce focalizzato alla scena.",
+        "example": "Evidenziare un personaggio su un palcoscenico."
+      },
+      "Fireworks": {
+        "desc": "Mostra un fuoco artificiale scoppiato con il suono opzionale.",
+        "example": "Festeggia una storia che finisce con diversi scoppi."
+      },
+      "PlaceLights": {
+        "desc": "Posizionare piccole luci decorative nella scena.",
+        "example": "Aggiungi la luce delle candele o stelle scintillanti."
+      },
+      "ClearLights": {
+        "desc": "Rimuovere le luci decorative posizionate da Place Lights.",
+        "example": "Sgombrare le luci prima della scena successiva."
+      },
+      "ShowPhone": {
+        "desc": "Aprire il telefono progettato sotto gli schermi UI / UI, In-Game UI.",
+        "example": "Aprire il telefono prima di mostrare una conversazione."
+      },
+      "HidePhone": {
+        "desc": "Chiudi la copertura telefonica.",
+        "example": "Torna sulla scena dopo la conversazione."
+      },
+      "ShowPhoneText": {
+        "desc": "Aggiungere un messaggio telefonico, opzionalmente con le scelte di risposta. Ogni risposta può avere condizioni e azioni.",
+        "example": "Offrire una risposta solo quando il giocatore ha imparato un segreto."
+      },
+      "HidePhoneText": {
+        "desc": "Cancella il display della chat del telefono corrente. Questo è diverso dalla chiusura del telefono.",
+        "example": "Cancellare la chat prima di presentare una conversazione diversa."
+      },
+      "PhoneIncomingText": {
+        "desc": "Consegna un messaggio in arrivo con una notifica o apri il telefono. Configura le risposte, gli allegati e il suono di consegna.",
+        "example": "Ricevere un testo mentre il lettore esplora una scena."
+      },
+      "PhoneIncomingCall": {
+        "desc": "Presentare una chiamata in arrivo con accettare e rifiutare il behavior.",
+        "example": "Lasciate che il giocatore scelga se rispondere."
+      },
+      "StartPhoneCall": {
+        "desc": "Avviare una chiamata in uscita script. Configurare la trascrizione e la voce.",
+        "example": "Lasciate che il giocatore chiami un contatto dalla storia."
+      },
+      "ShowMap": {
+        "desc": "Aprire una mappa di viaggio realizzata in Sistemi. La posizione selezionata può eseguire azioni o viaggiare su una scena.",
+        "example": "Lasciate che il giocatore scelga la sua prossima destinazione."
+      },
+      "PhoneNotify": {
+        "desc": "Mostra una notifica telefonica con il contenuto scelto e il behavior.",
+        "example": "Notifica al giocatore che qualcosa di nuovo è disponibile."
+      },
+      "StartTimer": {
+        "desc": "Avvia un conto alla rovescia o un stopwatch collegato a un valore numerico. Configura le azioni di completamento.",
+        "example": "Conta alla rovescia prima di chiudere una sfida cronometrata."
+      },
+      "StopTimer": {
+        "desc": "Ferma un timer con il suo nome.",
+        "example": "Fermare il timer di sfida quando il giocatore finisce."
+      },
+      "SetTimeOfDay": {
+        "desc": "Impostare o anticipare l'orologio di gioco utilizzato per le impostazioni di giorno e notte.",
+        "example": "Spostare la storia da pomeriggio a sera."
+      },
+      "ShowMiniGame": {
+        "desc": "Aprire un gioco realizzato in Mini Giochi. La sua vittoria, saltare e fallire azioni decidere cosa accade all'uscita.",
+        "example": "Mostra un gioco di scasso; se il giocatore vince, le azioni di vittoria attivano «Caveau aperto»."
+      },
+      "ColorGrade": {
+        "desc": "Cambia l'umore di colore del carattere, dello sfondo o della scena selezionati.",
+        "example": "Dai colori più caldi a una scena di ricordo."
+      },
+      "CreditRoll": {
+        "desc": "Scorrere i crediti attraverso il quadro di gioco. Scegliere il contenuto, l'aspetto, tempismo e saltare il behavior.",
+        "example": "Elenca il cast e i crediti musicali alla fine della storia."
+      },
+      "RemoveFlashlight": {
+        "desc": "Rimuove la torcia, la sua oscurità e il suo tasto di attivazione.",
+        "example": "Accendi le luci di una stanza senza cambiare scena."
+      },
+      "PhoneGroupEvent": {
+        "desc": "Aggiunge una riga grigia a una chat di gruppo del telefono: qualcuno entra, esce o rinomina il gruppo, oppure una nota.",
+        "example": "Kit aggiunge Rae alla chat di gruppo."
+      },
+      "UnlockAchievement": {
+        "desc": "Sblocca uno dei tuoi obiettivi (Impostazioni → Obiettivi). Nelle build per Steam, lo sblocca anche Steam.",
+        "example": "Sblocca “Migliori amici” quando il giocatore finisce una route."
+      }
+    },
+    "featureGuides": "Guide alle funzioni",
+    "allFeatureGuides": "Tutte le guide",
+    "guides": {
+      "fast-writing": "Scrivere scene in fretta",
+      "script-import": "Importare uno script",
+      "script-export": "Esportare lo script",
+      "find-and-replace": "Trova e sostituisci",
+      "word-count": "Conteggio parole",
+      "notes": "Note sui comandi",
+      "test-play-tools": "Strumenti di prova",
+      "version-history": "Cronologia versioni",
+      "movement-per-pose": "Movimento per posa",
+      "smaller-builds": "Rendere il gioco più leggero"
+    }
+  },
+  "assetSelector": {
+    "none": "Nessuno",
+    "backgrounds": "Sfondi",
+    "images": "Immagini",
+    "videos": "Video"
+  },
+  "managerWindow": {
+    "loading": "Caricamento del progetto...",
+    "initializing": "Inizializzazione della finestra del manager",
+    "closeWindow": "Chiudi finestra",
+    "uiManagerFailed": "Caricamento dell'UI Manager non riuscito. Controlla la console."
+  },
+  "themeSelector": {
+    "changeTheme": "Cambia il tema dell'editor",
+    "theme": "Tema",
+    "editorTheme": "Tema dell'editor",
+    "seasonal": "Stagionali",
+    "decorations": "Decorazioni stagionali"
+  },
+  "uiScreenTheme": {
+    "applyTheme": "Applica tema",
+    "applyToThisTitle": "Applica il tema a questa schermata",
+    "applyToAllTitle": "Applica il tema a tutte le schermate UI",
+    "applyToThis": "Applica a questa schermata",
+    "applyToAll": "Applica a tutte le schermate UI",
+    "swatchBackground": "Sfondo",
+    "swatchButton": "Pulsante",
+    "swatchAccent": "Accento",
+    "undoLabel": "Applica tema: {{name}}",
+    "confirmTitle": "Applicare {{name}} a tutte le schermate?",
+    "confirmApply": "Applica tema",
+    "confirmBody": "Cambia i colori di tutte le schermate, anche quelle che hai personalizzato. Puoi annullarlo in un solo passaggio."
+  },
+  "varProps": {
+    "propertiesTitle": "Proprietà",
+    "notFound": "Variabile non trovata.",
+    "variableTitle": "Variabile: {{name}}",
+    "name": "Nome",
+    "type": "Tipo",
+    "typeString": "Stringa",
+    "typeNumber": "Numero",
+    "typeBoolean": "Booleano",
+    "defaultValue": "Valore predefinito",
+    "valTrue": "Sì",
+    "valFalse": "No",
+    "typeLabel": "Tipo:",
+    "currentValue": "Valore attuale:",
+    "helpText": "Il valore predefinito viene usato quando il gioco inizia. Puoi cambiare il valore della variabile durante il gioco usando i comandi Imposta variabile.",
+    "clampRange": "Intervallo di limitazione (min / max)",
+    "noMin": "nessun min",
+    "noMax": "nessun max",
+    "clampHint": "Opzionale. Quando impostato, questo numero non può mai scendere sotto il min o salire sopra il max, con nessun Imposta variabile, scelta o script. Lascia vuoto per nessun limite.",
+    "deleteVariable": "Elimina variabile",
+    "confirmDelete": "Eliminare la variabile \"{{name}}\"? Questo interromperà tutti i comandi che vi fanno riferimento."
+  },
+  "searchableSelect": {
+    "placeholder": "Seleziona...",
+    "emptyMessage": "Nessuna opzione disponibile",
+    "search": "Digita per cercare...",
+    "noMatches": "Nessuna corrispondenza trovata"
+  },
+  "transitionPreview": {
+    "old": "Vecchio",
+    "new": "Nuovo",
+    "clickToReplay": "Clicca per riprodurre di nuovo",
+    "fade": "Dissolvenza attraverso il nero",
+    "dissolve": "Dissolvenza incrociata fluida",
+    "slide": "Scorre dentro da destra",
+    "irisIn": "Rivelazione circolare dal centro",
+    "wipeRight": "Cancellazione da sinistra a destra",
+    "crossFade": "Fonde tra le immagini",
+    "instant": "Cambio istantaneo, senza animazione"
+  },
+  "fontEditor": {
+    "fontFamily": "Famiglia di caratteri",
+    "size": "Dimensione (px)",
+    "color": "Colore",
+    "weight": "Spessore",
+    "weightNormal": "Normale",
+    "weightBold": "Grassetto",
+    "italic": "Corsivo",
+    "alignment": "Allineamento",
+    "alignLeft": "← Sinistra",
+    "alignCenter": "↔ Centro",
+    "alignRight": "Destra →",
+    "letterSpacing": "Spaziatura tra lettere (px)",
+    "sampleText": "Testo di esempio con le impostazioni del carattere attuali",
+    "textShadow": "Ombra del testo",
+    "enableShadow": "Abilita ombra",
+    "xOffset": "Offset X",
+    "yOffset": "Offset Y",
+    "blur": "Sfocatura",
+    "shadowColor": "Colore dell'ombra",
+    "textGradient": "Gradiente del testo",
+    "enableGradient": "Abilita gradiente",
+    "type": "Tipo",
+    "typeLinear": "Lineare",
+    "typeRadial": "Radiale",
+    "angle": "Angolo (°)",
+    "color1": "Colore 1",
+    "color2": "Colore 2",
+    "textBorder": "Bordo del testo",
+    "enableBorder": "Abilita bordo",
+    "width": "Larghezza (px)",
+    "borderColor": "Colore del bordo"
+  },
+  "emoji": {
+    "pick": "Scegli un'emoji",
+    "search": "Cerca — “arrabbiato”, “chiave”, “soldi”…",
+    "none": "Nessuna",
+    "noMatch": "Nessun risultato. Puoi incollare la tua qui sotto.",
+    "custom": "…oppure digita / incolla una qualsiasi emoji",
+    "group": {
+      "feelings": "Emozioni",
+      "love": "Amore e legami",
+      "status": "Stato e statistiche",
+      "things": "Oggetti",
+      "world": "Mondo",
+      "marks": "Simboli"
+    }
+  },
+  "f06": {
+    "media": {
+      "stillOnly": "Questo controllo mostra immagini, quindi il video selezionato non può essere riprodotto qui. Scegliere un'immagine, oppure utilizzare un elemento immagine schermo o Mostrare il comando Immagine per il video. La selezione esistente viene mantenuta fino a quando non la si modifica."
+    }
+  },
+  "f10": {
+    "switchTab": "Apri {{tab}} in questa finestra",
+    "propertyGroups": "Gruppi di proprietà",
+    "translationTest": "Prova di riproduzione di traduzione",
+    "backReview": "Torna alla revisione della traduzione",
+    "translationTestHelp": "Verifica {{language}} con valori iniziali in un profilo di un giocatore separato. Le traduzioni mancanti usano il testo sorgente.",
+    "openWindow": "Apri o focalizza la finestra {{tab}}"
+  }
+}

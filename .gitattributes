@@ -1,0 +1,4 @@
+# Keep every file exactly as it is, line endings included. Flourish checks its built-in
+# files by fingerprint: with changed line endings a copy made from git reports them as
+# damaged and can't build games.
+* -text

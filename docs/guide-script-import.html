@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Import a Script — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Import a Script</span>
+  </div>
+  <nav>
+    <a href="#open-the-import-window">Open the import window</a>
+    <a href="#a-complete-example">A complete example</a>
+    <a href="#how-to-write-each-part">How to write each part</a>
+    <a href="#check-what-it-makes">Check what it makes</a>
+    <a href="#what-importing-does">What importing does</a>
+    <a href="#after-importing">After importing</a>
+    <a href="#word-documents">Word documents</a>
+    <a href="#export-and-import-again">Export and import again</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Import a Script</h1>
+  <p class="subtitle">Already wrote your story in Word, Google Docs, a notes app or a writing tool? Flourish can turn that script into scenes for you: lines of dialogue, narration, choices, backgrounds, characters appearing and leaving, music, sounds and variables.</p>
+  <p>You see everything the script will make before anything is added, and one Undo takes the whole import back.</p>
+  <h2 id="open-the-import-window">Open the import window</h2>
+  <ol>
+  <li>Open the <strong>Scenes</strong> tab.</li>
+  <li>In the Scenes panel, click <strong>Script ▾</strong>, then <strong>Import a script…</strong>.</li>
+  <li>The <strong>Import a script</strong> window opens.</li>
+</ol>
+  <p>Then either:</p>
+  <ul>
+  <li><strong>paste</strong> your script into the big box, or</li>
+  <li>click <strong>Open a file…</strong> and pick a <code>.txt</code>, <code>.md</code> (Markdown) or <code>.docx</code> (Word) file. Google Docs: use <strong>File → Download → Microsoft Word (.docx)</strong> first.</li>
+</ul>
+  <p>The window has a short <strong>How to write it</strong> reminder, and the right side shows what your script makes as you type or paste.</p>
+  <h2 id="a-complete-example">A complete example</h2>
+  <p>Paste this into the window to see how it works:</p>
+  <pre><code># The cafe
+[background Cafe]
+[music Rainy day]
+[show June smile]
+June: You came!
+You sit down across from her.
+&gt; Order coffee
+    June: Good choice.
+    [set Courage +1]
+&gt; Order tea
+    June: Fancy.
+    -&gt; The walk home
+[hide June]
+
+# The walk home
+[background Street at night]
+June: Thanks for tonight.</code></pre>
+  <p>This makes two scenes, <strong>The cafe</strong> and <strong>The walk home</strong>. The cafe has a background, music, June appearing with her smile, two lines, a choice with two answers, and June leaving. Picking tea jumps straight to The walk home.</p>
+  <h2 id="how-to-write-each-part">How to write each part</h2>
+  <h3>Scenes</h3>
+  <p>A line that starts with <code>#</code> starts a new scene, named by the rest of the line: <code># The cafe</code>. Everything until the next <code>#</code> belongs to that scene.</p>
+  <p>Lines before the first <code>#</code> go into a scene called <strong>Imported scene</strong>.</p>
+  <h3>Dialogue and narration</h3>
+  <ul>
+  <li><code>June: You came!</code> is a line spoken by June.</li>
+  <li>Any other line is narration: <code>You sit down across from her.</code></li>
+</ul>
+  <p>Names work the same way as in <strong><a href="guide-fast-writing.html">Write Scenes Quickly</a></strong>: an existing character's name (any capitals), the word Narrator, up to three capitalised words (<code>Old Man</code>, <code>KIT</code>), or a short name in a language without capitals. A sentence such as <code>Then he said: go away</code> stays narration.</p>
+  <p>Scripts copied from a word processor are tidied for you:</p>
+  <ul>
+  <li><strong>bold</strong> or <em>italic</em> names work: <code>**June:** You came!</code>;</li>
+  <li>directions in brackets before the colon are dropped: <code>June (smiling): You came!</code> becomes a line by June. If you have a character called <em>June (child)</em>, <code>June (child): Hi!</code> is said by that one;</li>
+  <li>quote marks around a whole line are removed: <code>June: "You came!"</code> says <em>You came!</em>. With other quote marks inside, all of them stay.</li>
+</ul>
+  <p>The stars around <strong>bold</strong> words come off, in what's said and in narration: <code>June: I **really** mean it.</code> becomes <em>I really mean it.</em> Single stars stay, so <code>*sighs*</code> is still there. Everything else after the colon stays exactly as you wrote it.</p>
+  <p><code>???: Who are you?</code> makes a character called <em>???</em>. A name of only numbers isn't one, so <code>12:30. The phone rings.</code> is narration.</p>
+  <p><code>Player’s Character: Hi!</code> is a line of the character the player made, if your project has one. Without one, a new character with that name is made, and the preview lists it.</p>
+  <p>For a line break inside a line, write <code>[br]</code>.</p>
+  <h3>Stage directions (cues)</h3>
+  <p>Put a stage direction on its own line, in square brackets:</p>
+  <table>
+<thead><tr><th>Write</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>[background Cafe]</code></td><td>Changes the background to the one called Cafe. <code>[bg …]</code> and <code>[backdrop …]</code> work too.</td></tr>
+<tr><td><code>[show June]</code></td><td>Shows June with her first expression. <code>[enter June]</code> works too.</td></tr>
+<tr><td><code>[show June smile]</code></td><td>Shows June with the expression called smile.</td></tr>
+<tr><td><code>[hide June]</code></td><td>Hides June. <code>[exit June]</code> works too.</td></tr>
+<tr><td><code>[music Rainy day]</code></td><td>Plays the music called Rainy day, on a loop. <code>[song …]</code> works too.</td></tr>
+<tr><td><code>[music stop]</code></td><td>Stops the music. <code>[stop music]</code>, <code>[music off]</code> and <code>[music none]</code> work too.</td></tr>
+<tr><td><code>[sound Door]</code></td><td>Plays the sound called Door. <code>[sfx …]</code> works too.</td></tr>
+<tr><td><code>[wait 1.5]</code></td><td>Waits 1.5 seconds before going on. <code>[pause 1.5]</code> works too.</td></tr>
+<tr><td><code>[wait click]</code></td><td>Waits until the player clicks.</td></tr>
+<tr><td><code>[wait 3 or click]</code></td><td>Waits 3 seconds, or less if the player clicks.</td></tr>
+<tr><td><code>[set Courage +1]</code></td><td>Adds 1 to the variable Courage.</td></tr>
+<tr><td><code>[set Courage -1]</code></td><td>Takes 1 away from Courage.</td></tr>
+<tr><td><code>[set Courage = 5]</code></td><td>Sets Courage to 5.</td></tr>
+</tbody>
+</table>
+  <p>More about some of them:</p>
+  <ul>
+  <li><strong>Names with spaces:</strong> <code>[show Old Man happy]</code> finds the character "Old Man" and the expression "happy". Flourish tries the longest name it knows first: your characters, and everyone who speaks in the script. For somebody new who doesn't speak, the first word is the name.</li>
+  <li><strong>Where characters stand:</strong> in each scene, one character stands in the middle; two stand left and right; three stand left, middle and right, in the order they first appear.</li>
+  <li><strong>Backgrounds, characters and music fade</strong> in and out (half a second for pictures, one second for music).</li>
+  <li><strong>Waits</strong> use seconds, between 0.1 and 600. <code>[wait]</code> on its own waits one second.</li>
+  <li><strong>Variables</strong> can hold numbers (<code>[set Gold = 50]</code>), yes or no (<code>[set MetJune = true]</code>) or words (<code>[set Route = "June"]</code>). A new variable takes its type from the first value it's given. If a new variable has a dash in its name, put a space before the sign: <code>[set Self-esteem +1]</code>.</li>
+  <li>Names are matched without caring about capitals. A sound called <code>Door.ogg</code> in your project matches <code>[sound Door]</code>.</li>
+</ul>
+  <h3>Choices</h3>
+  <p>A line that starts with <code>&gt;</code> is one answer of a choice. Put the lines for that answer under it, <strong>indented</strong> with spaces or a tab:</p>
+  <pre><code>June: Coffee or tea?
+&gt; Coffee
+    June: Good choice.
+    [set Courage +1]
+&gt; Tea
+    June: Fancy.
+Either way, the drinks arrive.</code></pre>
+  <p>Answers next to each other make one choice. The first line that isn't indented (here, <em>Either way, the drinks arrive.</em>) comes after the choice, whichever answer was picked.</p>
+  <p>You can put anything under an answer: lines, stage directions, jumps, even another choice (indent it further).</p>
+  <p>Two choices right after each other? Put <code>[next choice]</code> on a line between them.</p>
+  <p>An answer that should only show sometimes gets its condition at the end: <code>&gt; Open the door [if Has key is yes]</code>.</p>
+  <h3>Lines that only play sometimes</h3>
+  <pre><code>[if Courage is at least 5]
+June: You did it!
+[otherwise if Courage is at least 2]
+June: Nice try.
+[otherwise]
+June: Maybe tomorrow.
+[end if]</code></pre>
+  <p>This makes a <strong>Branch</strong> with the same three parts. You only need the parts you want, but always end with <code>[end if]</code>. (If you indent the lines under each part, <code>[end if]</code> can be left out.)</p>
+  <p>Write a condition as the variable's name, then one of these, then the value:</p>
+  <ul>
+  <li>for numbers: <code>is</code>, <code>is not</code>, <code>is more than</code>, <code>is less than</code>, <code>is at least</code>, <code>is at most</code> (or <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>);</li>
+  <li>for yes or no: <code>is yes</code>, <code>is no</code>;</li>
+  <li>for words: <code>is</code>, <code>is not</code>, <code>contains</code>, <code>starts with</code>. Words with <em>and</em> or <em>or</em> in them need quote marks: <code>[if Place is "bar and grill"]</code>.</li>
+</ul>
+  <p>Join several with <code>and</code> or <code>or</code>: <code>[if Courage is at least 5 and Has key is yes]</code>. The variable has to be in your project, or in a <code>[set …]</code> somewhere in the script.</p>
+  <h3>Jumping to another scene</h3>
+  <p><code>-&gt; Scene name</code> jumps to that scene. <code>→</code> and <code>=&gt;</code> work too. The scene can be one from the same script (even one further down) or one already in your project.</p>
+  <p>When <strong>every</strong> answer of a choice is only a jump, each answer jumps straight to its scene:</p>
+  <pre><code>&gt; Go home
+    -&gt; The walk home
+&gt; Stay
+    -&gt; Closing time</code></pre>
+  <h2 id="check-what-it-makes">Check what it makes</h2>
+  <p>As soon as you paste or open a script, the right side of the window shows what it makes:</p>
+  <ul>
+  <li><strong>Scenes: 2 · lines: 5 · choices: 1</strong> and the scenes' names.</li>
+  <li><strong>New characters (no art yet):</strong> names in the script that aren't characters yet.</li>
+  <li><strong>New faces (no art yet):</strong> expressions in <code>[show …]</code> that the character doesn't have yet.</li>
+  <li><strong>New backgrounds (a stand-in picture for now):</strong> backgrounds your project doesn't have yet. Each gets a plain picture showing its name and "needs a picture", so you can play the scene right away.</li>
+  <li><strong>New music and sounds (add their files later):</strong> sounds your project doesn't have yet.</li>
+  <li><strong>New variables:</strong> variables from <code>[set …]</code> that don't exist yet.</li>
+  <li><strong>Lines it couldn't use, left out:</strong> each with its line number and why:
+  <ul>
+  <li><em>no scene with that name</em>: a jump to a scene that isn't in the script or the project;</li>
+  <li><em>a choice option with no text</em>: a <code>&gt;</code> with nothing after it;</li>
+  <li><em>not a cue Flourish knows</em>: something in square brackets that isn't one of the stage directions above, like <code>[camera pan]</code>;</li>
+  <li><em>add this again by hand</em>: something the export wrote with a star, like <code>[* Shake Screen]</code>, because a script can't hold it.</li>
+</ul></li>
+  <li><strong>Check these conditions:</strong>
+  <ul>
+  <li><em>set this condition again</em>: an <code>[if …]</code> that couldn't be read. The Branch or answer is made anyway, without its condition, so open it and set the condition;</li>
+  <li><em>there's no [end if] for it</em>: the lines were kept, but nobody can tell where the <code>[if …]</code> should end.</li>
+</ul></li>
+</ul>
+  <p>Fix the script in the box (or in your document, then open it again) until the list looks right, then click <strong>Import</strong>.</p>
+  <p>You can close the window at any time. Your text is still there when you open it again, until you import it or close Flourish.</p>
+  <h3>When your story would run on</h3>
+  <p>New scenes go at the end of your scene list. If your last scene simply stops, the story would now go on with the first new scene. The window says so: <em>After “The end”, the story goes on with the new scenes.</em></p>
+  <p>If you don't want that, tick <strong>End the story after “The end”</strong>. That puts an empty <strong>Credit Roll</strong> at the end of that scene that goes to the title screen, just as the story ended before.</p>
+  <h2 id="what-importing-does">What importing does</h2>
+  <ul>
+  <li><strong>It only adds.</strong> Your scenes stay as they are (only the tick described above puts something in your last scene). If a scene name is taken, the new scene gets "(2)" after its name.</li>
+  <li><strong>Things you already have are used.</strong> A background, character, expression, sound or variable with the same name (any capitals) is used instead of making a new one.</li>
+  <li><strong>Missing things are made for you</strong>, as listed in the preview: characters and faces without pictures, backgrounds with a stand-in picture, and music and sounds without a file.</li>
+  <li><strong>One Undo takes everything back:</strong> the scenes and everything new that came with them.</li>
+</ul>
+  <h3>How choices become commands</h3>
+  <p>A choice whose answers have lines under them becomes:</p>
+  <ol>
+  <li>a <strong>Choice</strong> command whose answers each set a variable called <strong>Choice picked</strong> (to A, B, C…);</li>
+  <li>right after it, a <strong>Branch</strong> with one part per answer (If, Otherwise if… and Otherwise) that runs that answer's lines.</li>
+</ol>
+  <p>All imported choices share the one Choice picked variable. You can rename it, or replace these with your own variables later. A choice whose answers only jump becomes a Choice command whose answers jump.</p>
+  <h2 id="after-importing">After importing</h2>
+  <ol>
+  <li><strong>Add the real pictures.</strong> In the <strong>Assets</strong> tab, click <strong>Replace</strong> on each stand-in background and pick your picture; the scenes keep using it. In the <strong>Characters</strong> tab, add pictures to new characters and their faces.</li>
+  <li><strong>Add sound files.</strong> In the <strong>Assets</strong> tab, click <strong>Replace</strong> on each new music track and sound and pick its file.</li>
+  <li><strong>Play it.</strong> The scenes work right away, stand-ins and all, so you can test the flow before the art is ready.</li>
+  <li><strong>Polish.</strong> Every imported line is a normal command: add effects, change positions, add transitions, and so on.</li>
+</ol>
+  <h2 id="word-documents">Word documents</h2>
+  <p>Flourish reads the text of a <code>.docx</code> file:</p>
+  <ul>
+  <li>paragraphs with the styles <strong>Heading 1</strong>, <strong>Heading 2</strong>, <strong>Heading 3</strong> or <strong>Title</strong> become scenes, just like <code>#</code>, in every language of Word. Your own styles count too when they're based on one of these;</li>
+  <li>indented paragraphs and bulleted or numbered lists count as indented lines, so answers' lines can be indented the normal Word way.</li>
+</ul>
+  <p><strong>Tables</strong> are read too. In a table with two columns, a name on the left and what they say on the right, each row becomes a line of that character. A first row that only says something like <em>Character</em> and <em>Line</em> is skipped. Other tables are read cell by cell, one line each. That's also how a table with places or pictures on the left is read, when the right side already says who speaks (<em>Kitchen</em> and <em>June: Hi.</em>). A cast list would become lines of your story too, also one with two columns, so take it out first.</p>
+  <p>Pictures and comments in the document are ignored.</p>
+  <h2 id="export-and-import-again">Export and import again</h2>
+  <p><strong><a href="guide-script-export.html">Export the Script</a></strong> writes your scenes in this same format. You can export, edit the script in Word, and import it again as new scenes. Everything a script can't describe comes out with a star, like <code>[* Shake Screen]</code>, and is listed as a line it couldn't use when imported again.</p>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>A character became narration, or narration became a character.</strong> Check the name before the colon. Use the character's exact name, or start it with a capital letter. A line like <code>Note: buy milk</code> reads as a speaker called Note; write it without the colon if it's narration.</p>
+  <p><strong>The lines under an answer ended up after the choice.</strong> They need to be indented further than the <code>&gt;</code> line. In Word, use the indent button or a list. Mixed tabs and spaces are fine: a tab counts as four spaces.</p>
+  <p><strong>A jump is listed as "no scene with that name".</strong> The name after <code>-&gt;</code> must match a scene's name in the script (after its <code>#</code>) or in your project. Capitals don't matter, but spelling and spaces do.</p>
+  <p>**<code>[camera pan]</code> is listed as "not a cue Flourish knows".** Only the stage directions in the table above are read. Leave other notes in the script; they're left out. Add those effects by hand after importing.</p>
+  <p><strong>I imported twice by mistake.</strong> The second import made scenes with "(2)" in their names. Press <strong><kbd>Ctrl+Z</kbd></strong> once to take the last import back, or delete those scenes.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flourish Visual Novel Engine — Documentation</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #2a1a3e 0%, #14101f 60%, #0d0a14 100%);
+      color: #e7e3f0; display: flex; flex-direction: column; align-items: center;
+      padding: 3rem 1.25rem 4rem;
+    }
+    h1 { font-size: 2rem; margin: 0 0 .4rem; background: linear-gradient(90deg,#ff66c4,#8a2be2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p.sub { color: #a99fc0; margin: 0 0 2rem; }
+    .grid { display: grid; gap: 1rem; width: 100%; max-width: 760px; }
+    a.card {
+      display: block; text-decoration: none; color: inherit;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(138,43,226,0.35);
+      border-radius: 12px; padding: 1.1rem 1.25rem; transition: all .15s ease;
+    }
+    a.card:hover { background: rgba(138,43,226,0.14); border-color: #8a2be2; transform: translateY(-2px); }
+    a.card h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
+    a.card span { color: #a99fc0; font-size: .9rem; }
+    footer { margin-top: 2.5rem; color: #6f6885; font-size: .8rem; text-align: center; }
+    footer a { color: #b794f6; }
+  </style>
+</head>
+<body>
+  <h1>Flourish VNE Documentation</h1>
+  <p class="sub">Guides for building visual novels — no coding required.</p>
+
+  <div class="grid">
+    <a class="card" href="dialogue-and-encounters.html">
+      <h2>Dialogue Effects &amp; Clickable Characters</h2>
+      <span>Combine text effects, write dialogue in actions, and make a merchant appear by chance. Includes an illustrated walkthrough.</span>
+    </a>
+    <a class="card" href="getting-started.html">
+      <h2>🚀 Getting Started</h2>
+      <span>A beginner's walkthrough: your first scene, characters, choices, and playing your game.</span>
+    </a>
+    <a class="card" href="character-poses-and-expressions.html">
+      <h2>Character Layers, Expressions &amp; Poses</h2>
+      <span>Set up complete sprites or separate pieces, create expressions and poses, and use them in a scene.</span>
+    </a>
+    <a class="card" href="guide-index.html">
+      <h2>📘 Feature Guides</h2>
+      <span>One detailed guide per feature: writing scenes quickly, importing and exporting scripts, find and replace, word count, notes, test-play tools, version history, movement in each pose and smaller builds.</span>
+    </a>
+    <a class="card" href="how-do-i.html">
+      <h2>💡 How Do I…?</h2>
+      <span>Short step-by-step recipes: a pet that gets hungry, wandering, following and chasing characters, carrying things, running and movement speed, music tricks, lights, particles, dice rolls, locks and mini games.</span>
+    </a>
+    <a class="card" href="feature-workflows.html">
+      <h2>🧩 Feature Workflows</h2>
+      <span>Step‑by‑step recipes for every feature — scenes, screens, variables, common events, and more.</span>
+    </a>
+    <a class="card" href="point-and-click-puzzles.html">
+      <h2>Point-and-Click Puzzles</h2>
+      <span>Build a room puzzle with a key and locked door, then explore inventory, drag-and-drop, and image maps.</span>
+    </a>
+    <a class="card" href="scripting-and-plugins.html">
+      <h2>⚙️ Scripting, Plugins &amp; Common Events</h2>
+      <span>The advanced layer: the script <code>game</code> API, writing plugins, and reusable Common Events.</span>
+    </a>
+    <a class="card" href="license.html">
+      <h2>📜 License &amp; Selling Your Game</h2>
+      <span>Your games are yours to sell however you like. What the license allows, and the one thing it doesn't.</span>
+    </a>
+  </div>
+
+  <footer>
+    Flourish Visual Novel Engine · Documentation<br />
+    The sample plugin lives at <code>examples/sample.plugin.js</code>.
+  </footer>
+</body>
+</html>

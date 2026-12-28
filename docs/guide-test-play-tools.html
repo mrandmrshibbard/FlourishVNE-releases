@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test-Play Tools — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Test-Play Tools</span>
+  </div>
+  <nav>
+    <a href="#start-a-test">Start a test</a>
+    <a href="#variables-see-and-change-values">Variables: see and change values</a>
+    <a href="#location-where-am-i">Location: where am I?</a>
+    <a href="#go-to-jump-anywhere">Go to: jump anywhere</a>
+    <a href="#skip-to-next-choice">Skip to next choice</a>
+    <a href="#why-find-out-why-a-route-did-or-didnt-unlock">Why?: find out why a route did or didn't unlock</a>
+    <a href="#check-controls-why-a-key-does-nothing">Check controls: why a key does nothing</a>
+    <a href="#a-test-routine-that-saves-time">A test routine that saves time</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Test-Play Tools</h1>
+  <p class="subtitle">When you test your game in the editor, a few buttons in the top-left corner of the game help you check it quickly: see and change your variables, see where you are, jump anywhere, skip ahead to the next choice, find out why a route did or didn't unlock, and check your keys and movements.</p>
+  <p>These tools are only in the editor. They never appear in your built game.</p>
+  <h2 id="start-a-test">Start a test</h2>
+  <ul>
+  <li>Click <strong>Play</strong> at the top of the editor to play from the beginning, or</li>
+  <li>in a scene's command list, point at a command and click its green <strong>▶</strong> to <strong>test from this command</strong>.</li>
+</ul>
+  <p>When you test from a command, Flourish sets up what you'd see at that point (the background, characters and music from earlier in the scene), but it doesn't replay earlier choices or variable changes. Use the <strong>Variables</strong> tool below to set the values you need, for example Affection 50, before carrying on.</p>
+  <p>The tools sit in the top-left corner of the game while it plays: <strong>Variables · Location · Go to · Why? · Skip to next choice</strong></p>
+  <p>If your project has keys or movements of its own, there is one more: <strong>Check controls</strong>.</p>
+  <p>Click a button to open its panel; click it again to close it.</p>
+  <h2 id="variables-see-and-change-values">Variables: see and change values</h2>
+  <p><strong>Variables</strong> lists every variable in your project with its value right now. The list updates as the story changes them.</p>
+  <ul>
+  <li><strong>Type a new value:</strong> click a value, type the new one and press <strong>Enter</strong>. Numbers stay within the limits you set for that variable (its lowest and highest values). Text variables take any text.</li>
+  <li><strong>−</strong> and <strong>＋</strong> take 1 away or add 1 straight away (within the variable's limits).</li>
+  <li><strong>Flip</strong> switches a yes/no variable. If you gave a yes/no variable its own words (like <em>Met</em> / <em>Not met</em>), those words are shown.</li>
+  <li><strong>Find a variable</strong> at the top narrows a long list as you type.</li>
+</ul>
+  <p>Changing a value works just as if the story had changed it: conditions, meters, Watchers and text that shows the variable all react.</p>
+  <p><strong>Examples:</strong></p>
+  <ul>
+  <li>To test the good ending, set Affection to 50 just before the final choice.</li>
+  <li>To test the shop, give yourself 999 Gold.</li>
+  <li>To test a scene that needs a key item, flip <em>HasKey</em> to yes.</li>
+</ul>
+  <h2 id="location-where-am-i">Location: where am I?</h2>
+  <p><strong>Location</strong> shows:</p>
+  <ul>
+  <li><strong>Scene:</strong> the scene that's playing, and which <strong>step</strong> it's on (for example <em>step 12 of 40</em>, counting its commands);</li>
+  <li><strong>Screens:</strong> any menus open on top of the game;</li>
+  <li><strong>On top of the story:</strong> screens shown during the story, like a HUD or a phone.</li>
+</ul>
+  <p>Before the game starts (on the title screen), it says <strong>Nothing playing yet.</strong></p>
+  <p>Use it to find the command that's running when something looks wrong: open the scene and count down to that step.</p>
+  <h2 id="go-to-jump-anywhere">Go to: jump anywhere</h2>
+  <p><strong>Go to</strong> lists every scene, and the labels inside each scene (shown with 🏷). Click one to jump straight there.</p>
+  <ul>
+  <li>Type in <strong>Find a scene or label</strong> to narrow the list.</li>
+  <li><strong>Your variables stay as they are</strong> when you jump. Set them first with Variables if the scene needs them.</li>
+  <li>Go to only works once the game has started. On the title screen it says <strong>Start the game first, then jump anywhere.</strong></li>
+</ul>
+  <h2 id="skip-to-next-choice">Skip to next choice</h2>
+  <p><strong>Skip to next choice</strong> runs through the story quickly until it reaches the next <strong>choice</strong> or <strong>text input</strong> (a box where the player types something). The button says <strong>Skipping…</strong> while it runs. Click it again to stop early.</p>
+  <p>It skips across scenes and through lines you haven't read yet, even when your game's settings only let players skip text they've already read. That setting still applies to players; this button is only for you.</p>
+  <h2 id="why-find-out-why-a-route-did-or-didnt-unlock">Why?: find out why a route did or didn't unlock</h2>
+  <p><strong>Why?</strong> lists the last conditions the story checked, newest first, with the values they read and what they decided. It keeps the last 40.</p>
+  <p>Each entry shows:</p>
+  <ul>
+  <li>where it was checked: a Branch (for example <strong>Branch "Best ending"</strong>), an <strong>Otherwise if</strong> or <strong>Otherwise</strong> part of a Branch, or any other command with conditions;</li>
+  <li>the conditions in words, like <em>Affection is at least 50</em>;</li>
+  <li>the values they read at that moment, like <em>Affection = 32</em>;</li>
+  <li>the answer: <strong>Yes</strong> (the part ran) or <strong>No</strong> (it was skipped).</li>
+</ul>
+  <p>For example:</p>
+  <blockquote><strong>Branch "Best ending"</strong> · Affection is at least 50 → <strong>No</strong> (Affection = 32)</blockquote>
+  <p>That tells you exactly why the best ending didn't play: Affection was 32, not 50. Look for the Set Variable commands that should have raised it.</p>
+  <p>Before the story checks anything, it says <strong>No conditions checked yet. They show here as the story checks them.</strong></p>
+  <h2 id="check-controls-why-a-key-does-nothing">Check controls: why a key does nothing</h2>
+  <p><strong>Check controls</strong> lists the keys and movements you made in <strong>Player controls</strong>, with the scene or screen they belong to and what they do. It says for each one whether it works right now, and if not, why: for example its conditions aren't met, another control uses the same key, or its scene isn't open.</p>
+  <p>Click <strong>Show in editor</strong> to leave the game and open that control's settings.</p>
+  <p>The button only shows when your project has keys or movements.</p>
+  <h2 id="a-test-routine-that-saves-time">A test routine that saves time</h2>
+  <ol>
+  <li>Click <strong>▶</strong> on the command just before the part you're testing.</li>
+  <li>Open <strong>Variables</strong> and set the values that part needs.</li>
+  <li>Play through. If something doesn't happen, open <strong>Why?</strong> to see which condition said No, and what it read.</li>
+  <li>Fix the condition or the variable change, then repeat. Use <strong>Go to</strong> to jump back to the scene without starting over.</li>
+  <li>When you need to get through a long stretch, click <strong>Skip to next choice</strong>.</li>
+</ol>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>The tools aren't there.</strong> They show while you test in the editor. Make sure the game is playing in the editor's preview; built games never have them.</p>
+  <p><strong>Go to says "Start the game first".</strong> Start a new game from your title screen (or use ▶ on a command), then try again.</p>
+  <p><strong>Check controls isn't there.</strong> It shows once a scene, a screen or the whole game has a key or a movement in its Player controls.</p>
+  <p><strong>I set a variable but nothing changed.</strong> Things that already happened don't run again. For example, a Branch that already ran won't re-check. Set the value before the story reaches the part that checks it, or use Go to to play that part again.</p>
+  <p><strong>Why? is empty after a Branch.</strong> The list fills as the story checks conditions. If it's still empty, the Branch hasn't been reached yet. Check Location to see where the story is.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

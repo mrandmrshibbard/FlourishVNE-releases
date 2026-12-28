@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make Your Game Smaller — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Make Your Game Smaller</span>
+  </div>
+  <nav>
+    <a href="#turn-it-on">Turn it on</a>
+    <a href="#music-and-sounds">Music and sounds</a>
+    <a href="#pictures">Pictures</a>
+    <a href="#what-happens-when-you-build">What happens when you build</a>
+    <a href="#how-much-smaller">How much smaller?</a>
+    <a href="#other-ways-builds-are-already-smaller">Other ways builds are already smaller</a>
+    <a href="#tips">Tips</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Make Your Game Smaller</h1>
+  <p class="subtitle">A smaller game downloads faster, fits more easily on game stores and jam sites, and takes less room on players' computers and phones. When you build your game, Flourish can save your music, sounds and pictures in smaller formats for the built game. Your project itself never changes.</p>
+  <p>It's <strong>off unless you turn it on</strong>, so you decide each time whether the smaller size is worth a possible small loss of quality.</p>
+  <h2 id="turn-it-on">Turn it on</h2>
+  <ol>
+  <li>Click <strong>Build</strong> at the top of the editor.</li>
+  <li>Choose the kind of build (desktop, web or Android) as usual.</li>
+  <li>Find the <strong>Make the game smaller</strong> section. It says <strong>Only the built game changes. Your project stays as it is.</strong></li>
+  <li>Tick what you want to shrink (see below), and pick how small.</li>
+  <li>Build as usual.</li>
+</ol>
+  <p>Your choices are remembered for this project, so the next build uses them too. Untick them to build at full size again.</p>
+  <h2 id="music-and-sounds">Music and sounds</h2>
+  <p>Tick <strong>Make music and sounds smaller</strong>. Then choose <strong>How small</strong>:</p>
+  <ul>
+  <li><strong>Best sound (a bit smaller):</strong> keeps the sound very close to the original;</li>
+  <li><strong>Smallest (still good sound):</strong> saves more space; most players won't hear a difference.</li>
+</ul>
+  <p>Music and sounds are saved in a smaller format, made for games. <strong>Each sound keeps its exact length</strong>, so loops still loop smoothly and timing stays the same. They can lose a little quality, so listen to your game after building, especially quiet music and sounds with lots of high notes.</p>
+  <p><strong>Web games</strong> use a format every browser can play, so their music and sounds shrink a little less than in desktop and Android games. The window reminds you: <strong>Web games use a format every browser can play, so they shrink less.</strong></p>
+  <p>Videos aren't changed.</p>
+  <h2 id="pictures">Pictures</h2>
+  <p>Tick <strong>Make pictures smaller</strong>. Then choose <strong>Picture quality</strong>:</p>
+  <ul>
+  <li><strong>No quality loss:</strong> the pictures look exactly the same, pixel for pixel, just stored more efficiently;</li>
+  <li><strong>Smallest (tiny quality loss):</strong> saves more space, with a change so small it's hard to see, mostly on fine lines and see-through edges.</li>
+</ul>
+  <p>Still PNG pictures are saved as WebP, a format that's usually much smaller. <strong>Animated pictures stay as they are</strong>, and so do pictures that are already JPG or WebP.</p>
+  <h2 id="what-happens-when-you-build">What happens when you build</h2>
+  <ul>
+  <li>While building, you'll see <strong>Making the game smaller: 12 of 40</strong>.</li>
+  <li><strong>The first build takes longer</strong>, because every file is converted. Flourish remembers the converted files, so <strong>later builds reuse the work</strong> and are much faster. Only new or changed files are converted again.</li>
+  <li><strong>A file is only replaced when it gets clearly smaller</strong> (at least about 10%). Files that are already small are kept as they were.</li>
+  <li>When the build is done, a short result shows what changed, for example:
+  <ul>
+  <li><strong>Music and sounds:</strong> 13.6 MB → 7.9 MB</li>
+  <li><strong>Pictures:</strong> already small, kept as they were</li>
+</ul></li>
+</ul>
+  <h2 id="how-much-smaller">How much smaller?</h2>
+  <p>It depends on your files:</p>
+  <ul>
+  <li><strong>Music</strong> saved as WAV or high-quality MP3 often shrinks to a half or a third.</li>
+  <li><strong>Sounds</strong> shrink a lot when they're WAV files; short sounds that are already small may be kept as they were.</li>
+  <li><strong>Pictures</strong> saved as PNG often shrink by a quarter to a half with No quality loss, and more with Smallest. Pictures that are already JPG or WebP aren't changed.</li>
+</ul>
+  <p>As an example, one of our sample games went from 289 MB to 233 MB, and its music from 13.6 MB to 7.9 MB on Smallest.</p>
+  <h2 id="other-ways-builds-are-already-smaller">Other ways builds are already smaller</h2>
+  <p>You don't have to do anything for these:</p>
+  <ul>
+  <li><strong>Desktop builds leave out the languages your game doesn't use</strong> for the built-in browser that runs the game. An English-only game is about 35 MB smaller on disk.</li>
+  <li><strong>Unused files are left out.</strong> Pictures, sounds and videos that nothing in your game uses aren't included. A demo also leaves out most of what only its missing scenes use. All pictures of your characters, gallery and chapter pictures, and what your common events use stay in, so keep that in mind if something should stay a surprise. If your game has scripts or plugins, everything stays in, because a script can use files that Flourish can't see.</li>
+</ul>
+  <h2 id="tips">Tips</h2>
+  <ul>
+  <li><strong>Build once without, once with,</strong> and compare. If you can't hear or see the difference, keep the smaller settings.</li>
+  <li><strong>Listen with headphones</strong> after a Smallest build, especially to soft music.</li>
+  <li><strong>For a game jam or a web game</strong>, Smallest for both is usually a good choice.</li>
+  <li><strong>Keep your originals.</strong> Your project keeps the original files, so you can always build at full quality again.</li>
+</ul>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>The first build is slow.</strong> That's the conversion. The next build reuses it and is much faster.</p>
+  <p><strong>A sound sounds worse.</strong> Switch music and sounds to <strong>Best sound</strong>, or untick them, and build again.</p>
+  <p><strong>The result says "already small, kept as they were".</strong> Those files didn't get at least about 10% smaller, so Flourish kept the originals. That's normal for small sounds and JPG pictures.</p>
+  <p><strong>My game is still big.</strong> Videos aren't changed, and they're often the largest files. Make videos smaller before adding them to your project (shorter, smaller size, or a lower quality setting in your video tool).</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

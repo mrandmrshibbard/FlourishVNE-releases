@@ -1,0 +1,1 @@
+export const DIALOGUE_ACTION_AUTHORING_ENABLED = true;

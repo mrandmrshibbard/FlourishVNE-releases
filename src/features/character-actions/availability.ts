@@ -1,0 +1,1 @@
+export const CHARACTER_ACTION_AUTHORING_ENABLED = true;

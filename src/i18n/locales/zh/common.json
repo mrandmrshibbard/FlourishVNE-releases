@@ -1,0 +1,25 @@
+{
+  "save": "保存",
+  "cancel": "取消",
+  "confirm": "确认",
+  "close": "关闭",
+  "delete": "删除",
+  "contextMenu": {
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "selectAll": "全选",
+    "addToDictionary": "添加到词典",
+    "noSuggestions": "没有拼写建议"
+  },
+  "add": "添加",
+  "rename": "重命名",
+  "duplicate": "复制",
+  "ok": "确定",
+  "reset": "重置",
+  "done": "完成",
+  "helpTip": {
+    "open": "帮助：{{topic}}"
+  },
+  "undo": "撤销"
+}

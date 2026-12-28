@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Export the Script — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Export the Script</span>
+  </div>
+  <nav>
+    <a href="#open-the-export-window">Open the export window</a>
+    <a href="#choose-what-to-export">Choose what to export</a>
+    <a href="#what-each-kind-looks-like">What each kind looks like</a>
+    <a href="#edit-in-word-and-bring-it-back">Edit in Word and bring it back</a>
+    <a href="#tips">Tips</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-find-and-replace.html">Find and Replace</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Export the Script</h1>
+  <p class="subtitle">Turn your scenes into a document: a full script you can edit and import again, a clean list of lines for a proofreader, or every character's lines for voice actors. Save it as a Word document, Markdown or plain text.</p>
+  <p>Exporting never changes your project.</p>
+  <h2 id="open-the-export-window">Open the export window</h2>
+  <ol>
+  <li>Open the <strong>Scenes</strong> tab.</li>
+  <li>In the Scenes panel, click <strong>Script ▾</strong>, then <strong>Export the script…</strong>.</li>
+  <li>The <strong>Export the script</strong> window opens.</li>
+</ol>
+  <h2 id="choose-what-to-export">Choose what to export</h2>
+  <h3>Which scenes</h3>
+  <p>Under <strong>Scenes</strong>, tick the scenes you want. Two shortcuts sit next to the word Scenes:</p>
+  <ul>
+  <li><strong>All</strong> ticks every scene (they're exported in the order of the Scenes panel);</li>
+  <li><strong>Only the open scene</strong> ticks just the scene you're working on.</li>
+</ul>
+  <h3>What kind of document</h3>
+  <table>
+<thead><tr><th>Kind</th><th>What's in it</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><strong>The script</strong></td><td>Lines, choices and stage directions, written so you can edit it and import it again.</td><td>Editing in Word, sharing the whole story, backups you can read.</td></tr>
+<tr><td><strong>Just the lines</strong></td><td>What's said and the choices. No stage directions.</td><td>Proofreaders and editors.</td></tr>
+<tr><td><strong>Lines by character</strong></td><td>Every spoken line grouped by character, with its scene and line number. With all scenes ticked, also the lines of common events, the phone, buttons and screens.</td><td>Voice actors and casting.</td></tr>
+</tbody>
+</table>
+  <p>With <strong>Just the lines</strong>, tick <strong>Number the lines</strong> to put <em>line 1</em>, <em>line 2</em>… in front of each line, counted per scene. It's handy when someone sends you notes ("Rooftop, line 12 has a typo"). Lines by character always shows the scene and line number. The script isn't numbered, so it can be imported again.</p>
+  <h3>File type</h3>
+  <ul>
+  <li><strong>Word (.docx)</strong>: opens in Word, Google Docs, LibreOffice and Pages. Scenes are headings, names are bold, and lines under a choice's answers are indented.</li>
+  <li><strong>Markdown (.md)</strong>: plain text with <code>#</code> headings, an empty line between the lines and the answers as a list, for writing tools that read Markdown. It can be imported again too.</li>
+  <li><strong>Text (.txt)</strong>: plain text that opens anywhere.</li>
+</ul>
+  <p>The right side of the window shows <strong>The start of it:</strong> a preview of the first lines, so you can check before saving.</p>
+  <p>Click <strong>Save…</strong>, choose where to save the file, and you'll see <strong>Saved.</strong></p>
+  <h2 id="what-each-kind-looks-like">What each kind looks like</h2>
+  <h3>The script</h3>
+  <pre><code># The cafe
+[background Cafe]
+[music Rainy day]
+[show June smile]
+June: You came!
+You sit down across from her.
+&gt; Order coffee
+    June: Good choice.
+    [set Courage +1]
+&gt; Order tea
+    June: Fancy.
+    -&gt; The walk home
+[hide June]</code></pre>
+  <p>This is the same format <strong><a href="guide-script-import.html">Import a Script</a></strong> reads:</p>
+  <ul>
+  <li><code># Name</code> for each scene;</li>
+  <li><code>June: text</code> for dialogue and plain lines for narration;</li>
+  <li>stage directions in brackets: backgrounds, characters showing and hiding, music, sounds, waits and variable changes;</li>
+  <li>choices as <code>&gt;</code> answers with their lines indented under them, and <code>-&gt;</code> for jumps.</li>
+</ul>
+  <p>Some things are written in a special way:</p>
+  <ul>
+  <li><strong>Branches</strong> are written as <code>[if Affection is at least 5]</code>, <code>[otherwise if …]</code>, <code>[otherwise]</code> and <code>[end if]</code>. Importing makes a Branch of them again.</li>
+  <li><strong>A choice with a Branch right after it</strong> that has one part for each answer is written as answers with their lines under them, just as you'd write it in a script.</li>
+  <li><strong>Conditions on a line or command</strong> are written around it: <code>[if Has key is on]</code>, the line, <code>[end if]</code>. <strong>On an answer</strong> they stand at its end: <code>&gt; Open the door [if Has key is on]</code>.</li>
+  <li>**Words with <em>and</em> or <em>or</em> in them** get quote marks in a condition: <code>[if Place is "bar and grill"]</code>. Without them it could be two conditions.</li>
+  <li><strong>Two choices right after each other</strong> have <code>[next choice]</code> between them.</li>
+  <li><strong>An answer that's only a picture</strong> goes by the picture's name: <code>&gt; (Old map)</code>.</li>
+  <li><strong>Line breaks</strong> in a line are written as <code>[br]</code>.</li>
+  <li><strong>Lines of the character the player made</strong> are written as <code>Player’s Character: …</code>.</li>
+  <li><strong>Two characters with the same name</strong> are written as <code>June</code> and <code>June (2)</code>, so their lines don't get mixed up.</li>
+  <li><strong>Narration that looks like something else</strong>, such as <em>Note: the door is locked</em> or <em>#NoFilter</em>, gets a name in front: <code>Narrator: Note: the door is locked</code>. That way it stays narration if you import the script again.</li>
+</ul>
+  <p><strong>A star means: a script can't hold this.</strong> Screen effects, pictures, mini games, timers, labels and everything else without a form of its own are written with a star and their name, so the reader knows something happens there:</p>
+  <pre><code>[* Shake Screen]
+[* Show Image: Old map, if Has key is on]
+[* Set Variable: Luck]</code></pre>
+  <p>The last one is a variable that gets a random or calculated value. What an answer does besides jumping and setting a variable is written the same way. Importing lists every line with a star, so you know what to add again.</p>
+  <p>Sometimes the star stands above a line that does come back, and names the part that doesn't. <code>[* Play Sound Effect: Rain, on a loop]</code> above <code>[sound Rain]</code> means: the sound comes back, so tick its loop again.</p>
+  <p>A line starting with <code>[*if</code> is a condition that can't be read back for certain. Importing asks you to set it again.</p>
+  <p><strong>Not in the script:</strong> where characters stand, their poses, movement and effects, fades, text effects on part of a line, voices, volume, thought bubbles, lines that go on by themselves or add to the line before, and how boxes and buttons look. The window reminds you.</p>
+  <h3>Just the lines</h3>
+  <pre><code>The cafe
+June: You came!
+You sit down across from her.
+&gt; Order coffee
+June: Good choice.
+&gt; Order tea
+June: Fancy.</code></pre>
+  <p>Only what players read: scene names, lines and the choices' answers. Codes such as <code>[pause 1]</code> or <code>[shake]</code> are left out.</p>
+  <p>Lines in buttons, screens, common events and the phone aren't in it. <strong>Lines by character</strong> has the ones a character says.</p>
+  <h3>Lines by character</h3>
+  <pre><code>June (3)
+The cafe, line 1: You came!
+The cafe, line 3: Good choice.
+The cafe, line 4: Fancy.</code></pre>
+  <p>One section per character, in the order they first speak, with how many lines they have. Each line shows its scene and line number. Narration isn't included, since nobody voices it as a character.</p>
+  <p>With all scenes ticked, more headings follow under each character's scenes:</p>
+  <ul>
+  <li><strong>Common events:</strong> what they say there;</li>
+  <li><strong>Phone:</strong> what they say when the player calls them from the phone's contacts. Text messages are only in it when they have a voice;</li>
+  <li><strong>Buttons, screens and more:</strong> what they say when a button, item or hot spot is clicked.</li>
+</ul>
+  <p>Calls, buttons and timers that belong to a scene stand with that scene: <em>The cafe, Show Button: Hey!</em></p>
+  <h2 id="edit-in-word-and-bring-it-back">Edit in Word and bring it back</h2>
+  <ol>
+  <li>Export <strong>The script</strong> as <strong>Word (.docx)</strong>.</li>
+  <li>Edit it in Word: rewrite lines, add new ones, add choices. Keep scene names as headings (Heading 1) and indent answers' lines.</li>
+  <li>In Flourish, click <strong>Script ▾ → Import a script…</strong> and open the file.</li>
+  <li>Check the preview, then click <strong>Import</strong>.</li>
+</ol>
+  <p>Importing <strong>adds new scenes</strong>; it doesn't replace the old ones. Scenes with names that are taken get "(2)". Compare the two versions, then delete the scenes you don't need. Lines with a star, like <code>[* Shake Screen]</code>, are listed as lines it couldn't use, so add those again by hand in the new scenes. Positions, poses and effects aren't in a script, so set them again too.</p>
+  <p>If you only export some of your scenes, the last line of a scene may be a jump you didn't write, like <code>-&gt; The walk home</code>. It's there so the story still goes on in the right place.</p>
+  <h2 id="tips">Tips</h2>
+  <ul>
+  <li><strong>For a proofreader:</strong> Just the lines, numbered, as Word. They can use Word's comments and tracked changes, and their notes point at line numbers you can find.</li>
+  <li><strong>For voice actors:</strong> Lines by character as Word. Send each actor their section.</li>
+  <li><strong>For yourself:</strong> export the whole script now and then. It's an easy-to-read copy of your story. For going back to older versions of the project itself, see <strong><a href="guide-version-history.html">Version History</a></strong>.</li>
+</ul>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>A line is missing from Lines by character.</strong> That line is narration (no speaker). Lines by character only lists lines spoken by characters. If it's in a common event, on a button or on the phone, tick <strong>All</strong> scenes.</p>
+  <p>**The export has <code>[* Shake Screen]</code> and other names with a star.** Those are things a script can't describe. They show where something happens. They're only in The script, not in Just the lines.</p>
+  <p><strong>Word says the file is from an unknown source.</strong> Click <strong>Enable Editing</strong>. The file is a normal Word document made by Flourish.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Layers, Expressions &amp; Poses — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Character Setup</span>
+  </div>
+  <nav>
+    <a href="#start-here">Start here</a>
+    <a href="#how-layers-expressions-and-poses-fit-together">How layers, expressions, and poses fit together</a>
+    <a href="#prepare-your-artwork">Prepare your artwork</a>
+    <a href="#complete-character-images">Complete character images</a>
+    <a href="#separate-character-pieces">Separate character pieces</a>
+    <a href="#give-the-character-another-pose">Give the character another pose</a>
+    <a href="#arrange-pieces-in-pose-studio">Arrange pieces in Pose Studio</a>
+    <a href="#use-your-character-in-a-scene">Use your character in a scene</a>
+    <a href="#show-a-clickable-merchant-by-chance">Show a clickable merchant by chance</a>
+    <a href="#try-it-in-welcome-onboarding">Try it in Welcome Onboarding</a>
+    <a href="#check-save-and-test">Check, save, and test</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="feature-workflows.html">Feature Workflows</a>
+      <a href="dialogue-and-encounters.html">Dialogue &amp; Clickable Characters</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Character Layers, Expressions, and Poses</h1>
+  <p class="subtitle">Build a character from complete images or separate pieces, give them different expressions and poses, and show those looks in a scene. No coding is needed.</p>
+  <h2 id="start-here">Start here</h2>
+  <p>This guide uses the character editor's <strong>New view</strong>. Open <strong>Characters</strong>, select your character, and choose <strong>Appearance</strong>. If you see a <strong>New view</strong> button, click it to follow these instructions. Button names below use the English interface.</p>
+  <p>For your first character, follow <strong>Complete character images</strong>, then <strong>Use your character in a scene</strong>. If you have separate body, eye, mouth, or clothing images, follow <strong>Separate character pieces</strong> instead. Add poses after your expressions work.</p>
+  <h2 id="how-layers-expressions-and-poses-fit-together">How layers, expressions, and poses fit together</h2>
+  <table>
+<thead><tr><th>Part</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Layer</strong></td><td>Holds alternatives for one part of the character. An expression chooses one image or video from that layer, or None.</td><td>An Eyes layer contains Open, Happy, and Closed eyes.</td></tr>
+<tr><td><strong>Expression</strong></td><td>Remembers which alternative is selected in each layer. It can include the face, clothing, accessories, or a complete character image.</td><td>Happy selects the body, happy eyes, a smiling mouth, and a blue shirt.</td></tr>
+<tr><td><strong>Pose</strong></td><td>A version of the character: different artwork or placement for its pieces, and if you like its own layers, expressions and animations.</td><td>Side supplies sideways artwork; a Teen pose has its own body, eyes and walk.</td></tr>
+<tr><td><strong>Base layer</strong></td><td>A layer at the back with one picture that every expression shows. A character that had a Base Sprite (an older way to add a body) gets one automatically.</td><td>A body that stays visible behind separate facial features and clothes.</td></tr>
+</tbody>
+</table>
+  <p><strong>Several layers can appear together. Several pictures in one layer are alternatives.</strong> If eyes and a mouth must appear together, give them separate layers. If Happy and Sad are complete character pictures, put them in the same layer.</p>
+  <p>An expression is more than a face: it may store a complete look. Names are for your organization. Naming a pose <strong>Happy</strong> does not make it select an expression named Happy, and creating a pose does not capture the currently selected expression.</p>
+  <h2 id="prepare-your-artwork">Prepare your artwork</h2>
+  <p>Use transparent PNG images for pieces that need to sit over other artwork. For easy alignment, export all pieces on the same canvas size, with the body and features in their intended places. Keep that size and alignment consistent across expression alternatives.</p>
+  <p>You can also use smaller, separately cropped pieces and arrange them in <strong>Pose Studio</strong>. These need more manual positioning. A picture with an opaque background may cover the pieces behind it.</p>
+  <p>For the examples below, use a character called <strong>Luna</strong>, expressions called <strong>Neutral</strong> and <strong>Happy</strong>, and an optional pose called <strong>Side</strong>. Substitute your own names and artwork.</p>
+  <h2 id="complete-character-images">Complete character images</h2>
+  <p>Use this approach when every file already contains the whole character, such as a neutral drawing and a smiling drawing.</p>
+  <ol>
+  <li>Open <strong>Characters</strong> and click <strong>Add Character</strong>, or select an existing character you want to set up. Set their name to Luna.</li>
+  <li>Open <strong>Appearance</strong> and select the <strong>Default</strong> pose.</li>
+  <li>Your complete images will all go in one layer.</li>
+  <li>Under <strong>Sprite Layers</strong>, click <strong>Add Layer</strong>. Use the layer's pencil button to name it <strong>Character image</strong>.</li>
+  <li>Use <strong>Upload</strong> inside that layer to add your neutral image, then your happy image. You can upload directly here; a separate visit to Assets is unnecessary for these steps.</li>
+  <li>In <strong>Expressions</strong>, select the existing expression and use its pencil button to rename it <strong>Neutral</strong>. In the Character image layer, click the neutral image's thumbnail.</li>
+  <li>Click <strong>Add</strong> beside Expressions. <strong>Click the new expression to select it</strong>, then rename it <strong>Happy</strong>. Click the happy image's thumbnail.</li>
+  <li>Switch between Neutral and Happy. The preview should show the appropriate complete image each time.</li>
+</ol>
+  <p>Uploading a picture selects it for the expression you are currently editing. After uploading several alternatives, recheck each expression's selected thumbnail.</p>
+  <p><strong>A new expression starts with no layer pieces selected.</strong> It does not copy the expression you were viewing. If its preview is empty, choose its image. With several layers, choose a piece for every layer that should be visible.</p>
+  <p>You now have a working character with expressions. You can use them in a scene immediately; named poses are optional.</p>
+  <h2 id="separate-character-pieces">Separate character pieces</h2>
+  <p>Use this approach when your art has separate body, clothing, eyes, mouth, hair, or accessory images.</p>
+  <h3>Create the layers</h3>
+  <ol>
+  <li>Open your character's <strong>Appearance</strong> area and select <strong>Default</strong>.</li>
+  <li>Click <strong>Add Layer</strong> for each part that must appear independently. Rename each layer with its pencil button.</li>
+  <li>Use <strong>Upload</strong> inside each layer to add that part's alternatives. Click a picture's name beneath its thumbnail to give it a useful name.</li>
+  <li>Make the body a layer too. Pick it in every expression so it stays behind the face and clothes.</li>
+</ol>
+  <p>Here is a small setup. The order shown runs from the back of the character to the front; adjust it for your artwork.</p>
+  <table>
+<thead><tr><th>Layer</th><th>Pictures inside it</th><th>Neutral expression selects</th><th>Happy expression selects</th></tr></thead>
+<tbody>
+<tr><td>Body</td><td>Standing body</td><td>Standing body</td><td>Standing body</td></tr>
+<tr><td>Clothes</td><td>Blue shirt, Red shirt</td><td>Blue shirt</td><td>Blue shirt</td></tr>
+<tr><td>Eyes</td><td>Open eyes, Happy eyes, Closed eyes</td><td>Open eyes</td><td>Happy eyes</td></tr>
+<tr><td>Mouth</td><td>Neutral mouth, Smile</td><td>Neutral mouth</td><td>Smile</td></tr>
+<tr><td>Accessories</td><td>Glasses</td><td>None</td><td>Glasses, or None if unwanted</td></tr>
+</tbody>
+</table>
+  <p>Add separate Back hair and Front hair layers if hair must appear both behind the body and in front of the face.</p>
+  <h3>Choose an expression's pieces</h3>
+  <ol>
+  <li>Select <strong>Neutral</strong> in Expressions.</li>
+  <li>In each layer, click the thumbnail you want for Neutral. Choose <strong>None</strong> for unwanted accessories.</li>
+  <li>Add and select <strong>Happy</strong>. Choose its body, clothing, eyes, mouth, and accessories too.</li>
+  <li>Switch between the expressions and check the preview. Shared pieces such as the body still need to be selected in each expression.</li>
+</ol>
+  <p>The checkboxes beside layer names select layers for editing actions. <strong>They do not control whether a layer appears in an expression.</strong> Click its thumbnail or <strong>None</strong> to choose what appears.</p>
+  <h3>Keep layers tidy with folders</h3>
+  <p>Tick the layers you want to group, type a folder name (or pick an existing one) in the bar that appears, and click <strong>Put in folder</strong>. The folder becomes a section of the layer list that you can fold away, rename, or <strong>Take out</strong> again. A folder's layers stay next to each other in the drawing order, so the list still reads back to front.</p>
+  <p>The Characters list has folders too: click 📁 on a character to move it into a folder (or make a new one), or drag it onto a folder.</p>
+  <h3>Put the pieces in the right order</h3>
+  <p>In Appearance, the layer list runs <strong>back to front</strong>: pieces lower in the list draw over pieces above them. The up arrow moves a layer farther back; the down arrow moves it farther forward. The optional base sprite stays behind all layers.</p>
+  <p><strong>Pose Studio</strong> lists pieces <strong>front to back</strong>, so its list reads in the opposite direction. Follow the list heading and the front/back tooltips when arranging pieces.</p>
+  <p>If selecting the mouth makes the eyes disappear, they may be alternatives in the same layer. Put them into separate layers so both can show. The thumbnail action <strong>Give this sprite its own layer</strong> can help reorganize imported artwork; afterwards, review all expressions because the moved piece is selected in each of them.</p>
+  <h2 id="give-the-character-another-pose">Give the character another pose</h2>
+  <p>A pose needs different artwork, placement, layer order, or hidden layers to look different. <strong>Adding a name alone leaves it looking like Default.</strong> Flourish does not draw a new viewing angle for you.</p>
+  <h3>Add a Side pose</h3>
+  <ol>
+  <li>Check that Neutral and Happy work in <strong>Default</strong> first.</li>
+  <li>Click <strong>Add pose</strong> and rename the new pose <strong>Side</strong> using its pencil button. The new pose is selected when added.</li>
+  <li>Confirm Side is highlighted and the note says you are editing Side.</li>
+  <li>A <strong>Base</strong> layer (from an older Base Sprite) is a piece like any other: give it sideways art as in the next step.</li>
+  <li>For each layer piece that needs sideways artwork, find its thumbnail. Click the small amber <strong>!</strong> badge to upload that piece's art for Side. Hover over the badge to read its explanation.</li>
+  <li>Repeat for the pieces used by each expression. For example, Open eyes and Happy eyes each need their own sideways drawing.</li>
+  <li>Compare <strong>Neutral + Default</strong>, <strong>Happy + Default</strong>, <strong>Neutral + Side</strong>, and <strong>Happy + Side</strong> in the preview.</li>
+</ol>
+  <p>For the complete-image setup, upload the neutral sideways drawing through the Neutral picture's pose-art badge, and the happy sideways drawing through the Happy picture's badge. Both remain alternatives in the same Character image layer.</p>
+  <p><strong>Selecting a different thumbnail edits the expression across all poses</strong> (unless the pose has its own version of that expression; see below). To give Blue shirt a sideways drawing while keeping that outfit selected, upload Side artwork for the existing Blue shirt piece. Selecting Red shirt instead changes the expression's chosen shirt in Default and Side alike.</p>
+  <p>The layer's ordinary <strong>Upload</strong> tile creates a new alternative. While a named pose is selected, that new alternative initially has artwork only for that pose. Other poses cannot show it unless it also has suitable artwork. For another view of an existing piece, use its pose-art badge or the matching tool below.</p>
+  <h3>Add several pose pictures together</h3>
+  <p>With Side selected, open <strong>Match art by file name</strong>, then drop or choose your files. Check each suggested destination. Set it to the correct layer piece, or choose <strong>Skip this file</strong>. Click <strong>Add art</strong> when the matches are correct.</p>
+  <p>Names help the tool suggest matches, but you choose the final destinations. This is also useful for replacing artwork already assigned to a pose.</p>
+  <h3>Understand Default and shared changes</h3>
+  <table>
+<thead><tr><th>Your change</th><th>Where it applies</th></tr></thead>
+<tbody>
+<tr><td>Choose a thumbnail or None for an expression</td><td>That expression in every pose, or only in this pose if it's the pose's own version.</td></tr>
+<tr><td>Add artwork to an existing piece for Side</td><td>That piece in Side. Other poses keep their own art or use Default.</td></tr>
+<tr><td>Edit Default artwork</td><td>Default and any poses still relying on that artwork.</td></tr>
+<tr><td>Change layer order while Side is selected</td><td>Side's layer order.</td></tr>
+<tr><td>Hide a layer in Side using Pose Studio</td><td>Side, across its expressions.</td></tr>
+<tr><td>Delete a layer or an entire piece</td><td>The character as a whole, across expressions and poses.</td></tr>
+</tbody>
+</table>
+  <p>Missing pose artwork falls back to Default artwork, where available. Removing a piece's own pose artwork restores that fallback; it does not hide the layer. To hide something only in Side, use Pose Studio's <strong>Hide in this pose</strong> control.</p>
+  <h3>Give a pose its own layers, expressions and animations</h3>
+  <p>A pose can be a whole version of the character, such as a growth stage with its own pieces, faces and walk cycle. Everything stays one character, so scenes, movement, clicks and particles keep working, and <strong>Change Pose</strong> switches it all at once.</p>
+  <ul>
+  <li><strong>Layers:</strong> while a pose is selected, <strong>Add Layer</strong> makes a layer for that pose only. Every layer has a <strong>Shows in</strong> choice: <strong>All poses</strong>, or <strong>Only</strong> one pose. The layer list shows only what the selected pose has.</li>
+  <li><strong>Expressions:</strong> <strong>Add</strong> while a pose is selected makes an expression for that pose. To give a pose its own look for an existing expression, select it and click <strong>Make a [pose] version</strong>. While the character is in that pose, its version is used instead of the shared one with the same name. A pose whose layers are all its own needs an expression of its own. <strong>Change Pose</strong> first looks for one with the same name as the expression on show (for example "Base" in every pose). When there is none and that would leave none of the pose's own pictures on show, it uses the pose's first expression that shows one; the expression on show stays the same, so changing back restores the first pose. <strong>Show Character</strong> and <strong>Change Character</strong> follow the same rule. When a pose has pictures but no expression at all, the editor says so and <strong>Add "…" to this pose</strong> makes one. Until then the pose's pictures only show while an animation plays.</li>
+  <li><strong>Animations:</strong> open <strong>Animations</strong>. It works in the selected pose and shows it in the preview. <strong>Make a [pose] version</strong> gives the pose its own copy of an animation, with the same name, to change its frames and timing. Everything that uses that animation (walking, standing, Play Animation, blinking) uses the pose's version automatically. <strong>Plays in</strong> chooses all poses or one. An animation that belongs to one pose never plays in another: when something asks for it in a pose without its own version, nothing plays there.</li>
+  <li><strong>Starting pose:</strong> click <strong>Make it the starting pose</strong> to choose which pose <strong>Show Character</strong> uses when no pose is picked. The starting pose has a ★ in the pose list.</li>
+  <li><strong>Import sprites:</strong> while a pose is selected, everything you import goes into that pose. New layers, expressions and animations belong to it, and a picture added to a shared layer is that pose's art only. To add art to every pose, pick <strong>Default</strong> first. Importing more art later only adds to a character: expressions you already have keep their other pictures, and new ones start from how the character looks now.</li>
+  <li><strong>Paste:</strong> an animation pasted while a pose is selected belongs to that pose, and its rows land on that pose's layers with the same names. Pasted onto another character, its <strong>On click</strong> actions that acted on the first character act on the new one. When the new character has no animation, pose or expression with the same name, that action is left as it was and a notice says so.</li>
+</ul>
+  <p>Deleting a pose also deletes its own layers, expressions and animations. Flourish lists them and asks first. Expressions and animations that other poses share lose their picks and rows for those layers, too.</p>
+  <h2 id="arrange-pieces-in-pose-studio">Arrange pieces in Pose Studio</h2>
+  <p>Open <strong>Pose Studio</strong> from Appearance when pieces need positioning, resizing, rotation, mirroring, or different overlap.</p>
+  <ol>
+  <li>Select <strong>Default</strong> or the named pose you intend to edit at the top.</li>
+  <li>Use <strong>Preview outfit</strong> to choose an expression to inspect. Despite its label, this list contains your expressions. It changes the preview; it does not create a separate expression layout.</li>
+  <li>Select a piece on the canvas or in the list.</li>
+  <li>Under <strong>Apply changes to</strong>, choose <strong>The whole layer</strong> to position that layer's alternatives together, or <strong>Just this piece</strong> to adjust the selected picture individually.</li>
+  <li>Drag and resize the piece, or use <strong>Across (X)</strong>, <strong>Down (Y)</strong>, <strong>Width</strong>, <strong>Height</strong>, <strong>Tilt</strong>, and <strong>Mirror</strong>. Keep <strong>Keep shape while resizing</strong> enabled to preserve proportions when dragging a corner.</li>
+  <li>Adjust front/back order or, for a named pose, use <strong>Hide in this pose</strong> for layers that should disappear.</li>
+  <li>Check other expressions in Preview outfit, then click <strong>Done</strong> to apply your layout changes.</li>
+</ol>
+  <p>The percentage fields describe the piece's box <strong>inside the character's sprite box</strong>, not its position on the scene. For example, Width 50% gives the piece half the sprite box's width. Move the entire character on stage using scene command controls instead.</p>
+  <p>Layout edits affect every expression using that layer or piece in the chosen pose. A piece with its own layout takes priority over the whole layer's layout; if it does not follow a layer adjustment, select <strong>Just this piece</strong> and inspect its settings.</p>
+  <p><strong>Show unworn pieces</strong> displays unused pieces faintly so you can arrange them. Those ghosted pieces are editing aids; they are not added to the expression. Untick it to make the preview easier to compare with your chosen expression. <strong>Dim base</strong> and the canvas zoom are also preview aids.</p>
+  <h2 id="use-your-character-in-a-scene">Use your character in a scene</h2>
+  <p>Open <strong>Scenes</strong>, select your scene, and add commands from the Command Palette. Select each command to edit its Properties Inspector. Put these commands one after another for this example.</p>
+  <h3>Show a character</h3>
+  <p>Add <strong>Show Character</strong>. Choose Luna, an <strong>Expression</strong>, and a <strong>Pose</strong> if named poses exist. Leaving Pose as it is uses the character's starting pose. Choose the on-stage position and size. Start with an instant transition while checking the artwork; add a transition and duration once it looks right.</p>
+  <p>Choosing a speaker in <strong>Dialogue</strong> identifies who is talking. Use <strong>Show Character</strong> to put their sprite on stage.</p>
+  <h3>Change an expression</h3>
+  <p>Add another <strong>Show Character</strong> for Luna and choose the new expression. Enable <strong>Keep current position (expression change only)</strong> to keep her where she already is. Also choose the pose you want: a Show Character command set to Default can return her to Default even after an earlier Change Pose.</p>
+  <p>For a straightforward expression change, leave <strong>Per-layer overrides</strong> on <strong>Use preset</strong>. Here, preset means the selected expression. Choosing a specific piece in this section takes priority over the expression for that layer.</p>
+  <h3>Change a pose</h3>
+  <p>Add <strong>Change Pose</strong>, choose Luna, then Side. <strong>Luna must already be on stage.</strong> This command keeps her expression, outfit selections, and position while changing the artwork and layout supplied by the pose. If Side has its own layers, expressions or animations, they switch in too, and an expression with the same name keeps showing as Side's version.</p>
+  <p>Choose <strong>Default (normal art)</strong> in Change Pose to return to the default appearance. Use <strong>Hide Character</strong> when she should leave the stage.</p>
+  <h3>A complete practice scene</h3>
+  <p>Set up Neutral, Happy, and Side using the earlier steps, then try this sequence:</p>
+  <table>
+<thead><tr><th>Order</th><th>Command</th><th>Settings or text</th><th>Expected appearance</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Show Character</td><td>Luna; Neutral; Default; position of your choice</td><td>Neutral, facing forward.</td></tr>
+<tr><td>2</td><td>Dialogue</td><td>Luna: "Hello!"</td><td>Holds the first look while the player reads.</td></tr>
+<tr><td>3</td><td>Show Character</td><td>Luna; Happy; Default; Keep current position on</td><td>Happy, in the same place.</td></tr>
+<tr><td>4</td><td>Dialogue</td><td>Luna: "I'm glad you're here."</td><td>Holds the happy look.</td></tr>
+<tr><td>5</td><td>Change Pose</td><td>Luna; Side</td><td>Still Happy, now using sideways artwork.</td></tr>
+<tr><td>6</td><td>Dialogue</td><td>Luna: "Shall we go?"</td><td>Holds the sideways look.</td></tr>
+<tr><td>7</td><td>Show Character</td><td>Luna; Neutral; Side; Keep current position on</td><td>Neutral, still sideways.</td></tr>
+<tr><td>8</td><td>Dialogue</td><td>Luna: "This way."</td><td>Holds the final look.</td></tr>
+<tr><td>9</td><td>Hide Character</td><td>Luna</td><td>Removes Luna from the stage.</td></tr>
+</tbody>
+</table>
+  <p>The Dialogue commands give the player time to see each change. With automatic dialogue advance off, they wait for the player. Several appearance commands in a row with no dialogue or wait can run so quickly that you only notice the final result.</p>
+  <h2 id="show-a-clickable-merchant-by-chance">Show a clickable merchant by chance</h2>
+  <p>Use the same layered character setup for encounters. <a href="dialogue-and-encounters.html">The Courtyard walkthrough</a> explains a complete example with screenshots.</p>
+  <ol>
+  <li>In <strong>Common Events</strong>, create <strong>Talk to merchant</strong>. Set the trigger to <strong>Called</strong>, leave it enabled, and add a Dialogue command.</li>
+  <li>In the room scene, add <strong>Show Character</strong> near the start. Choose the merchant, expression, pose, position and transition.</li>
+  <li>Open <strong>Chance &amp; On click</strong>. Expand and enable <strong>Chance to appear</strong>. Set <strong>Chance</strong> to <strong>30%</strong> and <strong>Try again</strong> to <strong>Once per scene visit</strong>.</li>
+  <li>Enable <strong>On click</strong> and choose <strong>Talk to merchant</strong>. Fill in any event inputs.</li>
+  <li>Set <strong>Click label</strong> to “Talk to merchant.” Use <strong>Edit click area</strong> if the artwork has empty margins.</li>
+  <li>Open <strong>Try encounter</strong>. <strong>Show character</strong> checks the art without rolling; <strong>Try chance</strong> tests the chance; <strong>New visit</strong> allows another visit's attempt. Exit the preview, then <strong>Apply</strong>.</li>
+  <li>In Test Play, click the merchant when present. The event returns to the waiting scene when finished. Leave for a different scene and return to try another visit.</li>
+</ol>
+  <p>For a button or key to place the merchant, add <strong>Show Character</strong> to its action list instead, review <strong>Run in order</strong>, and choose the same options. <strong>Hide Character</strong> removes them. These actions target the active scene. They do not create a character owned by a title menu or another screen.</p>
+  <p>The click area follows the sprite's movement, size, rotation and flips. One character still has one main sprite per scene; another Show updates it. <strong>Keep if already shown</strong> leaves an existing sprite alone without rolling.</p>
+  <p>A 30% chance can miss several visits in a row. A miss, or a success followed by Hide, uses that Show's once-per-visit attempt. <strong>Every activation</strong> allows a new eligible run to try again. False conditions do not use an attempt; each different Show has its own attempt.</p>
+  <p>Player saves keep the exact encounter. Screens set to restart cancel unfinished interactions. The <a href="dialogue-and-encounters.html#save-and-return-safely">full guide</a> explains saving, retrying and preview controls.</p>
+  <h2 id="try-it-in-welcome-onboarding">Try it in Welcome Onboarding</h2>
+  <p>In the bundled demo, select <strong>Alana</strong>. Her <strong>Date_idle</strong>, <strong>Date_close</strong>, <strong>Date_blush</strong>, and <strong>dressup</strong> poses have their own artwork. You can practice in a separate test scene:</p>
+  <ol>
+  <li>Add <strong>Show Character</strong> for Alana with <strong>Expression: Idle</strong> and <strong>Pose: Date_idle</strong>.</li>
+  <li>Add a Dialogue line.</li>
+  <li>Add <strong>Change Pose</strong> for Alana with <strong>Pose: Date_close</strong>.</li>
+  <li>Add another Dialogue line and run Test Play. Her base, clothing, and shoes should change to the closer view.</li>
+</ol>
+  <p>The demo also contains poses named <strong>Bed</strong> and <strong>intro</strong> without their own artwork or layout. Changing between them can therefore look unchanged.</p>
+  <p>Alana's <strong>bed</strong> and <strong>Idle_headon</strong> looks are stored as <strong>expressions</strong>, choosing complete pictures from Layer 3. To show the bed look, use <strong>Show Character → Alana → Expression: bed</strong>, with Pose set to Default for this example. Use Keep current position if she is already where you want her. The pose named Bed does not select the expression named bed.</p>
+  <h2 id="check-save-and-test">Check, save, and test</h2>
+  <p>First compare your expressions and poses in Characters. Then select successive commands in the Staging Area: it shows the visual setup through the selected command, so selecting a later command may show a later look.</p>
+  <p>Run <strong>Test Play</strong> from the beginning of your practice scene and advance through every Dialogue line. Use the visible exit button to return to editing. Apply pending Pose Studio changes with Done and <strong>save your project</strong>. The character's layers, expression selections, pose art, and applied layouts are part of the project.</p>
+  <p>When ready to share, build a fresh game and test the same scene in that build. An older exported game does not update when you change the project.</p>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <table>
+<thead><tr><th>What you see</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>A new expression looks just like another one.</td><td>New expressions start as a copy of the expression you were looking at. Select the new one, then change the pictures that differ.</td></tr>
+<tr><td>Eyes disappear when you select a mouth.</td><td>They may be in the same layer. Pieces that appear together need separate layers.</td></tr>
+<tr><td>A piece covers everything behind it.</td><td>Check its transparency and front/back order. A complete character picture can cover the Base layer.</td></tr>
+<tr><td>Changing a thumbnail affects every pose.</td><td>Thumbnail choices belong to the expression. Upload pose-specific artwork for the same selected piece instead.</td></tr>
+<tr><td>Change Pose does nothing visible.</td><td>Confirm the character is already shown, the correct pose is selected, and that pose has different artwork or layout affecting a visible piece. A name alone adds no visual change.</td></tr>
+<tr><td>A piece disappears in other poses.</td><td>It may have been created with artwork only for one named pose. Add appropriate art for the other poses or Default.</td></tr>
+<tr><td>The character returns to a previous pose.</td><td>Check the Pose field of the next Show Character command.</td></tr>
+<tr><td>Changing expression leaves one piece unchanged.</td><td>Check Per-layer overrides on Show Character. Use preset lets the expression choose that layer.</td></tr>
+<tr><td>A layer will not follow a Pose Studio adjustment.</td><td>Check whether its selected piece already has an individual layout, which takes priority.</td></tr>
+<tr><td>Pose Studio shows extra transparent pieces.</td><td>Turn off Show unworn pieces. They are arrangement aids, not selected expression pieces.</td></tr>
+<tr><td>Test Play seems to skip the appearance change.</td><td>Place a Dialogue line or wait after it. Check for a later appearance command, Hide Character, or a screen covering the scene.</td></tr>
+</tbody>
+</table>
+  <p>For related workflows, see <a href="feature-workflows.html">Feature Workflows</a> or return to <a href="index.html">Documentation Home</a>.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

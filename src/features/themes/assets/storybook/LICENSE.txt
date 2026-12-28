@@ -1,0 +1,2 @@
+OldNewspaperTypes-Regular.ttf: OldNewspaper Types by Daniil Jakowlew (behance.net/damirap), SIL Open Font License 1.1 (see OFL.txt). Shipped unmodified.
+background.webp is drawn by Flourish (make-theme-assets.cjs).

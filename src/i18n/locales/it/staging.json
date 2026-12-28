@@ -1,0 +1,72 @@
+{
+  "panelTitle": "Area di scena",
+  "dragToResize": "Trascina per ridimensionare · Maiusc mantiene la forma",
+  "dragToResizeScale": "Trascina per ridimensionare (scala)",
+  "showEventIndicators": "Mostra indicatori comando",
+  "hideEventIndicators": "Nascondi indicatori comando",
+  "showVariableState": "Mostra stato variabili",
+  "hideVariableState": "Nascondi stato variabili",
+  "variableStateHeading": "Stato variabili",
+  "variableStateEmpty": "Ancora nessuna variabile — aggiungine qualcuna nella scheda Variabili.",
+  "variableTrackerToggle": "Variabili",
+  "variableTrackerTip": "Tracker variabili — osserva i valori delle tue variabili aggiornarsi in tempo reale mentre scorri i comandi.",
+  "eventNotificationsToggle": "Notifiche",
+  "eventNotificationsTip": "Notifiche comando — mostra sulla scena un'etichetta del comando attualmente in esecuzione.",
+  "boolOn": "Sì",
+  "boolOff": "No",
+  "videoLabel": "Video: {{name}}",
+  "submitButton": "Invia",
+  "inputPlaceholder": "Scrivi qui…",
+  "quickMenuBack": "Indietro",
+  "quickMenuLog": "Log",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "Salta",
+  "lightMarkerTitle": "{{type}} n.{{n}} — trascina per posizionare",
+  "lightCandle": "candela",
+  "lightStar": "stella",
+  "lightChristmas": "natale",
+  "lightSunbeam": "raggio di sole",
+  "lightShimmer": "bagliore",
+  "lightFireworks": "fuochi d'artificio",
+  "beamEndTitle": "Trascina per orientare il raggio di sole e impostarne la lunghezza",
+  "characterSize": "Dimensione:",
+  "fitHeight": "Adatta all'altezza",
+  "fitHeightTip": "Ridimensiona il personaggio per riempire l'altezza dello schermo",
+  "fitWidth": "Adatta alla larghezza",
+  "fitWidthTip": "Ridimensiona il personaggio per coprire la larghezza dello schermo",
+  "resetSize": "100%",
+  "resetSizeTip": "Riporta il personaggio alla dimensione originale",
+  "snapToggle": "Aggancio",
+  "snapTip": "Aggancio intelligente a bordi, centri e altri elementi. Tieni premuto Alt mentre trascini per posizionare liberamente.",
+  "chromeShow": "Mostra i pulsanti della tela",
+  "chromeHide": "Nascondi i pulsanti della tela (possono coprire l'immagine che stai allineando)",
+  "zoomIn": "Ingrandisci (Ctrl+rotellina)",
+  "zoomOut": "Riduci (Ctrl+rotellina)",
+  "zoomReset": "Torna all'adattamento",
+  "fromCommonEvent": "Dall'evento comune: {{name}} — le modifiche riguardano ogni scena che lo richiama. Fai doppio clic per aprirlo.",
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "Mostra su questa tela le aree cliccabili dell'HUD di gioco. Nel gioco l'HUD sta sopra la scena: un punto interattivo della scena che gli finisce sotto non riceve i clic.",
+  "hudOverlayToggle": "Aree HUD",
+  "hc": {
+    "backgroundLayer": "livello di sfondo"
+  },
+  "canvas": {
+    "crawlBadge": "↑ scorre da solo",
+    "scrollBadge": "↕ scorre il giocatore"
+  },
+  "explanation": {
+    "toggle": "Spiegazione dello stato",
+    "help": "Aiuto",
+    "dismiss": "Scusa la spiegazione della messa in scena"
+  },
+  "consistentSample": "Stage · predefiniti progetti · campione casuale medio",
+  "consistentSampleHelp": "Questa tela mostra un’anteprima ferma con i tuoi valori predefiniti e i rami selezionati. I valori casuali usano il centro del loro intervallo. Usa Gioca per vedere attese, salti, script e interazione.",
+  "f06": {
+    "stage": {
+      "scope": "Questa è un’anteprima del layout, quindi qui il tempo non scorre. Animazioni, video, particelle, luci in movimento ed effetti a tempo funzionano solo con Gioca."
+    }
+  },
+  "zoomFit": "Adatta · {{pct}}%",
+  "zoomRealTip": "Mostrato al {{pct}}% della dimensione reale. Clic per adattare.",
+  "dragToRotate": "Trascina per ruotare · Maiusc ruota a scatti di 15°"
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialogue Effects and Clickable Characters — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Dialogue &amp; Encounters</span>
+  </div>
+  <nav>
+    <a href="#open-the-practice-project">Open the practice project</a>
+    <a href="#find-the-examples-parts">Find the example's parts</a>
+    <a href="#make-the-locked-door-hint">Make the locked-door hint</a>
+    <a href="#choose-which-text-gets-effects">Choose which text gets effects</a>
+    <a href="#make-a-30-clickable-merchant">Make a 30% clickable merchant</a>
+    <a href="#understand-chance-and-retry">Understand chance and retry</a>
+    <a href="#save-and-return-safely">Save and return safely</a>
+    <a href="#when-something-looks-wrong">When something looks wrong</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="feature-workflows.html">Feature Workflows</a>
+      <a href="point-and-click-puzzles.html">Point-and-Click Puzzles</a>
+      <a href="character-poses-and-expressions.html">Character Layers, Expressions &amp; Poses</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Dialogue Effects and Clickable Characters</h1>
+  <p class="subtitle">Make a door explain why it is locked, combine text effects, and give a visiting character a chance to appear. These tools use visual controls; no scripts are needed.</p>
+  <h2 id="open-the-practice-project">Open the practice project</h2>
+  <p>This walkthrough uses <strong>The Courtyard</strong> as its example. The practice project is separate from the app and is not included in the installation.</p>
+  <p>If you have a copy, use <strong>Open Project</strong>, then <strong>Save As</strong> to keep your own practice copy. Otherwise, follow the setup steps below in a new project.</p>
+  <p>With the practice project open, try these steps in <strong>Test Play</strong>:</p>
+  <ol>
+  <li>Click <strong>Try door</strong>. Read the hint, then click the dialogue to finish it.</li>
+  <li>Click <strong>Take brass key</strong> and finish that line. The key button disappears.</li>
+  <li>Click <strong>Try door</strong> again to open it.</li>
+  <li>Use <strong>Walk away</strong>, then <strong>Visit courtyard</strong>, for a new chance to meet Mara. A visit can legitimately have no merchant.</li>
+  <li>When Mara appears, click her to run <strong>Talk to Mara</strong>.</li>
+  <li>Use <strong>Save checkpoint</strong> and <strong>Load checkpoint</strong> to try returning to a conversation or an empty visit. These use slot 1 in this sample.</li>
+</ol>
+  <p><strong>Hint screen</strong> demonstrates dialogue over a screen that pauses the scene. <strong>Back to courtyard</strong> closes that screen. The editor's <strong>Exit preview</strong> leaves Test Play.</p>
+  <p><img src="examples/dialogue-encounter-play.png" alt="The example's locked-door dialogue and visiting merchant" loading="lazy"></p>
+  <h2 id="find-the-examples-parts">Find the example's parts</h2>
+  <table>
+<thead><tr><th>Editor area</th><th>What to select</th><th>What it teaches</th></tr></thead>
+<tbody>
+<tr><td>Scenes</td><td>Courtyard → Show Character</td><td>A 30% encounter with an attached click area</td></tr>
+<tr><td>Characters</td><td>Mara</td><td>A Base layer plus a separate Coat layer; dialogue and name effects</td></tr>
+<tr><td>Events (Common Events)</td><td>Talk to Mara</td><td>A conversation that returns to the waiting story</td></tr>
+<tr><td>UI → Screens</td><td>Courtyard controls → Try door</td><td>Display Dialogue, conditions and actions that run in order</td></tr>
+<tr><td>UI → Screens</td><td>Hint screen → Read a hint</td><td>Dialogue above a paused scene</td></tr>
+<tr><td>Variables</td><td>Key found; Hints finished; Conversations finished</td><td>Puzzle state and writes made after reading</td></tr>
+</tbody>
+</table>
+  <p>The final <strong>Wait</strong> command keeps each practice scene open.</p>
+  <h2 id="make-the-locked-door-hint">Make the locked-door hint</h2>
+  <ol>
+  <li>Select a button or hot spot and open its action list.</li>
+  <li>Add <strong>Display Dialogue</strong>. If the editor asks to run the whole list in order, review the list and enable that option.</li>
+  <li>Leave the speaker empty for a narrator, or choose a character. Write “The door is locked. Find the brass key nearby.”</li>
+  <li>In <strong>Effects</strong>, choose <strong>Custom effects</strong>. Add <strong>Wave</strong> and <strong>Rainbow</strong>, then <strong>Apply</strong>.</li>
+  <li>Highlight <strong>locked</strong> in the text and choose <strong>Selected text effects</strong>. Add <strong>Shake</strong>, choose <strong>Add to line effects</strong>, and <strong>Apply</strong>.</li>
+  <li>Add <strong>Set Variable</strong> after the dialogue if you want to remember that the player read the hint. It runs after the line finishes.</li>
+  <li>Apply the action draft and try the button in Test Play.</li>
+</ol>
+  <p>The sample gives the hint a <strong>Key found → is off</strong> condition. The action that opens the door has <strong>Key found → is on</strong>. Add another Display Dialogue action for another line.</p>
+  <p>The small text preview checks appearance. Test Play checks conditions, voices, waiting and the rest of the action list. <strong>Cancel</strong> leaves the project unchanged; <strong>Undo</strong> reverses an applied edit.</p>
+  <p><img src="examples/dialogue-effects-editor.png" alt="Combined text effects in the editor" loading="lazy"></p>
+  <h2 id="choose-which-text-gets-effects">Choose which text gets effects</h2>
+  <table>
+<thead><tr><th>Choice</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Use character effects</td><td>Follows the speaker's default dialogue effects</td></tr>
+<tr><td>Custom effects</td><td>Gives this line its own combination</td></tr>
+<tr><td>No line effect</td><td>Removes the whole-line effect; selected words can still have effects</td></tr>
+<tr><td>Selected text → Add to line effects</td><td>Combines the selection's effects with the line's effects</td></tr>
+<tr><td>Selected text → Replace line effects</td><td>Uses only the selection's effects on those words</td></tr>
+</tbody>
+</table>
+  <p>For character defaults, open <strong>Characters → Dialogue &amp; Voice</strong>. The classic view uses <strong>Style</strong>. <strong>Dialogue text</strong> and <strong>Name</strong> are separate. Choosing a speaker identifies who is talking; it does not place their sprite.</p>
+  <p>Keep effects gentle and check <strong>Preview motion</strong>. Players can reduce or disable animated motion. Existing effects and inline tags keep their behavior until you edit them. The <a href="feature-workflows.html#20-dialogue-text-effects">text-effects workflow</a> covers limits, selected words and translations.</p>
+  <h2 id="make-a-30-clickable-merchant">Make a 30% clickable merchant</h2>
+  <ol>
+  <li>Set up a character with an expression and the artwork you want. See <a href="character-poses-and-expressions.html">Layers, Expressions and Poses</a>.</li>
+  <li>Open <strong>Events (Common Events)</strong>. Create <strong>Talk to merchant</strong>, use the <strong>Called</strong> trigger, leave it enabled, and add a Dialogue command.</li>
+  <li>Near the beginning of the room scene, add <strong>Show Character</strong>. Select the character, expression and pose. Set its position, size and transition.</li>
+  <li>Open <strong>Chance &amp; On click</strong>. Expand <strong>Chance to appear</strong>, enable its checkbox, set <strong>Chance</strong> to <strong>30%</strong>, and set <strong>Try again</strong> to <strong>Once per scene visit</strong>.</li>
+  <li>Enable <strong>On click</strong> and choose <strong>Talk to merchant</strong>. Fill in event inputs if the event has any.</li>
+  <li>Set a clear <strong>Click label</strong>, such as “Talk to merchant.” Use <strong>Edit click area</strong> to fit the drawing. The area moves, turns and disappears with the character.</li>
+  <li>Use <strong>Try encounter</strong> to check the setup, then exit the preview and <strong>Apply</strong> the draft.</li>
+  <li>Test the complete scene. Leave for another scene and return to try another visit.</li>
+</ol>
+  <p><img src="examples/character-encounter-editor.png" alt="Chance and click controls in the editor" loading="lazy"></p>
+  <p>To place a character after a button, key or other interaction, choose <strong>Show Character</strong> in that interaction's action list. Review <strong>Run in order</strong>, choose the same appearance and optional chance/click settings, then Apply. <strong>Hide Character</strong> removes them. Screen actions place characters in the active story scene; they do not create a separate screen-owned sprite or spawn into a title menu.</p>
+  <p>One character has one main sprite in a scene. Showing that character again updates it. <strong>Keep if already shown</strong> leaves an existing sprite alone and does not use a chance attempt. Use separate characters if you need separate simultaneous sprites.</p>
+  <h2 id="understand-chance-and-retry">Understand chance and retry</h2>
+  <table>
+<thead><tr><th>Situation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Chance disabled</td><td>The eligible Show runs normally</td></tr>
+<tr><td>0% / 100%</td><td>Never / always succeeds when eligible</td></tr>
+<tr><td>Once per scene visit</td><td>This Show tries once during that visit, including a miss</td></tr>
+<tr><td>Every activation</td><td>Each new eligible run tries again; a redraw is not a new run</td></tr>
+<tr><td>Conditions are false</td><td>No attempt is used</td></tr>
+<tr><td>The character appeared, then was hidden</td><td>The same once-per-visit Show does not give another chance</td></tr>
+<tr><td>Leave the scene and return</td><td>Starts a new visit and a new attempt</td></tr>
+<tr><td>Another Show command or action</td><td>Has its own attempt; it does not share the first Show's result</td></tr>
+</tbody>
+</table>
+  <p>30% is a chance each time, not a promise of exactly three appearances in ten visits. A failed Show does not remove a character already on stage. A character being placed or removed cannot be clicked mid-transition.</p>
+  <p>In <strong>Try encounter</strong>, <strong>Show character</strong> shows the chosen look without rolling. <strong>Try chance</strong> uses the chosen chance and frequency. <strong>New visit</strong> clears the previous visit; <strong>Reset</strong> clears the sample's trial state. <strong>Show click area</strong> reveals the attached area. This copied sample does not change your project's variables or playthrough saves. The ordinary placement preview always shows the character so you can edit it.</p>
+  <h2 id="save-and-return-safely">Save and return safely</h2>
+  <p>Saves keep dialogue progress, waiting actions, encounter results and in-progress entrances/exits. A saved miss stays missed. Loading a conversation resumes its original return point rather than calling it twice. Rewind restores the earlier encounter state.</p>
+  <p>A screen set to restart on load cancels its unfinished interaction rather than resuming it. Save options (permanent progress and the save picture) are in <strong>Settings → General → Player defaults → Player saves</strong>.</p>
+  <p>Use <strong>Save Project</strong> for authoring changes. Use an in-game save for play progress. Rebuild the game after editing; an older export keeps its older content and engine.</p>
+  <h2 id="when-something-looks-wrong">When something looks wrong</h2>
+  <table>
+<thead><tr><th>What you see</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>No merchant this visit</td><td>A 30% miss is normal. Use Try encounter → Show character to inspect the art.</td></tr>
+<tr><td>Try chance keeps doing nothing</td><td>Once per scene visit has already tried. Use New visit or leave and return.</td></tr>
+<tr><td>The sprite appears but cannot be clicked</td><td>Enable On click, choose an enabled event with commands, wait for its entrance, and check for a covering screen.</td></tr>
+<tr><td>Clicks do not match the artwork</td><td>Use Edit click area. Transparent margins are still part of the image bounds.</td></tr>
+<tr><td>A pose has no visible difference</td><td>A pose needs different art or layout; its name alone does not create a new look.</td></tr>
+<tr><td>A hint blocks later actions</td><td>Display Dialogue waits for reading. Click to reveal the rest, then click to finish the line.</td></tr>
+<tr><td>Loading changes the chance result</td><td>Check the screen's restart setting.</td></tr>
+<tr><td>Controls are missing</td><td>Use a build that includes these tools; older releases cannot author or render them.</td></tr>
+</tbody>
+</table>
+  <p>The example and these instructions use English labels. Editor controls are translated into all eleven included languages. This guide does not add automatic translation of your game's authored dialogue.</p>
+  <p>General screen text animation, speech bubbles, action-created choices, screen-owned characters, weighted encounter tables and multiple copies of one character are separate features, not part of these tools.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

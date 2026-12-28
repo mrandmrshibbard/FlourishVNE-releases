@@ -1,0 +1,72 @@
+{
+  "panelTitle": "舞台区",
+  "dragToResize": "拖动以调整大小 · 按住 Shift 保持形状",
+  "dragToResizeScale": "拖动以调整大小（缩放）",
+  "showEventIndicators": "显示命令指示器",
+  "hideEventIndicators": "隐藏命令指示器",
+  "showVariableState": "显示变量状态",
+  "hideVariableState": "隐藏变量状态",
+  "variableStateHeading": "变量状态",
+  "variableStateEmpty": "暂无变量——请在“变量”标签页中添加。",
+  "variableTrackerToggle": "变量",
+  "variableTrackerTip": "变量追踪器——在您逐条执行命令时实时查看变量值的更新。",
+  "eventNotificationsToggle": "通知",
+  "eventNotificationsTip": "命令通知——在舞台上显示当前正在播放的命令标签。",
+  "boolOn": "是",
+  "boolOff": "否",
+  "videoLabel": "视频：{{name}}",
+  "submitButton": "提交",
+  "inputPlaceholder": "在此输入…",
+  "quickMenuBack": "返回",
+  "quickMenuLog": "记录",
+  "quickMenuAuto": "Auto",
+  "quickMenuSkip": "跳过",
+  "lightMarkerTitle": "{{type}} #{{n}} — 拖动以定位",
+  "lightCandle": "蜡烛",
+  "lightStar": "星星",
+  "lightChristmas": "圣诞",
+  "lightSunbeam": "阳光",
+  "lightShimmer": "微光",
+  "lightFireworks": "烟花",
+  "beamEndTitle": "拖动以调整阳光的方向和长度",
+  "characterSize": "大小：",
+  "fitHeight": "适应高度",
+  "fitHeightTip": "将角色缩放到充满屏幕高度",
+  "fitWidth": "适应宽度",
+  "fitWidthTip": "将角色缩放到横跨屏幕宽度",
+  "resetSize": "100%",
+  "resetSizeTip": "将角色恢复为原始大小",
+  "snapToggle": "吸附",
+  "snapTip": "智能吸附到边缘、中心和其他元素。拖动时按住 Alt 可自由摆放。",
+  "chromeShow": "显示画布按钮",
+  "chromeHide": "隐藏画布按钮（它们可能遮住你正在对齐的素材）",
+  "zoomIn": "放大（Ctrl+滚轮）",
+  "zoomOut": "缩小（Ctrl+滚轮）",
+  "zoomReset": "恢复适应大小",
+  "fromCommonEvent": "来自公共事件：{{name}}——在此修改会影响所有调用它的场景。双击可打开。",
+  "hudOverlayLabel": "HUD",
+  "hudOverlayTip": "在此画布上显示游戏 HUD 的可点击区域。游戏中 HUD 位于场景之上——被它盖住的场景热区将收不到点击。",
+  "hudOverlayToggle": "HUD 区域",
+  "hc": {
+    "backgroundLayer": "背景图层"
+  },
+  "canvas": {
+    "crawlBadge": "↑ 自动滚动",
+    "scrollBadge": "↕ 玩家滚动"
+  },
+  "explanation": {
+    "toggle": "要求解释",
+    "help": "帮助帮助帮助帮助帮助帮助帮助帮助帮助帮助",
+    "dismiss": "解散状态解释"
+  },
+  "consistentSample": "· 中等随机抽样",
+  "consistentSampleHelp": "此画布使用你的默认值和所选分支显示静态预览。随机值取其范围的中间值。要查看等待、跳转、脚本和互动，请使用“游玩”。",
+  "f06": {
+    "stage": {
+      "scope": "这是布局预览，时间不会在这里流逝。动画、视频、粒子、移动的光源和定时效果只有在使用“游玩”时才会运行。"
+    }
+  },
+  "zoomFit": "适应 · {{pct}}%",
+  "zoomRealTip": "当前为实际游戏尺寸的 {{pct}}%。点击以适应。",
+  "dragToRotate": "拖动以旋转 · 按住 Shift 每次转 15°"
+}

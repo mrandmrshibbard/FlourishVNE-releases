@@ -1,0 +1,33 @@
+{
+  "tabs": {
+    "scenes": "Scenes",
+    "characters": "Characters",
+    "ui": "UI / Screens",
+    "assets": "Assets",
+    "variables": "Variables",
+    "commonEvents": "Common Events",
+    "storyBible": "Story Bible",
+    "systems": "Systems",
+    "miniGames": "Mini Games",
+    "settings": "Settings"
+  },
+  "desc": {
+    "scenes": "Create and edit story scenes with dialogue, choices, and commands",
+    "characters": "Design characters with layered sprites and expressions",
+    "ui": "Design in-game UI elements and menu screens",
+    "assets": "Manage images, audio, and video files",
+    "variables": "Create and manage story variables and game state",
+    "commonEvents": "Reusable command sequences triggered from scenes",
+    "storyBible": "Keep your synopsis, character notes, and glossary of story terms",
+    "systems": "Opt-in gameplay systems like Inventory, and the item registry",
+    "miniGames": "Build playable mini games shown by the Show Mini Game command",
+    "settings": "Configure project settings and preferences"
+  },
+  "rightClickHint": " | Right-click to focus manager window",
+  "openInWindow": "Open or focus {{label}} in separate window",
+  "expandLabels": "Show all tab labels",
+  "collapseLabels": "Collapse tabs to icons",
+  "f09": {
+    "navigation": "Editor sections"
+  }
+}

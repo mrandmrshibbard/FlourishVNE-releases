@@ -1,0 +1,33 @@
+{
+  "tabs": {
+    "scenes": "Szenen",
+    "characters": "Charaktere",
+    "ui": "UI / Bildschirme",
+    "assets": "Assets",
+    "variables": "Variablen",
+    "commonEvents": "Gemeinsame Ereignisse",
+    "storyBible": "Story-Bibel",
+    "systems": "Systeme",
+    "miniGames": "Minispiele",
+    "settings": "Einstellungen"
+  },
+  "desc": {
+    "scenes": "Erstelle und bearbeite Story-Szenen mit Dialogen, Auswahlen und Befehlen",
+    "characters": "Gestalte Charaktere mit Sprite-Ebenen und Ausdrücken",
+    "ui": "Gestalte In-Game-UI-Elemente und Menü-Bildschirme",
+    "assets": "Verwalte Bild-, Audio- und Videodateien",
+    "variables": "Erstelle und verwalte Story-Variablen und Spielstatus",
+    "commonEvents": "Wiederverwendbare Befehlsfolgen, die aus Szenen ausgelöst werden",
+    "storyBible": "Bewahre Synopsis, Charakternotizen und ein Glossar deiner Story-Begriffe auf",
+    "systems": "Optionale Gameplay-Systeme wie Inventar und das Gegenstands-Register",
+    "miniGames": "Baue spielbare Minispiele für den Befehl „Minispiel anzeigen“",
+    "settings": "Konfiguriere Projekteinstellungen und Vorlieben"
+  },
+  "rightClickHint": " | Rechtsklick fokussiert das Manager-Fenster",
+  "openInWindow": "{{label}} in separatem Fenster öffnen oder fokussieren",
+  "expandLabels": "Alle Tab-Beschriftungen anzeigen",
+  "collapseLabels": "Tabs zu Symbolen einklappen",
+  "f09": {
+    "navigation": "Schnitte des Editors"
+  }
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find and Replace — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>Find and Replace</span>
+  </div>
+  <nav>
+    <a href="#open-it">Open it</a>
+    <a href="#replace-a-word-step-by-step">Replace a word, step by step</a>
+    <a href="#what-it-changes">What it changes</a>
+    <a href="#text-codes-and-effects-stay-safe">Text codes and effects stay safe</a>
+    <a href="#narrow-it-down">Narrow it down</a>
+    <a href="#undo">Undo</a>
+    <a href="#find-without-replacing">Find without replacing</a>
+    <a href="#examples">Examples</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="guide-index.html">Feature Guides</a>
+      <a href="how-do-i.html">How Do I…?</a>
+      <a href="guide-fast-writing.html">Write Scenes Quickly</a>
+      <a href="guide-script-import.html">Import a Script</a>
+      <a href="guide-script-export.html">Export the Script</a>
+      <a href="guide-word-count.html">Word Count</a>
+      <a href="guide-notes.html">Notes on Commands</a>
+      <a href="guide-test-play-tools.html">Test-Play Tools</a>
+      <a href="guide-version-history.html">Version History</a>
+      <a href="guide-movement-per-pose.html">Movement in Each Pose</a>
+      <a href="guide-smaller-builds.html">Make Your Game Smaller</a>
+      <a href="license.html">License &amp; Selling Your Game</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Find and Replace</h1>
+  <p class="subtitle">Renamed a character, a town or a magic sword? Find and replace changes a word or phrase everywhere players read it, in one go. You see every place first, can keep any of them as they are, and one Undo puts everything back.</p>
+  <h2 id="open-it">Open it</h2>
+  <ol>
+  <li>Click <strong>Find in project</strong> in the bar above the editor.</li>
+  <li>Click <strong>Replace…</strong> at the top of the window.</li>
+</ol>
+  <p>The window's title changes to <strong>Find and replace</strong>. To go back to plain searching, click <strong>Just find</strong>.</p>
+  <h2 id="replace-a-word-step-by-step">Replace a word, step by step</h2>
+  <p>Say your character <em>Al</em> is now called <em>Albert</em>.</p>
+  <ol>
+  <li>In the first box, type what to find: <code>Al</code>.</li>
+  <li>In <strong>Replace with…</strong>, type the new text: <code>Albert</code>.</li>
+  <li>Tick <strong>Whole words only</strong>, so <em>Also</em> and <em>Alarm</em> aren't changed.</li>
+  <li>Tick <strong>Match capitals</strong> if capitals matter. Without it, <code>al</code>, <code>Al</code> and <code>AL</code> all count.</li>
+  <li>Read the list. The status line says how many places it found (<strong>Places found: 5</strong>), and each place shows:
+  <ul>
+  <li>where it is, for example <em>Scene: Rooftop › Command 1: Dialogue — Mia: "Al said…" › Text</em>;</li>
+  <li>a preview of the change: the old words crossed out in red, the new words in green, with a little of the text around them;</li>
+  <li><strong>×2</strong> (or more) when the words appear more than once in that place.</li>
+</ul></li>
+  <li><strong>Untick</strong> any place you want to keep as it is.</li>
+  <li>Click <strong>Replace ticked (4)</strong>.</li>
+</ol>
+  <p>The status line says <strong>Places changed: 4. Press <kbd>Ctrl+Z</kbd> to put them back.</strong></p>
+  <h2 id="what-it-changes">What it changes</h2>
+  <p>Find and replace works on the text players read:</p>
+  <ul>
+  <li>dialogue lines and narration;</li>
+  <li>choice answers;</li>
+  <li>phone texts and messages;</li>
+  <li>text shown with Show Text, and text in buttons;</li>
+  <li>character names;</li>
+  <li>item names and descriptions;</li>
+  <li>text on your screens and menus;</li>
+  <li>the labels players see for variables.</li>
+</ul>
+  <p>It <strong>never</strong> changes:</p>
+  <ul>
+  <li>scene names, label names or other names only you see in the editor;</li>
+  <li>file names of pictures, sounds and videos;</li>
+  <li>anything Flourish uses to link things together, so nothing breaks.</li>
+</ul>
+  <p>Changing a <strong>character's name</strong> here renames the character everywhere, including the name shown above their lines. If you only want to change the lines and keep the name, untick the place that says <em>Character: …</em>.</p>
+  <h2 id="text-codes-and-effects-stay-safe">Text codes and effects stay safe</h2>
+  <p>Lines can hold codes like <code>[pause 1]</code>, <code>[shake]…[/shake]</code> or <code>[br]</code>, and text effects on part of a line. Find and replace steps around them:</p>
+  <ul>
+  <li>searching for <em>shake</em> changes the word <em>shake</em> in your story, but never the <code>[shake]</code> code;</li>
+  <li>a line with a text effect on part of it keeps its effect working after the replace. Only when you replace all the words of that part with nothing, the effect goes too, since there's nothing left to show it on.</li>
+</ul>
+  <p>Variable names in curly brackets, like <code>{Gold}</code>, are normal text: if you search for <em>Gold</em> with Whole words only, <code>{Gold}</code> is found too. Untick it if you want to keep it.</p>
+  <h2 id="narrow-it-down">Narrow it down</h2>
+  <ul>
+  <li>The <strong>area</strong> list (it says <strong>All areas</strong>) limits the search to one kind of place, for example only scenes or only characters.</li>
+  <li><strong>Match capitals</strong> and <strong>Whole words only</strong> can be changed at any time; the list updates straight away.</li>
+  <li>Click the location of any place to jump there and look at it. (The window closes; open it again to carry on.)</li>
+</ul>
+  <h2 id="undo">Undo</h2>
+  <p>All the changes are made in one step. <strong>One <kbd>Ctrl+Z</kbd> puts every one of them back.</strong></p>
+  <p>For extra safety before a big rename, save your project first. Then you can also go back with <strong><a href="guide-version-history.html">Version History</a></strong>.</p>
+  <h2 id="find-without-replacing">Find without replacing</h2>
+  <p>Without <strong>Replace…</strong>, Find in project is a search across your whole project: names, dialogue, descriptions, notes on commands, story bible sections and more. Type a few words; every result must contain all of them. Click a result to go there. It shows up to 100 results; type more words to narrow it.</p>
+  <h2 id="examples">Examples</h2>
+  <table>
+<thead><tr><th>Find</th><th>Replace with</th><th>Ticks</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>Al</code></td><td><code>Albert</code></td><td>Whole words, Match capitals</td><td><em>Al said</em> → <em>Albert said</em>; <em>Also</em> stays.</td></tr>
+<tr><td><code>colour</code></td><td><code>color</code></td><td>(none)</td><td><em>Colour</em> and <em>colour</em> both change.</td></tr>
+<tr><td><code>Mr. Smith</code></td><td><code>Dr. Smith</code></td><td>Match capitals</td><td>Every <em>Mr. Smith</em> becomes <em>Dr. Smith</em>.</td></tr>
+<tr><td><code>...</code></td><td><code>…</code></td><td>(none)</td><td>Three dots become one ellipsis character.</td></tr>
+</tbody>
+</table>
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p><strong>It found words inside other words.</strong> Tick <strong>Whole words only</strong>.</p>
+  <p><strong>It changed the character's name and I didn't want that.</strong> Press <kbd>Ctrl+Z</kbd>, then replace again with the <em>Character</em> place unticked.</p>
+  <p><strong>A place I expected isn't listed.</strong> Only text players read is searched. Scene names, file names and notes aren't replaced. Check the spelling, and untick Match capitals and Whole words only to find more.</p>
+  <p><strong>The list is long.</strong> Use the area list to search one kind of place at a time, or type a longer phrase.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+{
+  "confirmationModal": {
+    "confirmDelete": "确认删除"
+  },
+  "loadingOverlay": {
+    "processing": "处理中……"
+  },
+  "keyboardShortcuts": {
+    "title": "键盘快捷键",
+    "footer": "随时按 <k>?</k> 显示此面板",
+    "categories": {
+      "navigation": "导航",
+      "events": "命令（场景编辑器）",
+      "history": "历史记录",
+      "general": "通用"
+    },
+    "items": {
+      "goScenes": "前往“场景”标签",
+      "goCharacters": "前往“角色”标签",
+      "goUiScreens": "前往“UI 界面”标签",
+      "goAssets": "前往“资源”标签",
+      "goVariables": "前往“变量”标签",
+      "goSettings": "前往“设置”标签",
+      "deselect": "取消选择 / 关闭面板",
+      "copyEvents": "复制所选命令",
+      "pasteEvents": "粘贴命令",
+      "selectAllEvents": "选择全部命令",
+      "deleteEvents": "删除所选命令",
+      "selectSingle": "选择单个命令",
+      "selectRange": "选择命令范围",
+      "addRemoveSelection": "添加到/移出选择",
+      "undo": "撤销上一步操作",
+      "redo": "重做操作",
+      "redoAlt": "重做操作（备用）",
+      "showHelp": "显示此帮助面板",
+      "save": "保存项目",
+      "duplicateEvents": "创建所选命令的副本",
+      "commandPalette": "查找命令，按 Enter 添加",
+      "duplicateCharacter": "创建当前角色的副本（角色）"
+    }
+  },
+  "importSummary": {
+    "title": "导入项目摘要",
+    "intro": "导入前请检查项目。你可以覆盖现有项目、作为副本导入或取消。",
+    "exportedAt": "导出于：{{date}}",
+    "titleLabel": "标题",
+    "idLabel": "ID",
+    "embeddedAssets": "内嵌资源",
+    "backgrounds": "背景",
+    "images": "图片",
+    "audio": "音频",
+    "videos": "视频",
+    "characters": "角色",
+    "uiImages": "UI 图片",
+    "warnings": "警告",
+    "warningsDesc": "导出此项目时，有些文件未能包含进来（通常是从网站链接的文件）。导入后这些文件会缺失。",
+    "andMore": "……还有 {{count}} 项",
+    "cancel": "取消",
+    "importSave": "导入并保存",
+    "importCopy": "作为副本导入",
+    "overwrite": "覆盖"
+  },
+  "autoUpdate": {
+    "updateError": "更新出错：{{message}}",
+    "unknownError": "未知错误",
+    "updateFailed": "更新失败",
+    "retry": "重试",
+    "dismiss": "忽略",
+    "dismissErrorAria": "忽略错误",
+    "readyNamed": "Flourish v{{version}} 已就绪",
+    "readyGeneric": "Flourish 更新已就绪",
+    "installing": "安装中……",
+    "restart": "重启并更新",
+    "dismissUpdate": "忽略——更新将在你下次关闭应用时应用",
+    "dismissUpdateAria": "忽略更新通知"
+  },
+  "changelog": {
+    "title": "最新更改",
+    "yourVersion": "你的版本：v{{version}}",
+    "updateAvailable": "→ 有可用更新！",
+    "electronOnly": "更新说明可在桌面（Electron）应用中查看。",
+    "noReleases404": "未找到任何发行版。请稍后再来查看更新！",
+    "fetchFailed": "获取更新日志失败（{{status}}）",
+    "loading": "正在加载更新日志……",
+    "errorPrefix": "错误：{{message}}",
+    "versionDate": "版本 {{tag}} - {{date}}",
+    "new": "新增",
+    "noNotes": "暂无发行说明。",
+    "downloading": "下载中…… {{percent}}%",
+    "installing": "安装中……",
+    "retryUpdate": "重试更新",
+    "restartUpdate": "重启并更新",
+    "viewGithub": "在 GitHub 上查看 →",
+    "noInfo": "暂无发行信息。",
+    "updateFailed": "更新失败",
+    "updaterCommFailed": "无法与更新程序通信",
+    "unknownError": "未知错误",
+    "close": "关闭发布注释",
+    "cachedNotes": "显示保存的发布便条。 连接到互联网以检查更新的信息。"
+  },
+  "guidedTour": {
+    "stepCounter": "第 {{current}} 步，共 {{total}} 步",
+    "skip": "跳过引导",
+    "getStarted": "开始使用！",
+    "next": "下一步",
+    "steps": {
+      "sceneEditorTitle": "场景编辑器",
+      "sceneEditorDesc": "这是你的场景编辑器。通过为每个场景添加对话、选择和效果来构建你的故事。",
+      "livePreviewTitle": "实时预览",
+      "livePreviewDesc": "在构建过程中实时查看你的视觉小说。改动会立即显示！",
+      "assetsTitle": "角色与资源",
+      "assetsDesc": "在资源面板中管理你的角色、背景、音乐和图片。",
+      "commandPaletteTitle": "命令面板",
+      "commandPaletteDesc": "按名称或用途搜索命令。提示信息会显示 + 按钮将在哪里添加命令。先从对话开始，再添加选项让对话分支。",
+      "gameSettingsTitle": "游戏设置",
+      "gameSettingsDesc": "设置用于控制本游戏的分辨率、默认值和特殊界面。你个人的编辑器偏好保存在这台电脑上。",
+      "buildTitle": "构建与导出",
+      "buildDesc": "保存项目，然后点击“生成”。查看列出的问题，逐个打开并修复。务必在目标设备上测试完成的游戏。",
+      "readyTitle": "你已准备就绪！",
+      "readyDesc": "这就是基础内容！探索编辑器，自由尝试，创作出令人惊艳的作品。"
+    }
+  },
+  "helpPanel": {
+    "title": "帮助与参考",
+    "searchPlaceholder": "搜索命令、快捷键、技巧……",
+    "recipes": "“怎么做…？”教程",
+    "allGuides": "全部指南",
+    "gettingStarted": "入门",
+    "eventsReference": "命令参考",
+    "eventsCount": "{{count}} 个命令",
+    "keyboardShortcuts": "键盘快捷键",
+    "tipsTricks": "提示与技巧",
+    "parameters": "参数",
+    "example": "示例",
+    "noResults": "未找到与“{{query}}”匹配的结果",
+    "noResultsHint": "尝试搜索命令名称、类别或关键词。",
+    "footer": "Flourish Visual Novel Engine",
+    "categories": {
+      "Story": "故事",
+      "Visual": "视觉",
+      "Audio": "音频",
+      "Logic": "逻辑",
+      "Flow": "流程",
+      "Effects": "效果",
+      "Organization": "组织",
+      "More": "更多"
+    },
+    "gs": {
+      "step1Title": "1. 创建项目",
+      "step1Desc": "在项目中心点击“新建项目”，或点击“打开项目”继续你保存的项目（.flourish 文件）。",
+      "step2Title": "2. 添加场景",
+      "step2Desc": "使用“场景”标签创建场景。每个场景包含一系列构成你故事的命令。",
+      "step3Title": "3. 添加命令",
+      "step3Desc": "在场景中添加“对话”“显示角色”“设置背景”等命令来讲述你的故事。",
+      "step4Title": "4. 添加角色与资源",
+      "step4Desc": "使用“角色”标签创建带表情的角色，使用“资源”标签导入背景、图片和音频。",
+      "step5Title": "5. 测试与保存",
+      "step5Desc": "点击“运行”测试游戏。点击“保存”将项目保存为 .flourish 文件，准备好后点击“构建”制作玩家可以运行的游戏。"
+    },
+    "shortcuts": {
+      "undo": "撤销上一步操作",
+      "redo": "重做上一步操作",
+      "redoAlt": "重做上一步操作（备用）",
+      "save": "导出 / 保存项目",
+      "delete": "删除所选命令",
+      "copy": "复制所选命令",
+      "paste": "粘贴命令",
+      "play": "播放 / 预览场景",
+      "escape": "关闭面板或取消操作",
+      "duplicate": "创建所选命令的副本",
+      "commandPalette": "查找命令，按 Enter 添加"
+    },
+    "tips": {
+      "itemsTitle": "物品即数值变量",
+      "itemsTip": "每个物品都由一个以其命名的数值变量支撑，因此你可以在任何条件中检查是否拥有它，并用 {ItemName} 显示数量。",
+      "inventoryTitle": "将“行”留空以自动填充",
+      "inventoryTip": "将物品栏网格的“行”留空会自动用格子填满它的方框，使整个物品栏可见。调整元素大小以添加行。",
+      "shopTitle": "两个网格构成一个商店",
+      "shopTip": "商店界面使用两个物品网格：一个绑定到商店列表并带有“购买”按钮，另一个是玩家物品栏网格，带有指向它的“出售”按钮。",
+      "hotkeysTitle": "用按键打开界面",
+      "hotkeysTip": "在界面的检查器中，设置一个键盘快捷键以在游戏中切换显示它（非常适合物品栏）。请避免使用空格/回车、H、Ctrl 和 Esc，这些是保留键。",
+      "organizeTitle": "用场景来组织",
+      "organizeTip": "将你的故事拆分为逻辑场景。每个场景应代表一个独立的地点、对话或事件。这样更便于浏览和编辑你的项目。",
+      "variablesTitle": "用变量实现分支",
+      "variablesTip": "用变量跟踪玩家的选择（例如“friendshipLevel”、“route”）。使用条件根据这些值创建分支路径，让故事更具动态性。",
+      "previewTitle": "勤于预览",
+      "previewTip": "经常使用“播放”按钮来测试你的场景。这有助于尽早发现对话错误、缺失的转场和节奏问题。",
+      "audioTitle": "分层叠加你的音频",
+      "audioTip": "将背景音乐与音效结合，营造沉浸式场景。使用淡入/淡出时长，让场景之间的音频过渡更流畅。",
+      "labelsTitle": "用标签实现循环",
+      "labelsTip": "要重复场景的一部分，在开始处放一个“标签”，再用“跳转到标签”回到那里——很适合重玩谜题或重复对话。",
+      "stackingTitle": "让多件事同时发生",
+      "stackingTip": "把一条命令拖到另一条命令上即可堆叠。堆叠的命令会同时开始——例如在同一刻显示角色、更换背景并播放音乐。",
+      "branchesTitle": "用分支安排故事路线",
+      "branchesTip": "分支只会在条件成立时运行其中的命令。为其他情况添加“否则如果”/“否则”，并给每个分支设置颜色，方便快速辨认路线。",
+      "effectsTitle": "用屏幕效果营造戏剧感",
+      "effectsTip": "把“震动屏幕”“屏幕闪烁”“屏幕着色”与音效搭配，营造爆炸或真相揭晓等戏剧性时刻。"
+    },
+    "commands": {
+      "GiveItem": {
+        "desc": "给予玩家一定数量的物品栏物品（对于唯一物品，将数量设为 1）。",
+        "example": "在宝箱场景之后，给予玩家“金钥匙”（数量 1），以便玩家打开上锁的门。"
+      },
+      "UseItem": {
+        "desc": "使用一个物品：执行它的使用效果，如果该物品是消耗品，则将其数量减一。",
+        "example": "对“生命药水”使用物品会执行其效果（生命值提升 50），并从背包中移除一瓶药水。"
+      },
+      "DestroyItem": {
+        "desc": "在不使用的情况下从玩家处移除部分或全部某物品；数量永不低于零。",
+        "example": "当桥燃烧时，对“绳子”使用销毁物品并开启“全部”，以拿走玩家的所有绳子。"
+      },
+      "RestockCollection": {
+        "desc": "将商店或仓库物品列表补充回其库存水平，遵循该列表的补货规则。",
+        "example": "在“你过夜休息”之后，对“杂货店”使用补充物品列表，让它的货物在早晨恢复。"
+      },
+      "BuyItem": {
+        "desc": "从商店列表购买一个物品，花费该列表的货币（若买不起或缺货则不执行任何操作）。",
+        "example": "在过场动画中，从“铁匠”列表购买一把“剑”；金币会自动扣除。"
+      },
+      "SellItem": {
+        "desc": "将玩家拥有的物品出售给商店列表，支付其价格乘以商店的出售比率。",
+        "example": "任务结束后，将一枚“旧戒指”出售给“商人”列表以移除它并支付金币。"
+      },
+      "Dialogue": {
+        "desc": "显示角色对话，可选显示说话者姓名和头像。",
+        "example": "在屏幕左侧显示 Sakura 说“你好！”。"
+      },
+      "Choice": {
+        "desc": "向玩家呈现多个影响故事走向的选项。",
+        "example": "向玩家提问“你去哪里？”，选项为“公园”、“图书馆”、“家”。"
+      },
+      "BranchStart": {
+        "desc": "只有条件成立时才运行其中的命令。为其他情况添加“否则如果”/“否则”。",
+        "example": "如果信任值为 5 或以上，显示友好的回答；否则显示冷淡的回答。"
+      },
+      "BranchEnd": {
+        "desc": "结束先前打开的分支区块。",
+        "example": "关闭“Sakura 路线”分支区块。"
+      },
+      "ShowCharacter": {
+        "desc": "在屏幕上显示角色立绘，带有位置和表情。",
+        "example": "以快乐表情在中心位置显示 Kai，在 0.5 秒内淡入。"
+      },
+      "HideCharacter": {
+        "desc": "通过转场将角色从屏幕上移除。",
+        "example": "用淡出转场在 1 秒内隐藏 Sakura。"
+      },
+      "SetBackground": {
+        "desc": "更改场景的背景图片。",
+        "example": "在 1 秒内以交叉淡化将背景设为“school_hallway”。"
+      },
+      "ShowText": {
+        "desc": "在屏幕的特定位置显示带样式的文字叠层。",
+        "example": "以大号白色文字在屏幕中央显示“第 1 章”，并淡入。"
+      },
+      "HideText": {
+        "desc": "从屏幕上移除先前显示的文字叠层。",
+        "example": "用淡出隐藏章节标题文字。"
+      },
+      "ShowImage": {
+        "desc": "在屏幕上显示图片叠层，带有位置、大小和旋转。",
+        "example": "在屏幕中央以 50% 大小显示一封信的图片，并淡入。"
+      },
+      "HideImage": {
+        "desc": "从屏幕上移除先前显示的图片叠层。",
+        "example": "用淡出转场隐藏信件图片。"
+      },
+      "ShowButton": {
+        "desc": "在屏幕上显示带样式和点击动作的交互式按钮。",
+        "example": "在底部中央显示一个“继续”按钮，点击后跳转到下一个场景。"
+      },
+      "HideButton": {
+        "desc": "从屏幕上移除先前显示的按钮。",
+        "example": "用淡出隐藏“继续”按钮。"
+      },
+      "ShowdraggableImageElement": {
+        "desc": "显示带有可点击热点区域的图片，这些区域会触发动作（跳转、设置变量）。",
+        "example": "显示一张世界地图图片，城市区域可点击，点击后跳转到不同的场景。"
+      },
+      "HidedraggableImageElement": {
+        "desc": "从屏幕上移除先前显示的图片映射。",
+        "example": "用淡出转场隐藏世界地图。"
+      },
+      "PlayMusic": {
+        "desc": "开始播放背景音乐。默认循环播放。",
+        "example": "以 80% 音量播放“romantic_theme.mp3”，带 2 秒淡入。"
+      },
+      "StopMusic": {
+        "desc": "停止当前正在播放的背景音乐。",
+        "example": "用 1 秒淡出停止音乐。"
+      },
+      "ChangeMusic": {
+        "desc": "让正在播放的歌曲从当前位置加速、减速或倒放，也可以恢复正常。",
+        "example": "时间倒流：音乐倒着播放，然后又恢复正常。"
+      },
+      "PlaySoundEffect": {
+        "desc": "播放一次性音效。",
+        "example": "以满音量播放 door_knock 音效。"
+      },
+      "StopSoundEffect": {
+        "desc": "停止当前正在播放的所有音效。",
+        "example": "立即停止所有音效。"
+      },
+      "PlayMovie": {
+        "desc": "播放视频文件。在全屏模式下，会在黑色背景上显示（过场动画）。在叠层模式下，会透明地播放在场景之上（如落花、雨等效果）。",
+        "example": "在对话继续进行的下方，以透明循环叠层播放落花。"
+      },
+      "StopMovie": {
+        "desc": "停止当前正在播放的所有视频叠层。",
+        "example": "在场景切换时停止落花叠层。"
+      },
+      "SetVariable": {
+        "desc": "将一个游戏变量设为某个值、随机数或掷骰结果（如 2d6）。用于跟踪选择和数值。",
+        "example": "将“playerScore”设为 10，或为“friendshipLevel”加 5。"
+      },
+      "TextInput": {
+        "desc": "让玩家输入一个答案（比如名字）并存进变量。输入框一开始填好你的默认答案，且不能留空。",
+        "example": "提问“你叫什么名字？”并将答案存入“playerName”。"
+      },
+      "Jump": {
+        "desc": "立即跳转到另一个场景。",
+        "example": "跳转到场景“chapter2_start”。"
+      },
+      "Label": {
+        "desc": "在场景内定义一个可被跳转到的命名标签点。",
+        "example": "创建一个名为“loop_start”的标签以标记返回点。"
+      },
+      "JumpToLabel": {
+        "desc": "跳转到本场景或其他任意场景中的命名标签，直接前往故事中的某个时刻。",
+        "example": "跳回“loop_start”标签以重复某一段。"
+      },
+      "Wait": {
+        "desc": "在继续之前暂停指定的时长。",
+        "example": "在显示下一段对话前等待 2 秒，或等待玩家点击。"
+      },
+      "ShowScreen": {
+        "desc": "显示自定义 UI 界面（菜单、物品栏等）。",
+        "example": "显示“inventory_screen”UI 叠层。"
+      },
+      "ShakeScreen": {
+        "desc": "应用屏幕震动效果以营造戏剧性冲击。",
+        "example": "在爆炸期间以中等强度震动屏幕 0.5 秒。"
+      },
+      "TintScreen": {
+        "desc": "为整个屏幕应用一层染色叠层。",
+        "example": "在 1 秒内将屏幕染成红色以表示危险。"
+      },
+      "FlashScreen": {
+        "desc": "用明亮的颜色让屏幕短暂闪烁。",
+        "example": "让屏幕闪烁白色 0.3 秒以制造闪电效果。"
+      },
+      "PanZoomScreen": {
+        "desc": "平移并缩放镜头以聚焦特定区域。",
+        "example": "在 1 秒内将屏幕左侧放大 2 倍。"
+      },
+      "ResetScreenEffects": {
+        "desc": "将所有激活的屏幕效果（染色、缩放等）重置为正常。",
+        "example": "在 0.5 秒内平滑地重置所有屏幕效果。"
+      },
+      "SetScreenOverlayEffect": {
+        "desc": "应用持续性的叠层效果，如雨、雪或粒子。",
+        "example": "添加 50% 强度的轻柔降雪效果。"
+      },
+      "Group": {
+        "desc": "把命令归为一组，让列表更整洁。分组不会改变游戏中的效果。",
+        "example": "把“进入教室”的命令（背景、角色、音乐）归为一组。"
+      },
+      "SetCharacterLayer": {
+        "desc": "更改字符的一部分, 如衣服或头发。 选择字符、 层和艺术作品。",
+        "example": "使用同一个字符 与不同的装备。"
+      },
+      "SetCharacterPose": {
+        "desc": "将字符切换为字符中创建的形状之一。",
+        "example": "将站立的角色切换为坐姿。"
+      },
+      "PlayCharacterAnimation": {
+        "desc": "播放角色动画工作室制作的动画。",
+        "example": "做一个讲性格的浪潮。"
+      },
+      "CharacterMovement": {
+        "desc": "让闲逛或用按键移动的角色停下，或让它重新移动。",
+        "example": "喂宠物时让它停下等待。"
+      },
+      "ChangeMovementSpeed": {
+        "desc": "让角色移动得更快或更慢，无论它怎样移动，可以持续一段时间，或直到再次更改。",
+        "example": "道具让主角在 10 秒内速度翻倍。"
+      },
+      "ChangeAnimationSpeed": {
+        "desc": "让角色的所有动画播放得更快或更慢，可以持续一段时间，或直到再次更改。",
+        "example": "困倦的宠物眨眼和呼吸都变成一半速度。"
+      },
+      "PickUp": {
+        "desc": "角色拿起另一个角色、图片或视频，带着它到处走。",
+        "example": "小狗叼起球跑开了。"
+      },
+      "PutDown": {
+        "desc": "把角色拿着的东西就地放下。",
+        "example": "小狗把球放在你脚边。"
+      },
+      "BranchElseIf": {
+        "desc": "当本分支的早期部分没有运行时, 请尝试其它条件。",
+        "example": "如果友谊不高,请检查是否为中度。"
+      },
+      "BranchElse": {
+        "desc": "当此分支的早期条件没有匹配时运行此部分。",
+        "example": "当其他路径不适用时, 显示其余响应。"
+      },
+      "AutoSave": {
+        "desc": "在此处直接存档，不显示菜单。默认使用 0 号存档位，也就是标题画面“继续”按钮读取的存档位。只有确实要覆盖玩家在某个存档位的存档时，才选择 1 号或更高。",
+        "example": "在章节结尾处添加一个检查站,然后测试从标题屏幕上继续。"
+      },
+      "HideScreen": {
+        "desc": "使用选中的切换方式关闭一个已作者的屏幕。",
+        "example": "在继续对话之前先关闭盘点。"
+      },
+      "ShowItem": {
+        "desc": "在现场放置清点项目。 配置其外观和互动。",
+        "example": "让玩家单击一个密钥收集它。"
+      },
+      "RunScript": {
+        "desc": "运行在脚本编辑器中编写的脚本。大多数故事不需要脚本——可视化命令已涵盖常用功能。",
+        "example": "对于自定义插件或脚本特性,请选择其脚本和输入。"
+      },
+      "SpawnParticles": {
+        "desc": "在所选位置创建粒子效果。 外观、 运动和寿命可以编辑。",
+        "example": "创建字符后面的漂流雪。"
+      },
+      "StopParticles": {
+        "desc": "停止现有的粒子效果。 选择要停止的效果。",
+        "example": "当故事在室内传动时 雪就结束了"
+      },
+      "CallCommonEvent": {
+        "desc": "运行公共事件中可重复使用的一组命令。选择公共事件并填写它的输入；留空的输入会使用默认值。",
+        "example": "调用“问候”公共事件，每次使用时传入不同的名字。"
+      },
+      "ShowHotSpot": {
+        "desc": "在现场放置互动区域。 设置其动作和允许互动的条件。",
+        "example": "让玩家单击一个门或放一个匹配的键在上面。"
+      },
+      "HideHotSpot": {
+        "desc": "删除先前显示的互动区域。",
+        "example": "玩家离开房间后禁用退出。"
+      },
+      "TweenElement": {
+        "desc": "将场景元素从当前外观动到您选择的值。",
+        "example": "移动图像并淡出一秒钟。"
+      },
+      "MoveCharacter": {
+        "desc": "将显示的字符移动到新位置, 并有可选的缩放、 旋转和不透明变化。",
+        "example": "有个性格在谈话时走近一点"
+      },
+      "Lightning": {
+        "desc": "创造闪电闪电,同时配置时间和可选雷电。",
+        "example": "暴风雨中闪烁现场"
+      },
+      "Flashlight": {
+        "desc": "照着指针的光线 暗暗地里",
+        "example": "让玩家搜索暗房"
+      },
+      "Spotlight": {
+        "desc": "在现场添加亮光束。",
+        "example": "突出一个角色在舞台上。"
+      },
+      "Fireworks": {
+        "desc": "显示有可选声音的烟花爆裂。",
+        "example": "庆祝一个故事以几次连发结束。"
+      },
+      "PlaceLights": {
+        "desc": "在现场放置小型装饰灯。",
+        "example": "加上烛光或闪烁的星星"
+      },
+      "ClearLights": {
+        "desc": "移除地方灯所安装的装饰灯。",
+        "example": "在下一场戏之前把灯光扫干净"
+      },
+      "ShowPhone": {
+        "desc": "打开在用户界面/屏幕、In-Game用户界面下设计的电话。",
+        "example": "打开电话,然后显示谈话。"
+      },
+      "HidePhone": {
+        "desc": "关闭电话覆盖。",
+        "example": "对话结束后返回场景。"
+      },
+      "ShowPhoneText": {
+        "desc": "添加一条电话留言, 随答选择可选。 每项答复都可有条件和行动。",
+        "example": "只有在玩家学到了秘密时才提供回复。"
+      },
+      "HidePhoneText": {
+        "desc": "清除当前电话聊天显示。 这与关闭电话不同。",
+        "example": "取消聊天,然后提出不同的对话。"
+      },
+      "PhoneIncomingText": {
+        "desc": "发送收到的信息, 通知或打开电话。 配置回复、 附加和发送声音。",
+        "example": "在玩家探索场景时接收文本。"
+      },
+      "PhoneIncomingCall": {
+        "desc": "提出一个收到电话的接受和拒绝行为。",
+        "example": "让玩家选择是否回答。"
+      },
+      "StartPhoneCall": {
+        "desc": "发起按剧情安排的拨出电话，并设置通话文本和语音。",
+        "example": "让玩家从故事中呼叫联系人。"
+      },
+      "ShowMap": {
+        "desc": "打开在 Systems 中绘制的旅行地图。 选中的位置可以运行动作或前往现场。",
+        "example": "让玩家选择下一个目的地。"
+      },
+      "PhoneNotify": {
+        "desc": "显示带有其选定内容和行为的电话通知。",
+        "example": "通知玩家有新东西可用。"
+      },
+      "StartTimer": {
+        "desc": "开始一个连接到数字值的倒计时或秒表。 配置完成操作。",
+        "example": "倒计时后, 结束计时挑战。"
+      },
+      "StopTimer": {
+        "desc": "停止计时器的定时器。",
+        "example": "当玩家完成后停止挑战计时器。"
+      },
+      "SetTimeOfDay": {
+        "desc": "设置或推进日夜设置所用的游戏时钟。",
+        "example": "故事从下午移到晚上"
+      },
+      "ShowMiniGame": {
+        "desc": "打开迷你游戏中的游戏。 其赢、 跳和失败动作决定了退出后会发生什么。",
+        "example": "显示开锁小游戏；玩家获胜时，胜利动作会把“金库已开”设为开启。"
+      },
+      "ColorGrade": {
+        "desc": "更改选定字符、背景或场景的颜色色调。",
+        "example": "为回忆场景添加更温暖的色调。"
+      },
+      "CreditRoll": {
+        "desc": "将您的信用通过游戏框架滚动。 选择内容、 外观、 时间和跳过行为。",
+        "example": "将演员和音乐成绩表列在故事结尾。"
+      },
+      "RemoveFlashlight": {
+        "desc": "移除手电筒及其黑暗效果，并禁用切换按键。",
+        "example": "无需切换场景，即可打开房间的灯。"
+      },
+      "PhoneGroupEvent": {
+        "desc": "在手机群聊里添加一行灰色文字：有人加入、退出或修改群名，或者一条提示。",
+        "example": "Kit 把 Rae 拉进群聊。"
+      },
+      "UnlockAchievement": {
+        "desc": "解锁你的一个成就（设置 → 成就）。在 Steam 版本中，Steam 也会解锁它。",
+        "example": "玩家完成一条路线时解锁“挚友”。"
+      }
+    },
+    "featureGuides": "功能指南",
+    "allFeatureGuides": "全部功能指南",
+    "guides": {
+      "fast-writing": "快速写场景",
+      "script-import": "导入剧本",
+      "script-export": "导出剧本",
+      "find-and-replace": "查找和替换",
+      "word-count": "词数统计",
+      "notes": "命令备注",
+      "test-play-tools": "测试工具",
+      "version-history": "版本历史",
+      "movement-per-pose": "按姿势移动",
+      "smaller-builds": "让游戏更小"
+    }
+  },
+  "assetSelector": {
+    "none": "无",
+    "backgrounds": "背景",
+    "images": "图片",
+    "videos": "视频"
+  },
+  "managerWindow": {
+    "loading": "正在加载项目……",
+    "initializing": "正在初始化管理窗口",
+    "closeWindow": "关闭窗口",
+    "uiManagerFailed": "UI 管理器加载失败。请检查控制台。"
+  },
+  "themeSelector": {
+    "changeTheme": "更改编辑器主题",
+    "theme": "主题",
+    "editorTheme": "编辑器主题",
+    "seasonal": "节日主题",
+    "decorations": "节日装饰"
+  },
+  "uiScreenTheme": {
+    "applyTheme": "应用主题",
+    "applyToThisTitle": "将主题应用到此界面",
+    "applyToAllTitle": "将主题应用到所有 UI 界面",
+    "applyToThis": "应用到此界面",
+    "applyToAll": "应用到所有 UI 界面",
+    "swatchBackground": "背景",
+    "swatchButton": "按钮",
+    "swatchAccent": "强调色",
+    "undoLabel": "应用主题：{{name}}",
+    "confirmTitle": "将 {{name}} 应用到所有界面？",
+    "confirmApply": "应用主题",
+    "confirmBody": "这会更改所有界面的颜色，包括你自定义过的界面。可以一步撤销。"
+  },
+  "varProps": {
+    "propertiesTitle": "属性",
+    "notFound": "未找到变量。",
+    "variableTitle": "变量：{{name}}",
+    "name": "名称",
+    "type": "类型",
+    "typeString": "字符串",
+    "typeNumber": "数字",
+    "typeBoolean": "布尔值",
+    "defaultValue": "默认值",
+    "valTrue": "是",
+    "valFalse": "否",
+    "typeLabel": "类型：",
+    "currentValue": "当前值：",
+    "helpText": "默认值在游戏开始时使用。你可以在游戏过程中使用“设置变量”命令更改变量的值。",
+    "clampRange": "限制范围（最小 / 最大）",
+    "noMin": "无最小值",
+    "noMax": "无最大值",
+    "clampHint": "可选。设置后，无论通过任何“设置变量”、选择或脚本，此数字都不会低于最小值或高于最大值。留空则不设限制。",
+    "deleteVariable": "删除变量",
+    "confirmDelete": "删除变量“{{name}}”？这将破坏任何引用它的命令。"
+  },
+  "searchableSelect": {
+    "placeholder": "选择……",
+    "emptyMessage": "没有可用选项",
+    "search": "输入以搜索……",
+    "noMatches": "未找到匹配项"
+  },
+  "transitionPreview": {
+    "old": "旧",
+    "new": "新",
+    "clickToReplay": "点击以重放",
+    "fade": "经由黑色淡变",
+    "dissolve": "平滑交叉溶解",
+    "slide": "从右侧滑入",
+    "irisIn": "从中心圆形展开",
+    "wipeRight": "从左向右擦除",
+    "crossFade": "在图片之间混合",
+    "instant": "即时切换，无动画"
+  },
+  "fontEditor": {
+    "fontFamily": "字体",
+    "size": "大小（px）",
+    "color": "颜色",
+    "weight": "字重",
+    "weightNormal": "常规",
+    "weightBold": "加粗",
+    "italic": "斜体",
+    "alignment": "对齐",
+    "alignLeft": "← 左对齐",
+    "alignCenter": "↔ 居中",
+    "alignRight": "右对齐 →",
+    "letterSpacing": "字符间距（px）",
+    "sampleText": "使用当前字体设置的示例文字",
+    "textShadow": "文字阴影",
+    "enableShadow": "启用阴影",
+    "xOffset": "X 偏移",
+    "yOffset": "Y 偏移",
+    "blur": "模糊",
+    "shadowColor": "阴影颜色",
+    "textGradient": "文字渐变",
+    "enableGradient": "启用渐变",
+    "type": "类型",
+    "typeLinear": "线性",
+    "typeRadial": "径向",
+    "angle": "角度（°）",
+    "color1": "颜色 1",
+    "color2": "颜色 2",
+    "textBorder": "文字描边",
+    "enableBorder": "启用描边",
+    "width": "宽度（px）",
+    "borderColor": "描边颜色"
+  },
+  "emoji": {
+    "pick": "选择表情符号",
+    "search": "搜索——“生气”“钥匙”“金钱”……",
+    "none": "无",
+    "noMatch": "没有匹配项。你可以在下方粘贴自己的。",
+    "custom": "……或输入 / 粘贴任意表情符号",
+    "group": {
+      "feelings": "情绪",
+      "love": "爱与羁绊",
+      "status": "状态与数值",
+      "things": "物品",
+      "world": "世界",
+      "marks": "标记"
+    }
+  },
+  "f06": {
+    "media": {
+      "stillOnly": "此控件显示图片, 所以选中的视频无法在此播放。 选择一个图像, 或者使用屏幕图像元素或者显示图像命令作为视频。 您现有的选择会保留到您更改它为止。"
+    }
+  },
+  "f10": {
+    "switchTab": "在此窗口中打开 {{tab}}",
+    "propertyGroups": "财产组合",
+    "translationTest": "翻译游戏测试",
+    "backReview": "返回到翻译审评",
+    "translationTestHelp": "测试 {{language}}, 使用一个单独的玩家配置的起始值。 缺少翻译使用源文本。",
+    "openWindow": "打开窗口或焦点 {{tab}}窗口"
+  }
+}

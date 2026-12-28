@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>License &amp; Selling Your Game — FlourishVNE</title>
+<style>
+  :root {
+    --bg: #0e0e12;
+    --surface: #16161d;
+    --surface2: #1e1e28;
+    --border: #2a2a3a;
+    --text: #e0dfe8;
+    --text-muted: #9a99a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-glow: rgba(167,139,250,.12);
+    --code-bg: #1a1a26;
+    --tip-bg: #1c2333;
+    --tip-border: #3b82f6;
+    --table-stripe: #1a1a24;
+    --link: #93c5fd;
+    --rainbow: linear-gradient(135deg,#f472b6,#a78bfa,#60a5fa,#34d399);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+  /* ── Sidebar ── */
+  .sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;padding:24px 0;z-index:100;transition:transform .3s}
+  .sidebar-brand{padding:0 24px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .sidebar-brand h2{background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:1.2rem;letter-spacing:.5px}
+  .sidebar-brand span{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+  .sidebar nav{padding:0 12px}
+  .sidebar nav a{display:block;padding:6px 16px;border-radius:6px;color:var(--text-muted);text-decoration:none;font-size:.82rem;transition:background .15s,color .15s}
+  .sidebar nav a:hover{background:var(--accent-glow);color:var(--accent)}
+  .sidebar nav a.active{background:var(--accent-glow);color:var(--accent);font-weight:600}
+  .sidebar .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:16px 16px 4px;opacity:.6}
+  .doc-links{border-top:1px solid var(--border);margin-top:16px;padding-top:12px}
+  .doc-links a{color:var(--link)}
+
+  /* ── Main ── */
+  .main{margin-left:280px;flex:1;max-width:900px;padding:48px 56px 80px}
+  h1{font-size:2rem;font-weight:700;margin-bottom:8px;background:var(--rainbow);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:var(--text-muted);font-size:1.05rem;margin-bottom:40px}
+  h2{font-size:1.4rem;font-weight:700;margin-top:56px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:#fff}
+  h3{font-size:1.1rem;font-weight:600;margin-top:28px;margin-bottom:10px;color:var(--accent)}
+  h4{font-size:1rem;font-weight:600;margin-top:20px;margin-bottom:8px;color:var(--text)}
+  p{margin-bottom:14px}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  strong{color:#fff}
+  ul,ol{margin:0 0 16px 24px}
+  li{margin-bottom:6px}
+  li > ul, li > ol {margin-top:6px}
+  .tabs-involved{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:.82rem;color:var(--accent);margin-bottom:12px}
+
+  /* ── Code ── */
+  code{font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:.88em;background:var(--code-bg);padding:2px 6px;border-radius:4px;color:#c4b5fd}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:18px 22px;overflow-x:auto;margin:12px 0 20px;line-height:1.55}
+  pre code{background:none;padding:0;font-size:.85rem;color:#d4d4d8}
+
+  /* ── Tables ── */
+  table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:.9rem}
+  th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--accent);font-weight:600;border-bottom:2px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid var(--border)}
+  tr:nth-child(even) td{background:var(--table-stripe)}
+
+  /* ── Tips ── */
+  .tip{background:var(--tip-bg);border-left:3px solid var(--tip-border);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .tip strong{color:var(--tip-border)}
+
+  kbd{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:inherit;font-size:.82em;color:var(--text);box-shadow:0 1px 0 var(--border)}
+
+  .menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 12px;cursor:pointer;font-size:1.1rem}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;padding:32px 24px 60px}
+    .menu-toggle{display:block}
+  }
+</style>
+<style>
+/* Keep wide reference tables inside the reading column on narrow screens. */
+.main { min-width: 0; }
+.main table { display: block; overflow-x: auto; }
+.main h1 { overflow-wrap: anywhere; }
+.main img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 900px) { .main { padding-top: 76px; } }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>FlourishVNE</h2>
+    <span>License</span>
+  </div>
+  <nav>
+    <a href="#the-short-version">The short version</a>
+    <a href="#1-words-used-here">1. Words used here</a>
+    <a href="#2-using-flourish">2. Using Flourish</a>
+    <a href="#3-your-content-and-your-games">3. Your content and your games</a>
+    <a href="#4-what-you-may-not-do">4. What you may not do</a>
+    <a href="#5-other-peoples-code">5. Other people's code</a>
+    <a href="#6-updates">6. Updates</a>
+    <a href="#7-no-warranty">7. No warranty</a>
+    <a href="#8-limit-of-liability">8. Limit of liability</a>
+    <a href="#9-if-these-terms-are-broken">9. If these terms are broken</a>
+    <a href="#10-questions">10. Questions</a>
+    <div class="doc-links">
+      <div class="nav-section">Other Docs</div>
+      <a href="index.html">Documentation Home</a>
+      <a href="getting-started.html">Getting Started</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+  <h1>Flourish Visual Novel Engine License</h1>
+  <p class="subtitle">Version 1.0. Applies to Flourish versions released on or after November 10, 2026.</p>
+  <p>© 2026 Bradley Hibbard (Memento_Morii). All rights reserved.</p>
+  <h2 id="the-short-version">The short version</h2>
+  <ul>
+  <li><strong>Flourish is free</strong> to download and use.</li>
+  <li><strong>What you make is yours.</strong> You can sell, give away or publish the games you build with Flourish however you like: commercial or not, on any store or website, with no royalties and no fees. Crediting Flourish is welcome but not required.</li>
+  <li><strong>The engine stays ours.</strong> You may not extract, copy, repurpose or sell Flourish's own code, meaning the editor and the engine that runs inside your games, on its own or as part of another product.</li>
+</ul>
+  <p>The rest of this page says the same thing in more detail.</p>
+  <h2 id="1-words-used-here">1. Words used here</h2>
+  <ul>
+  <li><strong>Flourish</strong> means the Flourish Visual Novel Engine application (the editor), its game engine, build tools, templates, sample projects, documentation and other materials we provide, and any updates to them.</li>
+  <li><strong>Engine runtime</strong> means the Flourish code that the Build feature puts into your game so it can run (for example <code>game-engine.js</code> and the files around it).</li>
+  <li><strong>Your content</strong> means everything you create or bring yourself: story, text, characters, art, sound, music, video, fonts you have rights to, your projects, and your own scripts and plugins.</li>
+  <li><strong>Your game</strong> means a game, visual novel or other interactive work you build with Flourish, including the engine runtime the Build feature adds to it.</li>
+  <li><strong>We</strong> and <strong>us</strong> mean the copyright holder named above.</li>
+</ul>
+  <h2 id="2-using-flourish">2. Using Flourish</h2>
+  <p>We give you a free, non-exclusive, worldwide license to install and use Flourish to create, test and build your games, for personal or commercial use.</p>
+  <h2 id="3-your-content-and-your-games">3. Your content and your games</h2>
+  <ul>
+  <li>You own your content. We claim no rights to it.</li>
+  <li>You may sell, distribute, license, stream and otherwise use your games however you choose, on any platform or store, free or paid, without paying us anything.</li>
+  <li>So that your games can run, we give you, and everyone who receives your game (players, stores, publishers), a free, permanent, worldwide license to copy, distribute and run the engine runtime <strong>as part of your game</strong>.</li>
+  <li>You may customize how the engine runtime behaves inside your game, for example with Flourish's scripting and plugin features, as long as it stays part of your game.</li>
+  <li>You're responsible for your content and your game: you need the rights to the art, music, fonts and other material you use, and your game must follow the law and the rules of the stores you publish on.</li>
+</ul>
+  <h2 id="4-what-you-may-not-do">4. What you may not do</h2>
+  <p>Unless the law gives you the right regardless, you may not:</p>
+  <ul>
+  <li>extract or separate the engine runtime, or any other Flourish code, from your game to use it on its own or in anything else;</li>
+  <li>repurpose Flourish's code, changed or unchanged, to make another engine, editor, tool, template, library or service;</li>
+  <li>sell, rent, sublicense or distribute Flourish or its code on its own: for example, re-uploading the editor, or offering the engine as a download, asset or library;</li>
+  <li>remove or change the copyright and license notices in Flourish's code;</li>
+  <li>change the engine runtime to make it harmful, or use Flourish to make malicious software.</li>
+</ul>
+  <p>Your own scripts and plugins are your content. Sharing or selling them is up to you, as long as they don't include Flourish's code.</p>
+  <h2 id="5-other-peoples-code">5. Other people's code</h2>
+  <p>Flourish includes open-source components made by others, such as Electron, React and several fonts. Each stays under its own license, listed in <code>THIRD_PARTY_NOTICES.txt</code>, and the games you build include the notices they need. Nothing in this license limits your rights under those licenses.</p>
+  <h2 id="6-updates">6. Updates</h2>
+  <p>We may update Flourish and this license. A new version of this license applies to the versions of Flourish released with it. An update never takes away your right to sell or distribute games you have already built.</p>
+  <h2 id="7-no-warranty">7. No warranty</h2>
+  <p>Flourish is provided "as is", without warranties of any kind, express or implied, including fitness for a particular purpose, to the extent the law allows. Keep backups of your projects.</p>
+  <h2 id="8-limit-of-liability">8. Limit of liability</h2>
+  <p>To the extent the law allows, we are not liable for any indirect, incidental, special or consequential damages, or for lost data, profits or revenue, arising from your use of Flourish. Our total liability is limited to the amount you paid for Flourish, if any.</p>
+  <h2 id="9-if-these-terms-are-broken">9. If these terms are broken</h2>
+  <p>If you break section 4, your license to use Flourish ends. Games you have already released that follow this license may stay available.</p>
+  <h2 id="10-questions">10. Questions</h2>
+  <p>If you're unsure whether something is allowed, ask in the Discussions on <a href="https://store.steampowered.com/app/4523570/Flourish_Visual_Novel_Engine/">Flourish's Steam page</a> or on our Discord before you go ahead.</p>
+</main>
+
+<script>
+const links = document.querySelectorAll('.sidebar nav a[href^="#"]');
+const sections = [...links].map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  let current = '';
+  for(const s of sections){if(s.getBoundingClientRect().top <= 120) current = s.id;}
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>
