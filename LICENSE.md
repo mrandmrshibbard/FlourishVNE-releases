@@ -2,7 +2,7 @@
 
 Version 1.0. Applies to Flourish versions released on or after November 10, 2026.
 
-© 2026 Bradley Hibbard (Memento_Morii). All rights reserved.
+© 2026 Brianna Hibbard (Memento_Morii). All rights reserved.
 
 ## The short version
 
